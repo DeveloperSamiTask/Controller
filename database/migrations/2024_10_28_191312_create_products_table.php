@@ -13,11 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('families', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique(); // Código único para la familia (por ejemplo, "01" para Bebidas)
-            $table->string('name'); // Nombre descriptivo de la familia (ej. Bebidas, Alimentos)
-            $table->string('description')->nullable(); // Descripción adicional de la familia
             $table->timestamps();
         });
     }
@@ -29,6 +26,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('families');
+        Schema::dropIfExists('products');
     }
 };

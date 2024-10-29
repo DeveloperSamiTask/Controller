@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use PHPUnit\TextUI\XmlConfiguration\Group;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,14 +14,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call([
-            FamilySeeder::class,
-            LineSeeder::class,
-            GroupSeeder::class,
-            UnitSeeder::class,
-            CategorySeeder::class,
-
-
-        ]);
+        // \App\Models\User::factory(10)->create();
     }
 }

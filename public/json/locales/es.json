@@ -8,6 +8,7 @@
     "Layouts": "Layouts",
     "Collapsed menu": "Collapsed menu",
     "Content navbar": "Content navbar",
+    "Cont": "Conteo",
     "Content nav + Sidebar": "Content nav + Sidebar",
     "Horizontal": "Horizontal",
     "Vertical": "Vertical",
@@ -209,5 +210,14 @@
     "Add User": "Agregar Usuario",
     "Edit User": "Editar Usuario",
     "Coupons": "Cupones",
-    "Reservations": "Reservas"
+    "Reservations": "Reservas",
+    "Register count": "Registar conteo",
+    "Kiosks": "Kioskos",
+    "Families": "Familias",
+    "Lines": "Lineas",
+    "Groups": "Grupos",
+    "Add Family": "Agregar Familia",
+    "Add Group": "Agregar Grupo",
+    "Add Line": "Agregar Linea",
+    "Add Module": "Agregar Modulo"
 }

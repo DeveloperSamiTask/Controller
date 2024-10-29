@@ -17,7 +17,7 @@ commentEditor &&
                   (n = config.colors.bodyBg),
                   config.colors)
         ).headingColor;
-        let t = $(".datatables-category-list"),
+        let t = $(".datatables-categories"),
             o = $(".select2");
         o.length &&
             o.each(function () {
@@ -34,7 +34,6 @@ commentEditor &&
                     columns: [
                         { data: "" },
                         { data: "id" },
-                        { data: "image" },
                         { data: "name" },
                         { data: "description" },
                         { data: "status" },
@@ -86,7 +85,7 @@ commentEditor &&
                         },
                         {
                             targets: -1,
-                            title: "Actions",
+                            title: "Acciones",
                             searchable: !1,
                             orderable: !1,
                             render: function (t, e, n, s) {
@@ -327,8 +326,7 @@ commentEditor &&
                                 "add-new btn btn-primary ms-n1 waves-effect waves-light",
                             attr: {
                                 "data-bs-toggle": "offcanvas",
-                                "data-bs-target":
-                                    "#offcanvasEcommerceCategoryList",
+                                "data-bs-target": "#offcanvasAddCategory",
                             },
                         },
                     ],
@@ -336,7 +334,7 @@ commentEditor &&
                         details: {
                             display: $.fn.dataTable.Responsive.display.modal({
                                 header: function (t) {
-                                    return "Details of " + t.data().categories;
+                                    return "Detalles de " + t.data().categories;
                                 },
                             }),
                             type: "column",
@@ -366,6 +364,7 @@ commentEditor &&
                 }),
                 $(".dataTables_length").addClass("mt-0 mt-md-3"),
                 $(".dt-action-buttons").addClass("pt-0")),
+
             setTimeout(() => {
                 $(".dataTables_filter .form-control").removeClass(
                     "form-control-sm"
@@ -374,12 +373,14 @@ commentEditor &&
                         "form-select-sm"
                     );
             }, 300);
+
         $(".add-new").on("click", function () {
             $(".offcanvas-title")
                 .attr("data-i18n", "Add Category")
                 .text("Agregar Categoria");
-            $(".data-submit").text("AGREGAR");
+            $(".data-submit").text("Agregar");
         });
+
         t.on("click", ".btn-status", function () {
             let row = $(this).closest("tr");
             let rowData = $(this).closest("table").DataTable().row(row).data(),
@@ -415,11 +416,12 @@ commentEditor &&
                     console.error("Hubo un error en la solicitud AJAX:", error);
                 });
         });
+
         t.on("click", ".btn-edit", function () {
             let row = $(this).closest("tr");
             let rowData = $(this).closest("table").DataTable().row(row).data();
 
-            $("#offcanvasEcommerceCategoryListLabel")
+            $("#offcanvasAddCategory")
                 .attr("data-i18n", "Edit Category")
                 .text("Editar Categoria");
             $("#ecommerce-category-title").val(rowData.name);
@@ -427,10 +429,10 @@ commentEditor &&
 
             $("#offcanvasEcommerceCategoryList").offcanvas("show");
             $("#categoryId").val(rowData.id);
-            $(".data-submit").text("EDITAR");
+            $(".data-submit").text("Editar");
         });
 
-        const f = document.getElementById("eCommerceCategoryListForm");
+        const f = document.getElementById("addNewCategoryForm");
 
         const fv = FormValidation.formValidation(f, {
             fields: {

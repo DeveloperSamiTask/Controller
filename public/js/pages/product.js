@@ -11,6 +11,8 @@ $(function () {
               (s = config.colors.bodyBg),
               config.colors)
     ).headingColor;
+
+
     var t = $(".datatables-products"),
         m = $(".select2"),
         a = {
@@ -40,15 +42,13 @@ $(function () {
             (t.DataTable({
                 ajax: "tableProducts",
                 columns: [
-                    { data: "id" },
-                    { data: "id" },
-                    { data: "image" },
+                    { data: "code" },
+                    { data: "code2" },
+                    { data: "code3" },
                     { data: "name" },
                     { data: "category" },
-                    { data: "subcategory" },
-                    { data: "pricelj" },
-                    { data: "pricefds" },
-                    { data: "guest" },
+                    { data: "unit" },
+                    { data: "stock" },
                     { data: "status" },
                     { data: "" },
                 ],
@@ -74,13 +74,6 @@ $(function () {
                             return '<input type="checkbox" class="dt-checkboxes form-check-input" >';
                         },
                         searchable: !1,
-                    },
-                    {
-                        targets: 2,
-                        orderable: !1,
-                        render: function (t, e, s, n) {
-                            return `<div class="d-flex justify-content-center align-items-center" style="height: 40px;"><img src="/storage/product/${t}" alt="Avatar" class="rounded" style="max-width: 80%;"></div>`;
-                        },
                     },
                     {
                         targets: 4,
@@ -123,7 +116,7 @@ $(function () {
                     },
                     {
                         targets: -1,
-                        title: "Actions",
+                        title: "Acciones",
                         searchable: !1,
                         orderable: !1,
                         render: function (t, e, s, n) {
@@ -330,10 +323,10 @@ $(function () {
                     {
                         text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Agregar</span>',
                         className:
-                            "btn-modal btn btn-primary mb-3 mb-md-0 waves-effect waves-light",
+                            "add-new btn btn-primary mb-3 mb-md-0 waves-effect waves-light",
                         attr: {
-                            "data-bs-toggle": "modal",
-                            "data-bs-target": "#productModal",
+                            "data-bs-toggle": "offcanvas",
+                            "data-bs-target": "#offcanvasAddProduct",
                         },
                         init: function (e, t, a) {
                             $(t).removeClass("btn-secondary");
@@ -344,7 +337,7 @@ $(function () {
                     details: {
                         display: $.fn.dataTable.Responsive.display.modal({
                             header: function (t) {
-                                return "Details of " + t.data().name;
+                                return "Detalles de " + t.data().name;
                             },
                         }),
                         type: "column",
@@ -478,9 +471,11 @@ $(function () {
                     });
                 },
             }),
-            $(".dataTables_length").addClass("mt-0 mt-md-3"),
-            $(".dt-action-buttons").addClass("pt-0"),
-            $(".dt-buttons").addClass("d-flex flex-wrap")),
+
+                $(".dataTables_length").addClass("mt-0 mt-md-3"),
+                $(".dt-action-buttons").addClass("pt-0"),
+                $(".dt-buttons").addClass("d-flex flex-wrap")
+            ),
         setTimeout(() => {
             $(".dataTables_filter .form-control").removeClass(
                 "form-control-sm"
@@ -490,12 +485,11 @@ $(function () {
                 );
         }, 300);
 
-    $(".btn-modal").on("click", function () {
-        changeLabel(
-            "Agregar Nuevo Producto",
-            "Agregar nuevo producto para reservas",
-            "Guardar"
-        );
+    $(".add-new").on("click", function () {
+        $(".offcanvas-title")
+            .attr("data-i18n", "Add Category")
+            .text("Agregar Categoria");
+        $(".data-submit").text("Agregar");
     });
 
     $("#category").change(function () {
@@ -511,11 +505,9 @@ $(function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
-        changeLabel(
-            "Editar Producto",
-            "Editar producto para reservas",
-            "Editar"
-        );
+        $("#offcanvasAddProduct")
+            .attr("data-i18n", "Edit Category")
+            .text("Editar Categoria");
 
         $("#product_id").val(rowData.id);
         $("#category").val(rowData.category_id).trigger("change");
@@ -526,11 +518,12 @@ $(function () {
         $("#stock").val(rowData.stock);
         $("#limit").val(rowData.guest);
 
-        $("#productModal").modal("show");
+        $("#offcanvasEcommerceCategoryList").offcanvas("show");
         $("#subcategory").val(rowData.subcategory_id).trigger("change");
+        $(".data-submit").text("Editar");
     });
 
-    const f = document.getElementById("productForm");
+    const f = document.getElementById("addNewProductForm");
 
     const fv = FormValidation.formValidation(f, {
         fields: {
