@@ -22,6 +22,8 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
+        return response()->json($request);
+
         $category = new Category;
         $category->name = $request->name;
 
