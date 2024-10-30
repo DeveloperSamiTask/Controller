@@ -58,7 +58,7 @@
                         </div>
                         <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
                         <button type="reset" class="btn btn-outline-secondary"
-                            data-bs-dismiss="offcanvas">Cancel</button>
+                            data-bs-dismiss="offcanvas">Cancelar</button>
                     </form>
                 </div>
             </div>
