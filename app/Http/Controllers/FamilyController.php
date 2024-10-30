@@ -13,17 +13,17 @@ class FamilyController extends Controller
         return view('families.index', compact('title'));
     }
 
+    public function show(Family $family)
+    {
+        //
+    }
+
     public function create()
     {
         //
     }
 
     public function store(Request $request)
-    {
-        //
-    }
-
-    public function show(Family $family)
     {
         //
     }
