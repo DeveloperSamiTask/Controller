@@ -8,6 +8,7 @@ use App\Http\Controllers\KioskController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UnitMeasurementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,17 +43,26 @@ Route::controller(FamilyController::class)->group(function () {
 });
 
 Route::controller(LineController::class)->group(function () {
-    Route::get('Lineas', 'index')->name('lines.index');
+    Route::get('Medidas', 'index')->name('lines.index');
     Route::get('showLines', 'show');
     Route::post('insertLine', 'store');
     Route::post('updateLine', 'update');
 });
 
+ 
 Route::controller(GroupController::class)->group(function () {
     Route::get('Grupos', 'index')->name('groups.index');
     Route::get('showGroups', 'show');
     Route::post('insertGroup', 'store');
     Route::post('updateGroup', 'update');
+});
+
+
+Route::controller(UnitMeasurementController::class)->group(function () {
+    Route::get('Unidades', 'index')->name('measures.index');
+    Route::get('showUnitMeasurements', 'show');
+    Route::post('insertMeasure', 'store');
+    Route::post('updateMeasure', 'update');
 });
 
 

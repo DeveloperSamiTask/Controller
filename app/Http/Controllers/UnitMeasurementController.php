@@ -9,36 +9,45 @@ class UnitMeasurementController extends Controller
 {
     public function index()
     {
-        //
+        $title = 'Medidas';
+        return view('measures.index', compact('title'));
     }
 
-    public function create()
+    public function show()
     {
-        //
+        $measures = UnitMeasurement::show();
+        return response()->json(['data' => $measures]);
     }
 
     public function store(Request $request)
     {
-        //
+
+        $measure = new UnitMeasurement();
+        $measure->name = $request->name;
+        $measure->code = $request->code;
+
+        $measure->save();
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Medida agregada exitosamente'
+        ]);
     }
 
-    public function show(UnitMeasurement $unitMeasurement)
+    public function update(Request $request)
     {
-        //
-    }
+        $measure = UnitMeasurement::findOrFail($request->measureId);
 
-    public function edit(UnitMeasurement $unitMeasurement)
-    {
-        //
-    }
+        $measure->name = $request->name;
+        $measure->code = $request->code;
 
-    public function update(Request $request, UnitMeasurement $unitMeasurement)
-    {
-        //
-    }
+        $measure->save();
 
-    public function destroy(UnitMeasurement $unitMeasurement)
-    {
-        //
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Medida actualizada exitosamente'
+        ]);
     }
 }
