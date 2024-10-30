@@ -28,7 +28,7 @@ $(function () {
                 columns: [
                     { data: "" },
                     { data: "code" },
-                    { data: "family" },
+                    { data: "family.name" },
                     { data: "name" },
                     { data: "" },
                 ],
@@ -367,6 +367,7 @@ $(function () {
             $("#offcanvasTitle").text("Editar Linea");
 
             $("#name").val(rowData.name);
+            $("#family_code").val(rowData.family.code).trigger("change");
 
             $("#offcanvasLine").offcanvas("show");
             $("#lineId").val(rowData.id);
@@ -376,6 +377,7 @@ $(function () {
         $("#offcanvasLine").on("hidden.bs.offcanvas", function () {
             f.reset();
             fv.resetForm(true);
+            $("#family_code").val(null).trigger("change");
         });
 
         const f = document.getElementById("addNewLineForm"),

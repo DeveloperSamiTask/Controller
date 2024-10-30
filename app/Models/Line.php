@@ -21,7 +21,7 @@ class Line extends Model
             $data[] = [
                 'id' => $row->id,
                 'code' => $row->code,
-                'family' =>  Family::find($row->family_code)->name,
+                'family' =>  Family::find($row->family_code)->only(['code', 'name']),
                 'name' => $row->name,
             ];
         }
