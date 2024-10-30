@@ -27,9 +27,21 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('admin.dashboard');
 });
 
+Route::controller(FamilyController::class)->group(function () {
+    Route::get('Familias', 'index')->name('families.index');
+    Route::get('showFamilies', 'show');
+    Route::post('insertFamily', 'store');
+    Route::post('updateFamily', 'update');
+});
+
+Route::controller(CategoryController::class)->group(function () {
+    Route::get('Categorias', 'index')->name('categories.index');
+    Route::get('showCategories', 'show');
+    Route::post('insertCategory', 'store');
+    Route::post('updateCategory', 'update');
+});
+
 Route::resource('products', ProductController::class)->except(['show']);
-Route::resource('categories', CategoryController::class)->except(['show']);
-Route::resource('families', FamilyController::class)->except(['show']);
 Route::resource('lines', LineController::class)->except(['show']);
 Route::resource('groups', GroupController::class)->except(['show']);
 Route::resource('modules', ModuleController::class)->except(['show']);
