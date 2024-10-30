@@ -102,6 +102,11 @@
                         <div data-i18n="Groups">Grupos</div>
                     </a>
                 </li>
+                <li class="menu-item">
+                    <a href="{{ route('measures.index') }}" class="menu-link">
+                        <div data-i18n="Measures">Medidas</div>
+                    </a>
+                </li>
             </ul>
         </li>
 
