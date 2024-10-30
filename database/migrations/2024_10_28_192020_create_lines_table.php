@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('lines', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique(); // Código único para la línea
+            $table->string('code')->unique()->nullable(); // Código único para la línea
             $table->string('family_code'); // Código de la familia relacionado con families.code
             $table->string('name'); // Nombre de la línea
             $table->timestamps();
