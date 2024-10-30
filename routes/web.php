@@ -49,6 +49,15 @@ Route::controller(LineController::class)->group(function () {
     Route::post('updateLine', 'update');
 });
 
+ 
+Route::controller(GroupController::class)->group(function () {
+    Route::get('Grupos', 'index')->name('groups.index');
+    Route::get('showGroups', 'show');
+    Route::post('insertGroup', 'store');
+    Route::post('updateGroup', 'update');
+});
+
+
 Route::controller(UnitMeasurementController::class)->group(function () {
     Route::get('Unidades', 'index')->name('measures.index');
     Route::get('showUnitMeasurements', 'show');
@@ -57,8 +66,6 @@ Route::controller(UnitMeasurementController::class)->group(function () {
 });
 
 
-
 Route::resource('products', ProductController::class)->except(['show']);
-Route::resource('groups', GroupController::class)->except(['show']);
 Route::resource('modules', ModuleController::class)->except(['show']);
 Route::resource('kiosks', KioskController::class)->except(['show']);

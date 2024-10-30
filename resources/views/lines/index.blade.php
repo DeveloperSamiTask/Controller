@@ -47,7 +47,7 @@
                                 <option value="{{ $familie->code }}">{{ $familie->name }}</option>
                               @endforeach
                             </select>
-                            <label for="family_code">Basic</label>
+                            <label for="family_code">Familia</label>
                         </div>
 
                         <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
