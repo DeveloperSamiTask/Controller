@@ -32,7 +32,7 @@ class GroupController extends Controller
 
         // Generar el código con el id usando `str_pad` en el primer save
         $group->save();
-        $group->code = str_pad($group->id, 2, '0', STR_PAD_LEFT);
+        $group->code = str_pad($group->id, 4, '0', STR_PAD_LEFT);
         $group->save();
 
         return response()->json([

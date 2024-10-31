@@ -8,4 +8,25 @@ use Illuminate\Database\Eloquent\Model;
 class Kiosk extends Model
 {
     use HasFactory;
+    protected $table = 'kiosks';
+    protected $fillable = ['module_id', 'name', 'description'];
+
+    public static function show()
+    {
+        $kiosks = self::all();
+
+        $data = [];
+
+        foreach ($kiosks as $row) {
+            $data[] = [
+                'id' => $row->id,
+                'module' =>  Module::find($row->module_id)->only(['id', 'name']),
+                'name' => $row->name,
+                'description' => $row->description
+            ];
+        }
+
+        return $data;
+    }
+
 }

@@ -23,34 +23,7 @@
     </div>
     <div class="menu-inner-shadow"></div>
     <ul class="menu-inner py-1">
-      <!--  <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-home-outline"></i>
-                <div data-i18n="Dashboards">Dashboards</div>
-                <div class="badge bg-primary rounded-pill ms-auto">1</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="" class="menu-link">
-                        <div data-i18n="Web Reservations">Reservas Webs</div>
-                    </a>
-                </li>
-            </ul>
-        </li>-->
 
-        <!-- Reports -->
-        {{-- <li class="menu-header fw-medium mt-4">
-            <span class="menu-header-text" data-i18n="Count">Conteo</span>
-        </li>
-
-        <li class="menu-item">
-            <a href="" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-qrcode-scan"></i>
-                <div data-i18n="Registrar Conteo">Registrar Conteo</div>
-            </a>
-        </li>
- --}}
-        <!-- Boxes -->
         <li class="menu-header fw-medium mt-4">
             <span class="menu-header-text" data-i18n="Cont">Conteo</span>
         </li>
@@ -66,6 +39,13 @@
             <a href="{{ route('kiosks.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-food"></i>
                 <div data-i18n="Kiosks">kioskos</div>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="{{ route('modules.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-storefront-outline"></i>
+                <div data-i18n="Modules">Modulos</div>
             </a>
         </li>
 

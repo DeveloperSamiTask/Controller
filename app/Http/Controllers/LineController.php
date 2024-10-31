@@ -30,7 +30,7 @@ class LineController extends Controller
 
         // Generar el código con el id usando `str_pad` en el primer save
         $line->save();
-        $line->code = str_pad($line->id, 2, '0', STR_PAD_LEFT);
+        $line->code = str_pad($line->id, 3, '0', STR_PAD_LEFT);
         $line->save();
 
         return response()->json([

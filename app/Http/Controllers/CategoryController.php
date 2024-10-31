@@ -10,7 +10,6 @@ class CategoryController extends Controller
     public function index()
     {
         $title = 'Categorias';
-        // $categories = Category::get();
         return view('categories.index', compact('title'));
     }
 
@@ -22,8 +21,6 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        return response()->json($request);
-
         $category = new Category;
         $category->name = $request->name;
 

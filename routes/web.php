@@ -28,6 +28,22 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('admin.dashboard');
 });
 
+Route::controller(KioskController::class)->group(function () {
+    Route::get('Kioskos', 'index')->name('kiosks.index');
+    Route::get('showKiosks', 'show');
+    Route::post('insertKiosk', 'store');
+    Route::post('updateKiosk', 'update');
+    Route::post('deleteKiosk/{kiosk}', 'destroy');
+});
+
+Route::controller(ModuleController::class)->group(function () {
+    Route::get('Modulos', 'index')->name('modules.index');
+    Route::get('showModules', 'show');
+    Route::post('insertModule', 'store');
+    Route::post('updateModule', 'update');
+    Route::post('deleteModule/{module}', 'destroy');
+});
+
 Route::controller(CategoryController::class)->group(function () {
     Route::get('Categorias', 'index')->name('categories.index');
     Route::get('showCategories', 'show');
@@ -49,7 +65,7 @@ Route::controller(LineController::class)->group(function () {
     Route::post('updateLine', 'update');
 });
 
- 
+
 Route::controller(GroupController::class)->group(function () {
     Route::get('Grupos', 'index')->name('groups.index');
     Route::get('showGroups', 'show');
@@ -67,5 +83,3 @@ Route::controller(UnitMeasurementController::class)->group(function () {
 
 
 Route::resource('products', ProductController::class)->except(['show']);
-Route::resource('modules', ModuleController::class)->except(['show']);
-Route::resource('kiosks', KioskController::class)->except(['show']);
