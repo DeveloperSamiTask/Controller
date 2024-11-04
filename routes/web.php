@@ -56,6 +56,7 @@ Route::controller(FamilyController::class)->group(function () {
     Route::get('showFamilies', 'show');
     Route::post('insertFamily', 'store');
     Route::post('updateFamily', 'update');
+    Route::post('selectFamily', 'selectFamily');
 });
 
 Route::controller(LineController::class)->group(function () {
@@ -63,6 +64,7 @@ Route::controller(LineController::class)->group(function () {
     Route::get('showLines', 'show');
     Route::post('insertLine', 'store');
     Route::post('updateLine', 'update');
+    Route::post('selectLine', 'selectLine');
 });
 
 
@@ -79,6 +81,14 @@ Route::controller(UnitMeasurementController::class)->group(function () {
     Route::get('showUnitMeasurements', 'show');
     Route::post('insertMeasure', 'store');
     Route::post('updateMeasure', 'update');
+});
+
+Route::controller(ProductController::class)->group(function () {
+    Route::get('Produtos', 'index')->name('products.index');
+    Route::get('showProducts', 'show');
+    Route::post('insertProduct', 'store');
+    Route::post('updateProduct', 'update');
+    Route::post('deleteProduct/{product}', 'destroy');
 });
 
 

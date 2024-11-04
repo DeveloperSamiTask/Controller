@@ -30,4 +30,16 @@ class Group extends Model
         return $data;
     }
 
+    public static function sltcline($lineCode)
+    {
+        $groups = self::where('line_code', $lineCode)->get();
+        $data = [];
+        foreach ($groups as $row) {
+            $data[] = [
+                'code' => $row->code,
+                'name' => $row->name,
+            ];
+        }
+        return $data;
+    }
 }

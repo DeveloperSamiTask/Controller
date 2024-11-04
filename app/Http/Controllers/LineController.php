@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Family;
+use App\Models\Group;
 use App\Models\Line;
 use Illuminate\Http\Request;
 
@@ -55,4 +56,10 @@ class LineController extends Controller
         ]);
     }
 
+    public function selectLine(Request $request)
+    {
+        $lineCode = $request->input('line_code');
+        $groups = Group::sltcline($lineCode);
+        return response()->json($groups);
+    }
 }

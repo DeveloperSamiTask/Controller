@@ -6,9 +6,9 @@
 
         <h4 class="py-3 mb-4">
             <span class="text-muted fw-light">Dashboard /</span> Productos
-          </h4>
+        </h4>
 
-          <div class="card mb-4">
+        <div class="card mb-4">
             <div class="card-header border-bottom">
                 <h5 class="card-title">Lista de productos</h5>
             </div>
@@ -17,137 +17,97 @@
                     <thead class="table-light">
                         <tr>
                             <th></th>
+                            <th>SKU</th>
+                            <th>STARSOFT</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Familia</th>
+                            <th>Linea</th>
+                            <th>Grupo</th>
+                            <th>MEDIDA</th>
                             <th></th>
-                            <th>Codigo</th>
-                            <th>Codigo2</th>
-                            <th>Codigo3</th>
-                            <th>Nombre</th>
-                            <th>Categoria</th>
-                            <th>Unidad de medida</th>
-                            <th>Stock minimo</th>
+                            <th></th>
+                            <th></th>
                         </tr>
                     </thead>
                 </table>
             </div>
 
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasAddProduct"
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasProduct"
                 aria-labelledby="offcanvasAddProductLabel">
                 <div class="offcanvas-header">
-                    <h5 id="offcanvasAddProductLabel" class="offcanvas-title">Agregar Producto</h5>
+                    <h5 id="offcanvasTitle" class="offcanvas-title"></h5>
                     <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
                         aria-label="Close"></button>
                 </div>
                 <div class="offcanvas-body mx-0 flex-grow-0 h-100">
-                    <form class="add-new-product pt-0" id="addNewProductForm" onsubmit="return false">
+                    <form class="add-new-product pt-0" id="productForm" onsubmit="return false">
                         <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" id="code" placeholder="John Doe"
-                                name="code" aria-label="John Doe">
-                            <label for="code">Codigo</label>
+                            <input type="text" class="form-control" id="sku_starsoft" name="sku_starsoft"
+                                placeholder="0102001015">
+                            <label for="sku_starsoft">SKU Parafait</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" id="code_2" placeholder="John Doe"
-                                name="code_2" aria-label="John Doe">
-                            <label for="code_2">Codigo 2</label>
+                            <input type="text" class="form-control" id="description" name="description"
+                                placeholder="INCA KOLA 500 ML - PQT X 15 UND">
+                            <label for="description">Nombre</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" idcode_3" placeholder="John Doe"
-                                name="code_3" aria-label="John Doe">
-                            <label for="code_3">Codigo_3</label>
-                        </div>
-                        <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" id="name" placeholder="John Doe"
-                                name="name" aria-label="John Doe">
-                            <label for="name">Nombre</label>
-                        </div>
-                        <div class="form-floating form-floating-outline mb-4">
-                            <select id="category_id" name="category_id" class="select2 form-select">
-                              <option value="">Seleccionar</option>
-                              <option value="Australia">Australia</option>
-                              <option value="Bangladesh">Bangladesh</option>
-                              <option value="Belarus">Belarus</option>
-                              <option value="Brazil">Brazil</option>
-                              <option value="Canada">Canada</option>
-                              <option value="China">China</option>
-                              <option value="France">France</option>
-                              <option value="Germany">Germany</option>
-                              <option value="India">India</option>
-                              <option value="Indonesia">Indonesia</option>
-                              <option value="Israel">Israel</option>
+                            <select id="category" name="category" class="select2 form-select">
+                                <option value="">Seleccionar categoría</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->code }}">{{ $category->name }}</option>
+                                @endforeach
+
                             </select>
-                            <label for="category_id">Categoria</label>
+                            <label for="category">Categoria</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <select id="familie" name="familie_id" class="select2 form-select">
-                              <option value="">Seleccionar</option>
-                              <option value="Australia">Australia</option>
-                              <option value="Bangladesh">Bangladesh</option>
-                              <option value="Belarus">Belarus</option>
-                              <option value="Brazil">Brazil</option>
-                              <option value="Canada">Canada</option>
-                              <option value="China">China</option>
-                              <option value="France">France</option>
-                              <option value="Germany">Germany</option>
-                              <option value="India">India</option>
-                              <option value="Indonesia">Indonesia</option>
-                              <option value="Israel">Israel</option>
+                            <select id="family" name="family" class="select2 form-select">
+                                <option value="">Seleccionar familia</option>
+                                @foreach ($families as $family)
+                                    <option value="{{ $family->code }}">{{ $family->name }}</option>
+                                @endforeach
                             </select>
-                            <label for="familie">Familia</label>
+                            <label for="family">Familia</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <select id="group_id" name="group_id" class="select2 form-select">
-                              <option value="">Seleccionar</option>
-                              <option value="Australia">Australia</option>
-                              <option value="Bangladesh">Bangladesh</option>
-                              <option value="Belarus">Belarus</option>
-                              <option value="Brazil">Brazil</option>
-                              <option value="Canada">Canada</option>
-                              <option value="China">China</option>
-                              <option value="France">France</option>
-                              <option value="Germany">Germany</option>
-                              <option value="India">India</option>
-                              <option value="Indonesia">Indonesia</option>
-                              <option value="Israel">Israel</option>
+                            <select id="line" name="line" class="select2 form-select">
+                                <option value="">Seleccione una linea</option>
                             </select>
-                            <label for="group_id">Grupo</label>
+                            <label for="line">Linea</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <select id="line_id" name="line_id" class="select2 form-select">
-                              <option value="">Seleccionar</option>
-                              <option value="Australia">Australia</option>
-                              <option value="Bangladesh">Bangladesh</option>
-                              <option value="Belarus">Belarus</option>
-                              <option value="Brazil">Brazil</option>
-                              <option value="Canada">Canada</option>
-                              <option value="China">China</option>
-                              <option value="France">France</option>
-                              <option value="Germany">Germany</option>
-                              <option value="India">India</option>
-                              <option value="Indonesia">Indonesia</option>
-                              <option value="Israel">Israel</option>
+                            <select id="group" name="group" class="select2 form-select">
+                                <option value="">Seleccionar</option>
                             </select>
-                            <label for="line_id">Linea</label>
+                            <label for="group">Grupo</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <select id="unit_measurement_id" name="unit_measurement_id" class="select2 form-select">
-                              <option value="">Seleccionar</option>
-                              <option value="gr">Gramos</option>
-                              <option value="kg">Kilogramos</option>
-                              <option value="lt">Litros</option>
+                            <select id="measure" name="measure" class="select2 form-select">
+                                <option value="">Seleccionar unidad de medida</option>
+                                @foreach ($measures as $measure)
+                                    <option value="{{ $measure->code }}">{{ $measure->name }}</option>
+                                @endforeach
                             </select>
-                            <label for="unit_measurement_id">Unidad de medida</label>
+                            <label for="measure">Unidad de medida</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" id="add-user-company" class="form-control" placeholder="Web Developer"
-                                aria-label="jdoe1" name="companyName">
-                            <label for="add-user-company">Stock minimo</label>
+                            <input type="text" id="d_parafait" class="form-control"
+                                placeholder="INCA KOLA PERSONAL"name="d_parafait">
+                            <label for="d_parafait">Descripción parafait</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="text" id="d_book" class="form-control" placeholder="INCA KOLA"
+                                name="d_book">
+                            <label for="d_book">Descripción cuaderno</label>
                         </div>
                         <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
                         <button type="reset" class="btn btn-outline-secondary"
-                            data-bs-dismiss="offcanvas">Cancel</button>
+                            data-bs-dismiss="offcanvas">Cancelar</button>
                     </form>
                 </div>
             </div>
-
         </div>
     </div>
 @endsection
@@ -157,6 +117,6 @@
 
 @section('scripts')
 
-<script src="{{ asset('js/pages/product.js') }}"></script>
+    <script src="{{ asset('js/pages/product.js') }}"></script>
 
 @endsection

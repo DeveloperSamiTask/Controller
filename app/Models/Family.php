@@ -28,5 +28,6 @@ class Family extends Model
 
         return $data;
     }
+    
 
 }

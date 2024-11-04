@@ -37,7 +37,6 @@ $(function () {
                     {
                         className: "control",
                         searchable: !1,
-                        orderable: !1,
                         responsivePriority: 1,
                         targets: 0,
                         render: function (t, e, n, s) {
@@ -46,7 +45,6 @@ $(function () {
                     },
                     {
                         targets: 1,
-                        orderable: !1,
                         render: function (t, e, s, n) {
                             return `${t}`;
                         },

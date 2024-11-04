@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Family;
+use App\Models\Line;
 use Illuminate\Http\Request;
 
 class FamilyController extends Controller
@@ -53,5 +54,12 @@ class FamilyController extends Controller
             'message' => 'Familia actualizada exitosamente'
         ]);
     }
+    public function selectFamily(Request $request)
+    {
+        $lineId = $request->input('family_code');
 
+        $lines = Line::sltcfamily($lineId);
+
+        return response()->json($lines);
+    }
 }
