@@ -42,6 +42,7 @@
                 </div>
                 <div class="offcanvas-body mx-0 flex-grow-0 h-100">
                     <form class="add-new-product pt-0" id="productForm" onsubmit="return false">
+                        <input type="hidden" id="productId" name="productId">
                         <div class="form-floating form-floating-outline mb-4">
                             <input type="text" class="form-control" id="sku_starsoft" name="sku_starsoft"
                                 placeholder="0102001015">

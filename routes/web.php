@@ -88,7 +88,7 @@ Route::controller(ProductController::class)->group(function () {
     Route::get('showProducts', 'show');
     Route::post('insertProduct', 'store');
     Route::post('updateProduct', 'update');
-    Route::post('deleteProduct/{product}', 'destroy');
+    Route::delete('deleteProduct/{product}', 'destroy');
 });
 
 

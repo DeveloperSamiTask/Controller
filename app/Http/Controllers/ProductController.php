@@ -57,20 +57,36 @@ class ProductController extends Controller
     }
 
 
-
-
-    public function edit(Product $product)
-    {
-        //
-    }
-
     public function update(Request $request, Product $product)
     {
-        //
+        $product = Product::findOrFail($request->productId);
+        $product->sku_starsoft = $request->sku_starsoft;
+        $product->description = $request->description;
+        $product->unit_measure = $request->measure;
+        $product->category_code = $request->category;
+        $product->family_code = $request->family;
+        $product->line_code = $request->line;
+        $product->group_code = $request->group;
+        $product->parafait_description = $request->d_parafait;
+        $product->description_book = $request->d_book;
+
+        $product->save();
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto actualizado exitosamente'
+        ]);
     }
 
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto eliminado exitosamente'
+        ]);
     }
 }

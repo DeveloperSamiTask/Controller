@@ -53,9 +53,13 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            return '<div class="d-flex align-items-sm-center justify-content-sm-center"><button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button></div>';
+                            return (
+                                '<div class="d-flex align-items-sm-center justify-content-sm-center">' +
+                                '<button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>' +
+                                '<a href="app-invoice-preview.html" data-bs-toggle="tooltip" class="text-body" data-bs-placement="top" aria-label="Preview Invoice" data-bs-original-title="Preview Invoice"><i class="mdi mdi-eye-outline mdi-20px mx-1"></i></a><a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_delete" data-bs-placement="top" aria-label="Eliminar producto" data-bs-original-title="Delete Invoice"><i class="mdi mdi-delete-outline mdi-20px mx-1"></i></a></div>'
+                            );
                         },
-                    }
+                    },
                 ],
                 order: [2, "asc"],
                 dom: '<"card-header d-flex border-top rounded-0 flex-wrap py-md-0"<"me-5 ms-n2"f><"d-flex justify-content-start justify-content-md-end align-items-baseline"<"dt-action-buttons d-flex align-items-start align-items-md-center justify-content-sm-center mb-3 mb-sm-0 gap-3"lB>>>t<"row mx-1"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
@@ -337,18 +341,63 @@ $(function () {
 
         $("#offcanvasTitle").text("Editar Producto");
 
-        $("#product_id").val(rowData.id);
-        $("#category").val(rowData.category_id).trigger("change");
-        $("#product").val(rowData.name);
-        $("#description .ql-editor").html(rowData.description);
-        $("#pricelj").val(rowData.pricelj);
-        $("#pricefds").val(rowData.pricefds);
-        $("#stock").val(rowData.stock);
-        $("#limit").val(rowData.guest);
+        $("#productId").val(rowData.id);
+        $("#sku_starsoft").val(rowData.sku_starsoft);
+        $("#category").val(rowData.category_code).trigger("change");
+        $("#family").val(rowData.family_code).trigger("change");
+        $("#line").val(rowData.line_code).trigger("change");
+        $("#group").val(rowData.group_code).trigger("change");
+        $("#measure").val(rowData.measure_code).trigger("change");
+        $("#description").val(rowData.description);
+        $("#d_parafait").val(rowData.d_parafait);
+        $("#d_book").val(rowData.d_book);
+        $("#unit_measure").val(rowData.unit_measure);
 
-        $("#offcanvasEcommerceCategoryList").offcanvas("show");
-        $("#subcategory").val(rowData.subcategory_id).trigger("change");
+        $("#offcanvasProduct").offcanvas("show");
         $(".data-submit").text("Editar");
+    });
+    t.on("click", ".datatable_delete", function () {
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
+
+        Swal.fire({
+            title: "¿Estás seguro?",
+            text: "Esta acción no se puede deshacer",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Sí, eliminar",
+        }).then((willDelete) => {
+            if (willDelete.isConfirmed) {
+                // `isConfirmed` es la propiedad correcta para verificar la confirmación
+                blockUI();
+
+                $.ajax({
+                    url: "deleteProduct/" + rowData.id,
+                    type: "DELETE",
+                    headers: {
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    dataType: "json",
+                })
+                    .done((data) => {
+                        t.DataTable().ajax.reload();
+                        Toast.fire({
+                            icon: data.icon,
+                            title: data.message,
+                        });
+                    })
+                    .fail((error) => {
+                        console.error("Error:", error);
+                    })
+                    .always(() => {
+                        $.unblockUI();
+                    });
+            } else {
+                Swal.close();
+            }
+        });
     });
 
     const f = document.getElementById("productForm"),
@@ -465,6 +514,7 @@ $(function () {
     }
 
     function selectFamily(family, code) {
+        blockUI();
         $.ajax({
             url: "selectFamily",
             method: "POST",
@@ -490,7 +540,9 @@ $(function () {
             .fail((error) => {
                 console.log(error.responseText);
             })
-            .always(() => {});
+            .always(() => {
+                $.unblockUI();
+            });
     }
 
     function selectLine(line, code) {
@@ -533,6 +585,15 @@ $(function () {
                 text: "Seleccione una linea",
             })
         );
+    }
+
+    function blockUI() {
+        $.blockUI({
+            message:
+                '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+            css: { backgroundColor: "transparent", border: "0" },
+            overlayCSS: { opacity: 0.5 },
+        });
     }
 
     const Toast = Swal.mixin({
