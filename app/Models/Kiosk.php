@@ -29,4 +29,10 @@ class Kiosk extends Model
         return $data;
     }
 
+    public static function slctKiosk($moduleId)
+    {
+        return self::where('module_id', $moduleId)
+            ->get(['id', 'name'])
+            ->toArray();
+    }
 }

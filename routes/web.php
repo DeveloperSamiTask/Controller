@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\distributionController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\HomeController;
@@ -41,6 +42,7 @@ Route::controller(ModuleController::class)->group(function () {
     Route::get('showModules', 'show');
     Route::post('insertModule', 'store');
     Route::post('updateModule', 'update');
+    Route::post('selectModule', 'select');
     Route::post('deleteModule/{module}', 'destroy');
 });
 
@@ -91,5 +93,6 @@ Route::controller(ProductController::class)->group(function () {
     Route::delete('deleteProduct/{product}', 'destroy');
 });
 
-
-Route::resource('products', ProductController::class)->except(['show']);
+Route::controller(distributionController::class)->group(function () {
+    Route::get('Distribucion', 'index')->name('distribution.index');
+});

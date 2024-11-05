@@ -11,6 +11,15 @@ class Module extends Model
     protected $table = 'modules';
     protected $fillable = ['code', 'name'];
 
+    public function kiosks()
+    {
+        return $this->hasManyThrough(Kiosk::class, 'kiosk_product');
+    }
+
+    public function products()
+    {
+        return $this->hasManyThrough(Product::class, 'kiosk_product');
+    }
 
     public static function show()
     {
@@ -28,5 +37,4 @@ class Module extends Model
 
         return $data;
     }
-
 }

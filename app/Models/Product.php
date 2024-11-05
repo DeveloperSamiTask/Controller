@@ -36,6 +36,12 @@ class Product extends Model
         return $this->belongsTo(UnitMeasurement::class, 'unit_measure', 'code');
     }
 
+    public function kiosks()
+    {
+        return $this->belongsToMany(Kiosk::class, 'kiosk_product')
+                    ->withPivot('module_id');
+    }
+
     public static function show()
     {
         $products = self::all();
