@@ -30,9 +30,9 @@ class Line extends Model
     }
 
 
-    public static function sltcfamily($categoryId)
+    public static function sltcfamily($lineId)
     {
-        return self::where('family_code', $categoryId)
+        return self::where('family_code', $lineId)
             ->get(['code', 'name'])
             ->toArray();
     }

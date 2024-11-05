@@ -37,4 +37,5 @@ class Module extends Model
 
         return $data;
     }
+
 }

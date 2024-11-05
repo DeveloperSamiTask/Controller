@@ -34,6 +34,7 @@ Route::controller(KioskController::class)->group(function () {
     Route::get('showKiosks', 'show');
     Route::post('insertKiosk', 'store');
     Route::post('updateKiosk', 'update');
+    Route::post('selectKiosk', 'select');
     Route::post('deleteKiosk/{kiosk}', 'destroy');
 });
 

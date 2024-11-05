@@ -18,10 +18,18 @@ $(function () {
     m.length &&
         m.each(function () {
             var sm = $(this);
-            select2Focus(sm),
+            const placeholders = {
+                category: 'categoria',
+                family: 'familia',
+                line: 'linea',
+                group: 'grupo',
+                measure: 'unidad de medida',
+                kiosk: 'kioskos',
+            };
+                select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: sm.parent(),
-                    placeholder: sm.data("placeholder"),
+                    placeholder: `Seleccionar ${placeholders[sm[0].id]}`,
                 });
         }),
         t.length &&
@@ -320,14 +328,6 @@ $(function () {
     $("#family").change(function () {
         var familyCode = $(this).val();
         selectFamily(familyCode);
-
-        $("#group").empty();
-        $("#group").append(
-            $("<option>", {
-                value: "",
-                text: "Seleccione un grupo",
-            })
-        );
     });
 
     $("#line").change(function () {
@@ -352,6 +352,7 @@ $(function () {
         $("#d_parafait").val(rowData.d_parafait);
         $("#d_book").val(rowData.d_book);
         $("#unit_measure").val(rowData.unit_measure);
+        $("#kiosk").val(rowData.kiosks).trigger("change");
 
         $("#offcanvasProduct").offcanvas("show");
         $(".data-submit").text("Editar");
@@ -362,12 +363,15 @@ $(function () {
 
         Swal.fire({
             title: "¿Estás seguro?",
-            text: "Esta acción no se puede deshacer",
+            text: "¡No podrás recuperar este registro!",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Sí, eliminar",
+            confirmButtonText: "Si, eliminar",
+            customClass: {
+              confirmButton: "btn btn-primary me-3 waves-effect waves-light",
+              cancelButton: "btn btn-outline-secondary waves-effect",
+            },
+            buttonsStyling: false,
         }).then((willDelete) => {
             if (willDelete.isConfirmed) {
                 // `isConfirmed` es la propiedad correcta para verificar la confirmación
@@ -398,6 +402,7 @@ $(function () {
                 Swal.close();
             }
         });
+
     });
 
     const f = document.getElementById("productForm"),
@@ -479,7 +484,8 @@ $(function () {
                     icon: data.icon,
                     title: data.message,
                 });
-                resetForm();
+                $("#offcanvasProduct").offcanvas("hide");
+                // resetForm();
             })
             .catch((error) => {
                 console.error("Error:", error);
@@ -492,26 +498,8 @@ $(function () {
     $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {
         f.reset();
         fv.resetForm(true);
-
-        $("#category").val(null).trigger("change");
-        $("#family").val(null).trigger("change");
-        $("#measure").val(null).trigger("change");
-        $("#line").append(
-            $("<option>", {
-                value: "",
-                text: "Seleccione una linea",
-            })
-        );
+        $("#category, #family, #line, #group, #kiosk, #measure").val(null).trigger("change");;
     });
-
-    function blockUI() {
-        $.blockUI({
-            message:
-                '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
-            css: { backgroundColor: "transparent", border: "0" },
-            overlayCSS: { opacity: 0.5 },
-        });
-    }
 
     function selectFamily(family, code) {
         blockUI();
@@ -527,7 +515,19 @@ $(function () {
         })
             .done((data) => {
                 $("#line").empty();
-
+                $("#line").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccione una linea",
+                    })
+                );
+                $("#group").empty();
+                $("#group").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccione un grupo",
+                    })
+                );
                 $.each(data, function (index, group) {
                     $("#line").append(
                         $("<option>", {
@@ -546,6 +546,7 @@ $(function () {
     }
 
     function selectLine(line, code) {
+        blockUI();
         $.ajax({
             url: "selectLine",
             method: "POST",
@@ -556,7 +557,12 @@ $(function () {
         })
             .done((data) => {
                 $("#group").empty();
-
+                $("#group").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccione una grupo",
+                    })
+                );
                 $.each(data, function (index, group) {
                     $("#group").append(
                         $("<option>", {
@@ -569,22 +575,15 @@ $(function () {
             .fail((error) => {
                 console.log(error.responseText);
             })
-            .always(() => {});
+            .always(() => {
+                $.unblockUI();
+            });
     }
 
     function resetForm() {
         f.reset();
         fv.resetForm(true);
-
-        $("#category").val(null).trigger("change");
-        $("#family").val(null).trigger("change");
-        $("#measure").val(null).trigger("change");
-        $("#line").append(
-            $("<option>", {
-                value: "",
-                text: "Seleccione una linea",
-            })
-        );
+        $("#category, #family, #line, #group, #kiosk, #measure").val(null).trigger("change");;
     }
 
     function blockUI() {

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Log;
 
 class Product extends Model
 {
@@ -31,21 +33,27 @@ class Product extends Model
     {
         return $this->belongsTo(Group::class, 'group_code');
     }
+
     public function measure()
     {
         return $this->belongsTo(UnitMeasurement::class, 'unit_measure', 'code');
     }
 
-    public function kiosks()
+    // public function kiosks()
+    // {
+    //     return $this->belongsToMany(Kiosk::class, 'kiosk_product')
+    //                 ->withPivot('module_id');
+    // }
+
+    public function kiosks(): BelongsToMany
     {
-        return $this->belongsToMany(Kiosk::class, 'kiosk_product')
-                    ->withPivot('module_id');
+        return $this->belongsToMany(Kiosk::class);
     }
 
     public static function show()
     {
-        $products = self::all();
-
+        $products = self::with('kiosks')->get();
+        Log::info($products);
         $data = [];
 
         foreach ($products as $row) {
@@ -66,9 +74,18 @@ class Product extends Model
                 'group_code' => $row->group_code,
                 'd_parafait' => $row->parafait_description,
                 'd_book' => $row->description_book,
+                'kiosks' =>  $row->kiosks->pluck('id'),
             ];
         }
 
         return $data;
     }
+
+    // public static function full($kioskId)
+    // {
+    //     return self::where('module_id', $kioskId)
+    //         ->get(['id', 'name'])
+    //         ->toArray();
+    // }
+
 }

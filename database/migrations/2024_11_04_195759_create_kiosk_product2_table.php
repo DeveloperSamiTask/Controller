@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('kiosk_product', function (Blueprint $table) {
+        Schema::create('kiosk_product2', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('module_id');
             $table->unsignedBigInteger('kiosk_id');
@@ -37,6 +37,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kiosk_product');
+        Schema::dropIfExists('kiosk_product2');
     }
 };

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Family;
+use App\Models\Kiosk;
 use App\Models\Product;
 use App\Models\UnitMeasurement;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ class ProductController extends Controller
         $categories = Category::all();
         $families = Family::all();
         $measures = UnitMeasurement::all();
-        return view('products.index', compact('title', 'categories', 'measures', 'families'));
+        $kiosks = Kiosk::get(['id', 'name']);
+        return view('products.index', compact('title', 'categories', 'measures', 'families', 'kiosks'));
     }
 
     public function show()
@@ -49,6 +51,9 @@ class ProductController extends Controller
         // Guardamos nuevamente para actualizar el SKU
         $product->save();
 
+        // Se asignan los productos a los kiskos en la tabla pivot kiosk_product
+        $product->kiosks()->attach($request->kiosk);
+
         return response()->json([
             'success' => true,
             'icon' => 'success',
@@ -57,7 +62,7 @@ class ProductController extends Controller
     }
 
 
-    public function update(Request $request, Product $product)
+    public function update(Request $request)
     {
         $product = Product::findOrFail($request->productId);
         $product->sku_starsoft = $request->sku_starsoft;
@@ -71,6 +76,7 @@ class ProductController extends Controller
         $product->description_book = $request->d_book;
 
         $product->save();
+        $product->kiosks()->sync($request->kiosk);
 
         return response()->json([
             'success' => true,

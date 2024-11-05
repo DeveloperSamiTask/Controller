@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kiosk;
 use App\Models\Module;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class KioskController extends Controller
@@ -50,8 +51,17 @@ class KioskController extends Controller
             'message' => 'Categoría actualizada exitosamente'
         ]);
     }
+
     public function destroy(Kiosk $kiosk)
     {
         $kiosk->delete();
     }
+
+    public function select(Request $request)
+    {
+        $kiosk = Kiosk::findOrFail($request->input('kiosk_id'));
+        $products = $kiosk->products;
+        return response()->json($products);
+    }
+
 }

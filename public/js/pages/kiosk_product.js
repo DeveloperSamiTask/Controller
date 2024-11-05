@@ -18,10 +18,16 @@ $(function () {
     m.length &&
         m.each(function () {
             var sm = $(this);
+            const placeholders = {
+                category: 'categoria',
+                family: 'familia',
+                line: 'linea',
+                group: 'grupo',
+            };
             select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: sm.parent(),
-                    placeholder: sm.data("placeholder"),
+                    placeholder: `Seleccionar ${placeholders[sm[0].id]}`,
                 });
         }),
         t.length &&
@@ -316,9 +322,7 @@ $(function () {
 
     $("#kiosk").change(function () {
         var kiosk = $(this).val();
-        console.log(kiosk);
-
-        //selectLine(lineCode);
+        selectKiosk(kiosk);
     });
 
     t.on("click", ".datatable_delete", function () {
@@ -450,6 +454,44 @@ $(function () {
                         $("<option>", {
                             value: group.id,
                             text: group.name,
+                        })
+                    );
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+    }
+
+    function selectKiosk(kiosk, code) {
+        blockUI();
+        $.ajax({
+            url: "selectKiosk",
+            method: "POST",
+            data: { kiosk_id: kiosk },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                console.log(data);
+                $("#products").empty();
+                $("#products").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccionar productos",
+                    })
+                );
+                $.each(data, function (index, group) {
+                    console.log(group);
+
+                    $("#products").append(
+                        $("<option>", {
+                            value: group.id,
+                            text: group.description,
                         })
                     );
                 });
