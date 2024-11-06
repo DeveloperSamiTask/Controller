@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kiosk;
 use App\Models\Module;
+use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,39 +20,72 @@ class CountController extends Controller
 
     public function listProducts()
     {
+        // Obtener los parámetros de la solicitud
         $moduleId = request('module');
         $kioskId = request('kiosk');
         $recordDate = Carbon::createFromFormat('d-m-Y', request('date'))->format('Y-m-d'); // Convertir la fecha
         $tableName = request('table');
 
+        // Buscar el Kiosk
         $kiosk = Kiosk::find($kioskId);
 
+        // Si no se encuentra el Kiosk, retornar un error
         if (!$kiosk) {
             return response()->json(['error' => 'Kiosk not found'], 404);
         }
 
-        $productIds = $kiosk->products()->pluck('id');
+        // Obtener los productos del Kiosk
+        $productIds = $kiosk->products()->where('kiosk_product.status', 1)->pluck('id');
 
-        $records = $productIds->map(function ($productId) use ($moduleId, $kioskId, $recordDate) {
-            return [
-                'module_id' => $moduleId,
-                'kiosk_id' => $kioskId,
-                'product_id' => $productId,
-                'quantity' => 0,
-                'record' => $recordDate,
-                'user' => 1,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        })->toArray();
+        // Si no hay productos activos, retornar respuesta vacía o mensaje
+        if ($productIds->isEmpty()) {
+            return response()->json(['message' => 'No active products found for this kiosk'], 404);
+        }
 
-        // Inserta o actualiza solo si no existe un registro idéntico
-        DB::table($tableName)->upsert($records, ['kiosk_id', 'product_id', 'record']);
+        // Recolectar los registros a insertar
+        $newRecords = [];
+        foreach ($productIds as $productId) {
+            // Verificar si el registro ya existe para el producto, el kiosk y la fecha
+            $existingRecord = DB::table($tableName)
+                ->where('kiosk_id', $kioskId)
+                ->where('product_id', $productId)
+                ->where('record', $recordDate)
+                ->exists();
 
-        // Retorna los registros actualizados
-        return DB::table($tableName)
+            // Si el registro no existe, lo preparamos para insertar
+            if (!$existingRecord) {
+                $newRecords[] = [
+                    'module_id' => $moduleId,
+                    'kiosk_id' => $kioskId,
+                    'product_id' => $productId,
+                    'quantity' => 0, // Ajustar la cantidad si es necesario
+                    'record' => $recordDate,
+                    'user' => 1, // Ajusta el valor del usuario según corresponda
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+        }
+
+        // Insertar los nuevos registros si los hay
+        if (!empty($newRecords)) {
+            DB::table($tableName)->insert($newRecords);
+        }
+
+        // Obtener los registros del día actual para el kiosk
+        $records = DB::table($tableName)
             ->where('kiosk_id', $kioskId)
             ->where('record', $recordDate)
             ->get();
+
+        // Agregar el nombre del producto a cada registro
+        $recordsWithProductName = $records->map(function ($record) {
+            $product = Product::find($record->product_id); // Encontrar el producto relacionado
+            $record->product_name = $product ? $product->description : 'Producto no encontrado';
+            return $record;
+        });
+
+        // Retornar los registros con el nombre del producto
+        return response()->json($recordsWithProductName);
     }
 }

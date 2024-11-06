@@ -55,6 +55,9 @@
                                         CONTEO DEL DIA
                                     </th>
                                     <th rowspan="2">
+                                        FECHA
+                                    </th>
+                                    <th rowspan="2">
                                         OBSERVACION
                                     </th>
                                 </tr>
@@ -64,24 +67,28 @@
                                     <td>CERVEZA CRISTAL 1 LT CAJA X 12
                                     </td>
                                     <td class="editable"></td>
+                                    <td class=""></td>
                                     <td class="editable"></td>
                                 </tr>
                                 <tr>
                                     <td>INCA KOLA 3 LT X PQT 4
                                     </td>
                                     <td class="editable"></td>
+                                    <td class=""></td>
                                     <td class="editable"></td>
                                 </tr>
                                 <tr>
                                     <td>AGUA SAN LUIS CAJA X 20 LT SIN GAS
                                     </td>
                                     <td class="editable"></td>
+                                    <td class=""></td>
                                     <td class="editable"></td>
                                 </tr>
                                 <tr>
                                     <td>CONCENTRADO DE CHICHA BLS X 2 LT
                                     </td>
                                     <td class="editable"></td>
+                                    <td class=""></td>
                                     <td class="editable"></td>
                                 </tr>
                             </tbody>
