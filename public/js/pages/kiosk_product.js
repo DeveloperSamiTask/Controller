@@ -62,7 +62,7 @@ $(function () {
                                             <i class="bx bx-x"></i>
                                         </span>
                                         </span>
-                                        <span class="switch-label">${t ? 'Actico' : 'Inactivo'}</span>
+                                        <span class="switch-label">${t ? 'Activo' : 'Inactivo'}</span>
                                     </label>`);
                         },
                     },
@@ -137,7 +137,14 @@ $(function () {
     $("#kiosk").change(function () {
         var kiosk = $(this).val();
         selectKiosk(kiosk);
-        $('#addProducts').attr('disabled', false);
+    });
+
+    $("#products").change(function () {
+        var product = $(this).val();
+        $('#addProducts').attr('disabled', true);
+        if(product.length > 0){
+            $('#addProducts').attr('disabled', false);
+        }
     });
 
     $(document).on('change', '#statusProduct', function () {
@@ -180,28 +187,33 @@ $(function () {
     $("#addProducts").on("click", function () {
         const products = $('#products').val();
         const kiosk = $('#kiosk').val();
-        blockUI();
-        $.ajax({
-            url: "insertKioskProduct",
-            method: "POST",
-            data: { kiosk: kiosk, products: products },
-            headers: {
-                "X-CSRF-TOKEN": csrfToken,
-            },
-        })
-            .done((data) => {
-                selectKiosk(kiosk);
-                Toast.fire({
-                    icon: data.icon,
-                    title: data.message,
+
+        if(products.length > 0){
+            blockUI();
+            $.ajax({
+                url: "insertKioskProduct",
+                method: "POST",
+                data: { kiosk: kiosk, products: products },
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                },
+            })
+                .done((data) => {
+                    selectKiosk(kiosk);
+                    Toast.fire({
+                        icon: data.icon,
+                        title: data.message,
+                    });
+                })
+                .fail((error) => {
+                    console.log(error.responseText);
+                })
+                .always(() => {
+                    $.unblockUI();
                 });
-            })
-            .fail((error) => {
-                console.log(error.responseText);
-            })
-            .always(() => {
-                $.unblockUI();
-            });
+
+
+        }
 
     });
 
