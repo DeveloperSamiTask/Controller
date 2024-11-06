@@ -88,4 +88,34 @@ class CountController extends Controller
         // Retornar los registros con el nombre del producto
         return response()->json($recordsWithProductName);
     }
+
+
+    public function update(Request $request)
+    {
+        $recordId = $request->record_id;
+        $attribute = $request->attribute;
+        $newValue = $request->new_value;
+
+        // Si el atributo es 'quantity', redondeamos el valor
+        if ($attribute == 'quantity') {
+            // Redondear a dos decimales
+            $newValue = round($newValue, 2);
+        }
+
+        // Actualizar el registro en la tabla dinámica
+        $updated = DB::table($request->table) // Usamos la tabla dinámica proporcionada en la solicitud
+            ->where('id', $recordId) // Condición para encontrar el registro
+            ->update([$attribute => $newValue]); // Actualizamos el atributo especificado
+
+        // Si no se actualizó ningún registro, retornar un error
+        if ($updated === 0) {
+            return response()->json(['error' => 'Record not found or no changes made'], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto actualizado exitosamente'
+        ]);
+    }
 }
