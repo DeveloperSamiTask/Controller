@@ -346,7 +346,7 @@ $(function () {
         $("#category").val(rowData.category_code).trigger("change");
         $("#family").val(rowData.family_code).trigger("change");
         $("#line").val(rowData.line_code).trigger("change");
-        $("#group").val(rowData.line_code).trigger("change");
+        $("#group").val(rowData.group_code).trigger("change");
         $("#measure").val(rowData.measure_code).trigger("change");
         $("#product_group").val(rowData.group_id).trigger("change");
         $("#description").val(rowData.description);

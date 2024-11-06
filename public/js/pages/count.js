@@ -5,7 +5,6 @@ $(function () {
         n,
         s,
         t,
-        csrfToken = $('meta[name="csrf-token"]').attr("content"),
         today = new Date();
 
     s = (
@@ -35,47 +34,61 @@ $(function () {
                 });
         });
 
-    //TODO: INIT EDITABLE */
+    // TODO: INIT EDITABLE
     let isCellEdited = false;
-    let editedDataTank;
+    let editedDataCell;
     let editedCellValue;
-    let editedDate;
-    let nameBowl;
+    let editedRecordId;
+    let editedAttribute;
 
     // Function to enable cell editing
     function enableEditing(cell) {
-        $(cell).attr("contenteditable", true);
-        $(cell).attr("inputmode", "numeric");
+        $(cell).attr("contenteditable", true); // Habilitar la edición
+        $(cell).attr("inputmode", "numeric"); // Establecer el tipo de entrada a numérico para cantidades
 
-        // Save the data-tank, cell value, and date
-        editedDataTank = $(cell).data("tank");
+        // Guardar los datos relevantes para saber qué se está editando
+        editedDataCell = $(cell);
         editedCellValue = $(cell).text();
-        editedDate = $(cell).data("date");
-        nameBowl = $(cell).data("name");
+        editedRecordId = $(cell).data("record-id");
+        editedAttribute = $(cell).data("attribute"); // "quantity" o "observation"
 
-        // Focus on the cell for tablets
+        // Focus en la celda para mejorar la experiencia del usuario
         $(cell).focus();
         isCellEdited = true;
     }
 
     // Function to disable cell editing
     function disableEditing(cell) {
-        $(cell).removeAttr("contenteditable");
+        $(cell).removeAttr("contenteditable"); // Deshabilitar la edición
         isCellEdited = false;
     }
 
-    // Enable editing when clicking on an editable cell1
+    // Enable editing when clicking on an editable cell
     $(".editable").click(function () {
-        // Before enabling the new cell, save the changes of the current cell
+        // Antes de habilitar la nueva celda, guarda los cambios de la celda actual
         if (
-            editedDataTank !== undefined &&
+            editedDataCell !== undefined &&
             editedCellValue !== undefined &&
-            editedDate !== undefined
+            editedRecordId !== undefined
         ) {
-            saveChanges();
         }
 
+        // Habilita la celda actual para su edición
         enableEditing(this);
+    });
+
+    // Opcionalmente, guarda los cambios al presionar la tecla 'Enter' o al perder el foco
+    $(".editable").on("blur", function () {
+        // Guarda los cambios cuando el foco se pierde (click fuera de la celda)
+        if (isCellEdited) {
+        }
+    });
+
+    $(".editable").on("keydown", function (event) {
+        // Guarda los cambios cuando se presiona la tecla 'Enter'
+        if (event.key === "Enter") {
+            event.preventDefault(); // Evita que se cree una nueva línea
+        }
     });
 
     $("#module").change(function () {
@@ -87,29 +100,102 @@ $(function () {
         getProducts(kiosk, module, table, date);
     });
 
-    function getProducts(kiosk, module, table, date) {
-        blockUI();
+    $("#date_filter").change(function () {
+        var kiosk = $("#module").val();
+        var table = $("#module").find("option:selected").data("table");
+        var module = $("#module").find("option:selected").data("module");
 
+        console.log(this.value);
+
+        getProducts(kiosk, module, table, this.value);
+    });
+
+    function getProducts(kiosk, module, table, date) {
+        blockUI(); // Inicia el bloqueo de la interfaz de usuario (UI)
+        
         $.ajax({
-            url: "listProducts",
-            type: "GET",
+            url: "listProducts", // Endpoint de la API
+            type: "GET", // Tipo de solicitud HTTP
             data: {
-                module: module,
+                module: module, // Parámetros de búsqueda
                 kiosk: kiosk,
                 date: date,
                 table: table,
             },
-            dataType: "json",
+            dataType: "json", // Espera recibir una respuesta en formato JSON
         })
             .done(function (response) {
-                console.log(response);
+                // Asegurarse de que la respuesta tenga los datos esperados
+                if (response && response.length > 0) {
+                    // Procesar los datos
+                    renderTable(response); // Llamada a renderTable con los productos obtenidos
+                }
             })
             .fail(function (error) {
+                let tableBody = $("#table-count tbody"); // Suponiendo que tienes una tabla con el id 'table-count'
+                tableBody.empty(); // Limpiar los datos existentes en la tabla
                 console.error("Error:", error.responseText);
             })
-            .always(function (response) {
-                $.unblockUI();
+            .always(function () {
+                $.unblockUI(); // Liberar el bloqueo de la interfaz de usuario
             });
+    }
+
+    function renderTable(products) {
+        let tableBody = $("#table-count tbody"); // Suponiendo que tienes una tabla con el id 'table-count'
+        tableBody.empty(); // Limpiar los datos existentes en la tabla
+
+        // Recorrer cada producto y agregarlo como una fila
+        products.forEach((product) => {
+            let row = `<tr>
+                <td>${product.product_name}</td>
+                <td class="editable" data-attribute="quantity" data-record-id="${product.id}" contenteditable="true">${product.quantity}</td>
+                <td>${product.record}</td>
+                <td class="editable" data-attribute="observation" data-record-id="${product.id}" contenteditable="true">${product.observation}</td>
+            </tr>`;
+            tableBody.append(row); // Agregar la nueva fila a la tabla
+        });
+
+        // Hacer que las celdas sean editables y capturar los cambios
+        $(".editable").on("blur", function () {
+            var newValue = $(this).text(); // Obtener el nuevo valor de la celda
+            var attribute = $(this).data("attribute");
+            var recordId = $(this).data("record-id");
+
+            // Enviar el nuevo valor al servidor para actualizar el producto
+            updateProduct(recordId, attribute, newValue);
+        });
+    }
+
+    function updateProduct(recordId, attribute, newValue) {
+        var table = $("#module").find("option:selected").data("table"),
+            csrf_token = $('meta[name="csrf-token"]').attr("content");
+        console.log(recordId, attribute, newValue, table);
+
+        $.ajax({
+            url: "updateCount", // Endpoint para actualizar el producto
+            type: "POST", // Tipo de solicitud HTTP
+            data: {
+                record_id: recordId,
+                attribute: attribute,
+                new_value: newValue,
+                table: table,
+                _token: csrf_token,
+            },
+            dataType: "json",
+            success: function (response) {
+                console.log(response);
+
+                if (response.success) {
+                    console.log("Producto actualizado correctamente");
+                } else {
+                    console.error("Error al actualizar el producto");
+                }
+            },
+            error: function (error) {
+                console.error("Error:", error.responseText);
+            },
+        });
     }
 
     function blockUI() {

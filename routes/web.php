@@ -114,4 +114,5 @@ Route::controller(distributionController::class)->group(function () {
 Route::controller(CountController::class)->group(function () {
     Route::get('Conteo', 'index')->name('count.index');
     Route::get('listProducts', 'listProducts');
+    Route::post('updateCount', 'update');
 });
