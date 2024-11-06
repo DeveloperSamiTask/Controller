@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CountController;
 use App\Http\Controllers\distributionController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\GroupController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGroupController;
 use App\Http\Controllers\UnitMeasurementController;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\Framework\Constraint\Count;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,4 +109,9 @@ Route::controller(ProductGroupController::class)->group(function () {
 Route::controller(distributionController::class)->group(function () {
     Route::get('Distribucion', 'index')->name('distribution.index');
     Route::post('insertKioskProduct', 'store');
+});
+
+Route::controller(CountController::class)->group(function () {
+    Route::get('Conteo', 'index')->name('count.index');
+    Route::get('listProducts', 'listProducts');
 });

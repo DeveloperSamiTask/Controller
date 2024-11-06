@@ -22,13 +22,12 @@
     </div>
     <div class="menu-inner-shadow"></div>
     <ul class="menu-inner py-1">
-
         <li class="menu-header fw-medium mt-4">
             <span class="menu-header-text" data-i18n="Cont">Conteo</span>
         </li>
 
         <li class="menu-item">
-            <a href="" class="menu-link">
+            <a href="{{ route('count.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-cash-sync"></i>
                 <div data-i18n="Register count">Registrar conteo</div>
             </a>

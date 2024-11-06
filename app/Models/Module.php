@@ -9,12 +9,8 @@ class Module extends Model
 {
     use HasFactory;
     protected $table = 'modules';
-    protected $fillable = ['code', 'name'];
+    protected $fillable = ['code', 'name', 'table'];
 
-    public function kiosks()
-    {
-        return $this->hasManyThrough(Kiosk::class, 'kiosk_product');
-    }
 
     public function products()
     {
@@ -37,5 +33,4 @@ class Module extends Model
 
         return $data;
     }
-
 }
