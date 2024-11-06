@@ -52,7 +52,18 @@ $(function () {
                     {
                         targets: 4,
                         render: function (t, e, s, n) {
-                            return `true`;
+                            return (`<label class="switch switch-success">
+                                        <input type="checkbox" id="statusProduct" class="switch-input" ${t ? 'checked' : ''} />
+                                        <span class="switch-toggle-slider">
+                                        <span class="switch-on">
+                                            <i class="bx bx-check"></i>
+                                        </span>
+                                        <span class="switch-off">
+                                            <i class="bx bx-x"></i>
+                                        </span>
+                                        </span>
+                                        <span class="switch-label">${t ? 'Actico' : 'Inactivo'}</span>
+                                    </label>`);
                         },
                     },
                 ],
@@ -127,6 +138,36 @@ $(function () {
         var kiosk = $(this).val();
         selectKiosk(kiosk);
         $('#addProducts').attr('disabled', false);
+    });
+
+    $(document).on('change', '#statusProduct', function () {
+        var status = $(this).prop('checked');
+        var kiosk = $('#kiosk').val();
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
+
+        blockUI();
+        $.ajax({
+            url: "updateStatus",
+            method: "POST",
+            data: { kiosk: kiosk, product: rowData.id, status: status },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                selectKiosk(kiosk);
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
     });
 
     t.on("click", ".updatePosition", function () {

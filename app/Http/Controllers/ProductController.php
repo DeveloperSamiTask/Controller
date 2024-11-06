@@ -81,7 +81,6 @@ class ProductController extends Controller
         $product->description_book = $request->d_book;
 
         $product->save();
-        // $product->kiosks()->sync($request->kiosk);
 
         return response()->json([
             'success' => true,
@@ -94,22 +93,38 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($request->productId);
         $newPosition = $request->position;
+        $groupId = $product->group_id;  // Guardamos el grupo del producto
 
-        if ($product->position !== $newPosition) {
+        if ($product->position != $newPosition) {
             if ($newPosition > $product->position) {
-                Product::where('position', '>', $product->position)
+                Product::where('group_id', $groupId)
+                    ->where('position', '>', $product->position)
                     ->where('position', '<=', $newPosition)
                     ->decrement('position'); // Disminuye la posición de los productos en ese rango
             }
             else {
-                Product::where('position', '<', $product->position)
+                Product::where('group_id', $groupId)
+                    ->where('position', '<', $product->position)
                     ->where('position', '>=', $newPosition)
-                    ->increment('position');
+                    ->increment('position'); // Aumenta la posición de los productos en ese rango
             }
-
             $product->position = $newPosition;
             $product->save();
         }
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto actualizado exitosamente'
+        ]);
+    }
+
+    public function updateStatus(Request $request)
+    {
+        $kiosk = Kiosk::findOrFail($request->kiosk);
+        $kiosk->products()->updateExistingPivot($request->product, [
+            'status' => $request->status == 'true' ? true : false,
+        ]);
 
         return response()->json([
             'success' => true,
