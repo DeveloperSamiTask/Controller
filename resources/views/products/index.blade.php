@@ -96,7 +96,7 @@
                                     <label for="group">Grupo</label>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-sm-12">
+                            <div class="col-lg-6 col-sm-12">
                                 <div class="form-floating form-floating-outline mb-4">
                                     <select id="measure" name="measure" class="select2 form-select">
                                         <option value="">Seleccionar unidad de medida</option>
@@ -107,7 +107,18 @@
                                     <label for="measure">Unidad de medida</label>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-sm-12">
+                            <div class="col-lg-6 col-sm-12">
+                                <div class="form-floating form-floating-outline mb-4">
+                                    <select id="product_group" name="product_group" class="select2 form-select">
+                                        <option value="">Seleccionar grupo del producto</option>
+                                        @foreach ($productGroups as $productGroup)
+                                            <option value="{{ $productGroup->id }}">{{ $productGroup->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for="product_group">Grupo del producto</label>
+                                </div>
+                            </div>
+                            {{-- <div class="col-lg-12 col-sm-12">
                                 <div class="form-floating form-floating-outline mb-4">
                                     <div class="select2-secondary">
                                         <select id="kiosk" name="kiosk[]" class="select2 form-select" multiple="">
@@ -118,7 +129,7 @@
                                     </div>
                                     <label for="kiosk">Asignar kioskos</label>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-lg-12 col-sm-12">
                                 <div class="form-floating form-floating-outline mb-4">
                                     <input type="text" id="d_parafait" class="form-control"

@@ -60,8 +60,23 @@ class KioskController extends Controller
     public function select(Request $request)
     {
         $kiosk = Kiosk::findOrFail($request->input('kiosk_id'));
+        $selectProducts = Product::whereDoesntHave('kiosks', function($query) use ($kiosk) {
+            $query->where('kiosk_id', $kiosk->id);
+        })->get(['id', 'description']);
         $products = $kiosk->products;
-        return response()->json($products);
-    }
+        $data = [];
 
+        foreach ($products as $row) {
+            $data[] = [
+                'id' => $row->id,
+                'position' => $row->position,
+                'product' => $row->description,
+                'measure' => $row->unit_measure,
+                'status' => $row->pivot->status,
+            ];
+        }
+
+
+        return response()->json(['data' => $data, 'selectProducts' => $selectProducts]);
+    }
 }

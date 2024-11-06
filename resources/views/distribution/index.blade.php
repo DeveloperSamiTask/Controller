@@ -41,7 +41,6 @@
 
             <div class="col-xl-6 col-lg-6 col-md-6">
                 <div class="card h-100">
-
                     <div class="card-body">
                         <div class="form-floating form-floating-outline mb-4">
                             <div class="select2-secondary">
@@ -51,7 +50,8 @@
                             <label for="products">Productos</label>
                         </div>
                         <div class="col-12 text-center">
-                            <button type="submit" class="btn btn-primary w-100 waves-effect waves-light">
+                            <button type="button" disabled id="addProducts"
+                                class="btn btn-primary w-100 waves-effect waves-light">
                                 <span class="me-1">Agregar al kiosko</span>
                                 <i class="mdi mdi-plus scaleX-n1-rtl"></i> </button>
                         </div>
@@ -73,13 +73,37 @@
                             <thead class="table-light">
                                 <tr>
                                     <th></th>
+                                    <th>#</th>
                                     <th>Producto</th>
                                     <th>Medida</th>
                                     <th>Estado</th>
-                                    <th>Acciones</th>
                                 </tr>
                             </thead>
                         </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalUpdatePosition" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Posicion del producto</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="productId">
+                        <div class="row">
+                            <div class="col">
+                                <label for="nameWithTitle" class="form-label">Posicion</label>
+                                <input type="number" id="position" class="form-control" placeholder="Ingresar la posicion deseada">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" id="savePosition" class="btn btn-primary">Guardar</button>
                     </div>
                 </div>
             </div>

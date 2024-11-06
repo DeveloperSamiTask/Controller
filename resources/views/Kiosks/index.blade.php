@@ -26,8 +26,7 @@
                 </table>
             </div>
 
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasKiosk"
-                aria-labelledby="offcanvasAddKioskLabel">
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasKiosk" aria-labelledby="offcanvasAddKioskLabel">
                 <div class="offcanvas-header">
                     <h5 id="offcanvasTitle" class="offcanvas-title"></h5>
                     <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
@@ -42,10 +41,10 @@
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
                             <select id="module_id" name="module_id" class="select2 form-select form-select-lg">
-                              <option value="">Seleccionar modulo</option>
-                              @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->name }}</option>
-                              @endforeach
+                                <option value="">Seleccionar modulo</option>
+                                @foreach ($modules as $module)
+                                    <option value="{{ $module->id }}">{{ $module->name }}</option>
+                                @endforeach
                             </select>
                             <label for="module_id">Modulo</label>
                         </div>
@@ -56,6 +55,7 @@
             </div>
 
         </div>
+
     </div>
 @endsection
 

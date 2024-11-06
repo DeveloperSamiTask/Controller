@@ -1,7 +1,7 @@
 "use strict";
 $(function () {
     let csrfToken = $('meta[name="csrf-token"]').attr("content");
-    let e, s, n;
+    let e, s, n, d;
     n = (
         isDarkStyle
             ? ((e = config.colors_dark.borderColor),
@@ -19,10 +19,9 @@ $(function () {
         m.each(function () {
             var sm = $(this);
             const placeholders = {
-                category: 'categoria',
-                family: 'familia',
-                line: 'linea',
-                group: 'grupo',
+                module: 'modulo',
+                kiosk: 'kiosko',
+                products: 'productos',
             };
             select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
@@ -31,13 +30,13 @@ $(function () {
                 });
         }),
         t.length &&
-            (t.DataTable({
-                columns: [
+            (d = t.DataTable({
+                    columns: [
                     { data: "id" },
+                    { data: "position" },
                     { data: "product" },
                     { data: "measure" },
                     { data: "status" },
-                    { data: "" },
                 ],
                 columnDefs: [
                     {
@@ -45,22 +44,20 @@ $(function () {
                         visible: !1,
                     },
                     {
-                        targets: -1,
-                        title: "Acciones",
-                        searchable: !1,
-                        orderable: !1,
-                        className: "text-center",
-                        render: function (t, e, n, s) {
-                            return (
-                                '<div class="d-flex align-items-sm-center justify-content-sm-center">' +
-                                '<button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>' +
-                                '<a href="app-invoice-preview.html" data-bs-toggle="tooltip" class="text-body" data-bs-placement="top" aria-label="Preview Invoice" data-bs-original-title="Preview Invoice"><i class="mdi mdi-eye-outline mdi-20px mx-1"></i></a><a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_delete" data-bs-placement="top" aria-label="Eliminar producto" data-bs-original-title="Delete Invoice"><i class="mdi mdi-delete-outline mdi-20px mx-1"></i></a></div>'
-                            );
+                        targets: 1,
+                        render: function (t, e, s, n) {
+                            return `<a href="javascript:;" class="updatePosition" data-bs-toggle="modal" data-bs-target="#modalUpdatePosition">${t}</a>`;
+                        },
+                    },
+                    {
+                        targets: 4,
+                        render: function (t, e, s, n) {
+                            return `true`;
                         },
                     },
                 ],
-                order: [2, "asc"],
-                dom: '<"card-header d-flex border-top rounded-0 flex-wrap py-md-0"<"me-5 ms-n2"f><"d-flex justify-content-start justify-content-md-end align-items-baseline"<"dt-action-buttons d-flex align-items-start align-items-md-center justify-content-sm-center mb-3 mb-sm-0 gap-3"lB>>>t<"row mx-1"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
+                order: [1, "asc"],
+                dom: '<"card-header d-flex border-top rounded-0 flex-wrap py-md-0"<"me-5 ms-n2"f><"d-flex justify-content-start justify-content-md-end align-items-baseline"<"dt-action-buttons d-flex align-items-start align-items-md-center justify-content-sm-center mb-3 mb-sm-0 gap-3"l>>>t<"row mx-1"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
                 lengthMenu: [10, 20, 50, 70, 100],
                 language: {
                     sLengthMenu: "_MENU_",
@@ -74,200 +71,6 @@ $(function () {
                         sPrevious: "Anterior",
                     },
                 },
-                buttons: [
-                    {
-                        extend: "collection",
-                        className:
-                            "btn btn-label-secondary dropdown-toggle me-3 waves-effect waves-light",
-                        text: '<i class="mdi mdi-export-variant me-1"></i><span class="d-none d-sm-inline-block">Export </span>',
-                        buttons: [
-                            {
-                                extend: "print",
-                                text: '<i class="mdi mdi-printer-outline me-1" ></i>Print',
-                                className: "dropdown-item",
-                                exportOptions: {
-                                    columns: [1, 2, 3, 4, 5],
-                                    format: {
-                                        body: function (t, e, s) {
-                                            var n;
-                                            return t.length <= 0
-                                                ? t
-                                                : ((t = $.parseHTML(t)),
-                                                  (n = ""),
-                                                  $.each(t, function (t, e) {
-                                                      void 0 !== e.classList &&
-                                                      e.classList.contains(
-                                                          "product-name"
-                                                      )
-                                                          ? (n +=
-                                                                e.lastChild
-                                                                    .firstChild
-                                                                    .textContent)
-                                                          : void 0 ===
-                                                            e.innerText
-                                                          ? (n += e.textContent)
-                                                          : (n += e.innerText);
-                                                  }),
-                                                  n);
-                                        },
-                                    },
-                                },
-                                customize: function (t) {
-                                    $(t.document.body)
-                                        .css("color", n)
-                                        .css("border-color", e)
-                                        .css("background-color", s),
-                                        $(t.document.body)
-                                            .find("table")
-                                            .addClass("compact")
-                                            .css("color", "inherit")
-                                            .css("border-color", "inherit")
-                                            .css("background-color", "inherit");
-                                },
-                            },
-                            {
-                                extend: "csv",
-                                text: '<i class="mdi mdi-file-document-outline me-1" ></i>Csv',
-                                className: "dropdown-item",
-                                exportOptions: {
-                                    columns: [1, 2, 3, 4, 5],
-                                    format: {
-                                        body: function (t, e, s) {
-                                            var n;
-                                            return t.length <= 0
-                                                ? t
-                                                : ((t = $.parseHTML(t)),
-                                                  (n = ""),
-                                                  $.each(t, function (t, e) {
-                                                      void 0 !== e.classList &&
-                                                      e.classList.contains(
-                                                          "product-name"
-                                                      )
-                                                          ? (n +=
-                                                                e.lastChild
-                                                                    .firstChild
-                                                                    .textContent)
-                                                          : void 0 ===
-                                                            e.innerText
-                                                          ? (n += e.textContent)
-                                                          : (n += e.innerText);
-                                                  }),
-                                                  n);
-                                        },
-                                    },
-                                },
-                            },
-                            {
-                                extend: "excel",
-                                text: '<i class="mdi mdi-file-excel-outline me-1"></i>Excel',
-                                className: "dropdown-item",
-                                exportOptions: {
-                                    columns: [1, 2, 3, 4, 5],
-                                    format: {
-                                        body: function (t, e, s) {
-                                            var n;
-                                            return t.length <= 0
-                                                ? t
-                                                : ((t = $.parseHTML(t)),
-                                                  (n = ""),
-                                                  $.each(t, function (t, e) {
-                                                      void 0 !== e.classList &&
-                                                      e.classList.contains(
-                                                          "product-name"
-                                                      )
-                                                          ? (n +=
-                                                                e.lastChild
-                                                                    .firstChild
-                                                                    .textContent)
-                                                          : void 0 ===
-                                                            e.innerText
-                                                          ? (n += e.textContent)
-                                                          : (n += e.innerText);
-                                                  }),
-                                                  n);
-                                        },
-                                    },
-                                },
-                            },
-                            {
-                                extend: "pdf",
-                                text: '<i class="mdi mdi-file-pdf-box me-1"></i>Pdf',
-                                className: "dropdown-item",
-                                exportOptions: {
-                                    columns: [1, 2, 3, 4, 5],
-                                    format: {
-                                        body: function (t, e, s) {
-                                            var n;
-                                            return t.length <= 0
-                                                ? t
-                                                : ((t = $.parseHTML(t)),
-                                                  (n = ""),
-                                                  $.each(t, function (t, e) {
-                                                      void 0 !== e.classList &&
-                                                      e.classList.contains(
-                                                          "product-name"
-                                                      )
-                                                          ? (n +=
-                                                                e.lastChild
-                                                                    .firstChild
-                                                                    .textContent)
-                                                          : void 0 ===
-                                                            e.innerText
-                                                          ? (n += e.textContent)
-                                                          : (n += e.innerText);
-                                                  }),
-                                                  n);
-                                        },
-                                    },
-                                },
-                            },
-                            {
-                                extend: "copy",
-                                text: '<i class="mdi mdi-content-copy me-1"></i>Copy',
-                                className: "dropdown-item",
-                                exportOptions: {
-                                    columns: [1, 2, 3, 4, 5],
-                                    format: {
-                                        body: function (t, e, s) {
-                                            var n;
-                                            return t.length <= 0
-                                                ? t
-                                                : ((t = $.parseHTML(t)),
-                                                  (n = ""),
-                                                  $.each(t, function (t, e) {
-                                                      void 0 !== e.classList &&
-                                                      e.classList.contains(
-                                                          "product-name"
-                                                      )
-                                                          ? (n +=
-                                                                e.lastChild
-                                                                    .firstChild
-                                                                    .textContent)
-                                                          : void 0 ===
-                                                            e.innerText
-                                                          ? (n += e.textContent)
-                                                          : (n += e.innerText);
-                                                  }),
-                                                  n);
-                                        },
-                                    },
-                                },
-                            },
-                        ],
-                    },
-                    {
-                        text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Agregar</span>',
-                        className:
-                            "add-new btn btn-primary mb-3 mb-md-0 waves-effect waves-light",
-                        attr: {
-                            "data-bs-toggle": "offcanvas",
-                            "data-bs-target": "#offcanvasProduct",
-                        },
-                        init: function (e, t, a) {
-                            $(t).removeClass("btn-secondary");
-                        },
-                    },
-                ],
                 responsive: {
                     details: {
                         display: $.fn.dataTable.Responsive.display.modal({
@@ -323,89 +126,75 @@ $(function () {
     $("#kiosk").change(function () {
         var kiosk = $(this).val();
         selectKiosk(kiosk);
+        $('#addProducts').attr('disabled', false);
     });
 
-    t.on("click", ".datatable_delete", function () {
+    t.on("click", ".updatePosition", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
-
-        Swal.fire({
-            title: "¿Estás seguro?",
-            text: "Esta acción no se puede deshacer",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Sí, eliminar",
-        }).then((willDelete) => {
-            if (willDelete.isConfirmed) {
-                // `isConfirmed` es la propiedad correcta para verificar la confirmación
-                blockUI();
-
-                $.ajax({
-                    url: "deleteProduct/" + rowData.id,
-                    type: "DELETE",
-                    headers: {
-                        "X-CSRF-TOKEN": csrfToken,
-                    },
-                    dataType: "json",
-                })
-                    .done((data) => {
-                        t.DataTable().ajax.reload();
-                        Toast.fire({
-                            icon: data.icon,
-                            title: data.message,
-                        });
-                    })
-                    .fail((error) => {
-                        console.error("Error:", error);
-                    })
-                    .always(() => {
-                        $.unblockUI();
-                    });
-            } else {
-                Swal.close();
-            }
-        });
+        $('#productId').val(rowData.id);
+        $('#position').val(rowData.position);
     });
 
-    const f = document.getElementById("productForm"),
-        urlMap = {
-            "Agregar Producto": "insertProduct",
-            "Editar Producto": "updateProduct",
-        };
-
-    function sendDataServe(url) {
+    $("#addProducts").on("click", function () {
+        const products = $('#products').val();
+        const kiosk = $('#kiosk').val();
         blockUI();
-
-        let formData = new FormData(f);
-        formData.append("_token", csrfToken);
-
-        fetch(url, {
+        $.ajax({
+            url: "insertKioskProduct",
             method: "POST",
-            body: formData,
+            data: { kiosk: kiosk, products: products },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
         })
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Error en la solicitud");
-                }
-                return response.json();
-            })
-            .then((data) => {
-                t.DataTable().ajax.reload();
+            .done((data) => {
+                selectKiosk(kiosk);
                 Toast.fire({
                     icon: data.icon,
                     title: data.message,
                 });
-                resetForm();
             })
-            .catch((error) => {
-                console.error("Error:", error);
+            .fail((error) => {
+                console.log(error.responseText);
             })
-            .finally(() => {
+            .always(() => {
                 $.unblockUI();
             });
-    }
+
+    });
+
+    $("#savePosition").on("click", function () {
+        const productId = $('#productId').val();
+        const position = $('#position').val();
+        const kiosk = $('#kiosk').val();
+        blockUI();
+        $.ajax({
+            url: "updatePosition",
+            method: "POST",
+            data: { productId: productId, position: position },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                selectKiosk(kiosk);
+                $('#modalUpdatePosition').modal('hide');
+                $('#productId').val(null);
+                $('#position').val(null);
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+
+    });
 
     $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {
         f.reset();
@@ -477,7 +266,8 @@ $(function () {
             },
         })
             .done((data) => {
-                console.log(data);
+                d.clear();
+                d.rows.add(data.data).draw();
                 $("#products").empty();
                 $("#products").append(
                     $("<option>", {
@@ -485,9 +275,7 @@ $(function () {
                         text: "Seleccionar productos",
                     })
                 );
-                $.each(data, function (index, group) {
-                    console.log(group);
-
+                $.each(data.selectProducts, function (index, group) {
                     $("#products").append(
                         $("<option>", {
                             value: group.id,
