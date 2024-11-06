@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('kiosk_product', function (Blueprint $table) {
             $table->foreignId('kiosk_id');
             $table->foreignId('product_id');
+            $table->boolean('status');
         });
     }
 

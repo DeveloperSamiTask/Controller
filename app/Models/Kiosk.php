@@ -34,7 +34,7 @@ class Kiosk extends Model
 
     public function products(): BelongsToMany
     {
-        return $this->belongsToMany(Product::class);
+        return $this->belongsToMany(Product::class)->withPivot('status');
     }
 
     public static function slctKiosk($moduleId)

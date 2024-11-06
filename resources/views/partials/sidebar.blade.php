@@ -48,11 +48,24 @@
         </li>
 
         <li class="menu-item">
-            <a href="{{ route('products.index') }}" class="menu-link">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons mdi mdi-pot"></i>
-                <div data-i18n="Products">Productos</div>
+                <div>Productos</div>
             </a>
+            <ul class="menu-sub">
+                <li class="menu-item">
+                    <a href="{{ route('products.index') }}" class="menu-link">
+                        <div data-i18n="Products">Productos</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="{{ route('productGroups.index') }}" class="menu-link">
+                        <div data-i18n="Groups">Grupos</div>
+                    </a>
+                </li>
+            </ul>
         </li>
+
 
         <li class="menu-item">
             <a href="{{ route('distribution.index') }}" class="menu-link">

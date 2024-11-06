@@ -11,7 +11,7 @@ class Product extends Model
 {
     use HasFactory;
     protected $table = 'products';
-    protected $fillable = ['sku', 'sku_starsoft', 'description', 'unit_measure', 'category_code', 'family_code', 'line_code', 'group_code', 'parafait_description', 'description_book'];
+    protected $fillable = ['sku', 'sku_starsoft', 'description', 'group_id', 'unit_measure', 'category_code', 'family_code', 'line_code', 'group_code', 'parafait_description', 'description_book'];
 
 
     public function category()
@@ -47,7 +47,7 @@ class Product extends Model
 
     public function kiosks(): BelongsToMany
     {
-        return $this->belongsToMany(Kiosk::class);
+        return $this->belongsToMany(Kiosk::class)->withPivot('status');
     }
 
     public static function show()
@@ -62,6 +62,7 @@ class Product extends Model
                 'sku' => $row->sku,
                 'sku_starsoft' => $row->sku_starsoft,
                 'description' => $row->description,
+                'group_id' => $row->group_id,
                 'measure' => optional($row->measure)->name,
                 'measure_code' => $row->unit_measure,
                 'category' => optional($row->category)->name,
@@ -80,12 +81,5 @@ class Product extends Model
 
         return $data;
     }
-
-    // public static function full($kioskId)
-    // {
-    //     return self::where('module_id', $kioskId)
-    //         ->get(['id', 'name'])
-    //         ->toArray();
-    // }
 
 }

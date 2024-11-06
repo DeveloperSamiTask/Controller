@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('sku')->unique()->nullable();
             $table->string('sku_starsoft')->unique()->nullable();
             $table->text('description');
+            $table->integer('position');
+            $table->foreignId('group_id');
             $table->string('unit_measure');
             $table->string('category_code');
             $table->string('family_code');

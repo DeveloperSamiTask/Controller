@@ -24,7 +24,7 @@ $(function () {
                 line: 'linea',
                 group: 'grupo',
                 measure: 'unidad de medida',
-                kiosk: 'kioskos',
+                product_group: 'grupo del producto',
             };
                 select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
@@ -346,13 +346,13 @@ $(function () {
         $("#category").val(rowData.category_code).trigger("change");
         $("#family").val(rowData.family_code).trigger("change");
         $("#line").val(rowData.line_code).trigger("change");
-        $("#group").val(rowData.group_code).trigger("change");
+        $("#group").val(rowData.line_code).trigger("change");
         $("#measure").val(rowData.measure_code).trigger("change");
+        $("#product_group").val(rowData.group_id).trigger("change");
         $("#description").val(rowData.description);
         $("#d_parafait").val(rowData.d_parafait);
         $("#d_book").val(rowData.d_book);
         $("#unit_measure").val(rowData.unit_measure);
-        $("#kiosk").val(rowData.kiosks).trigger("change");
 
         $("#offcanvasProduct").offcanvas("show");
         $(".data-submit").text("Editar");
@@ -498,7 +498,7 @@ $(function () {
     $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {
         f.reset();
         fv.resetForm(true);
-        $("#category, #family, #line, #group, #kiosk, #measure").val(null).trigger("change");;
+        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
     });
 
     function selectFamily(family, code) {
@@ -560,7 +560,7 @@ $(function () {
                 $("#group").append(
                     $("<option>", {
                         value: "",
-                        text: "Seleccione una grupo",
+                        text: "Seleccione un grupo",
                     })
                 );
                 $.each(data, function (index, group) {
@@ -583,7 +583,7 @@ $(function () {
     function resetForm() {
         f.reset();
         fv.resetForm(true);
-        $("#category, #family, #line, #group, #kiosk, #measure").val(null).trigger("change");;
+        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
     }
 
     function blockUI() {

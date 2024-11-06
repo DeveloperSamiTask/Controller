@@ -10,6 +10,7 @@ use App\Http\Controllers\KioskController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductGroupController;
 use App\Http\Controllers\UnitMeasurementController;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Constraint\Count;
@@ -93,11 +94,20 @@ Route::controller(ProductController::class)->group(function () {
     Route::get('showProducts', 'show');
     Route::post('insertProduct', 'store');
     Route::post('updateProduct', 'update');
+    Route::post('updatePosition', 'updatePosition');
     Route::delete('deleteProduct/{product}', 'destroy');
+});
+
+Route::controller(ProductGroupController::class)->group(function () {
+    Route::get('GrupoProductos', 'index')->name('productGroups.index');
+    Route::get('showProductGroups', 'show');
+    Route::post('insertProductGroups', 'store');
+    Route::post('updateProductGroups', 'update');
 });
 
 Route::controller(distributionController::class)->group(function () {
     Route::get('Distribucion', 'index')->name('distribution.index');
+    Route::post('insertKioskProduct', 'store');
 });
 
 Route::controller(CountController::class)->group(function () {
