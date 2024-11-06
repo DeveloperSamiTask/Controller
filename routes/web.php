@@ -93,6 +93,7 @@ Route::controller(ProductController::class)->group(function () {
     Route::post('insertProduct', 'store');
     Route::post('updateProduct', 'update');
     Route::post('updatePosition', 'updatePosition');
+    Route::post('updateStatus', 'updateStatus');
     Route::delete('deleteProduct/{product}', 'destroy');
 });
 
