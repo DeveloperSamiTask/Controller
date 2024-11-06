@@ -61,6 +61,7 @@ class CountController extends Controller
                     'quantity' => 0, // Ajustar la cantidad si es necesario
                     'record' => $recordDate,
                     'user' => 1, // Ajusta el valor del usuario según corresponda
+                    'observation' => '',
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
