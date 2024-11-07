@@ -2,9 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CountController;
-use App\Http\Controllers\DetailsEntryController;
 use App\Http\Controllers\distributionController;
-use App\Http\Controllers\EntryController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\HomeController;
@@ -121,7 +119,6 @@ Route::controller(CountController::class)->group(function () {
     Route::post('updateCount', 'update');
 });
 
-<<<<<<< HEAD
 Route::controller(RecipesController::class)->group(function () {
     Route::get('Recetas', 'index')->name('recipes.index');
     Route::get('Formula', 'formula')->name('recipes.formula');
@@ -133,9 +130,9 @@ Route::controller(RecipesController::class)->group(function () {
     Route::post('formulaProducts', 'formulaProducts');
     Route::post('insertFormulaProduct', 'insertFormula');
     Route::post('updateQuantity', 'updateQuantity');
-=======
+});
+
 Route::controller(KardexController::class)->group(function () {
     Route::get('Reporte', 'index')->name('kardexes.index');
     Route::get('showKardexes', 'show');
->>>>>>> 065ca38f9c21c63c25de44f21dca50f4e3153a88
 });
