@@ -35,8 +35,7 @@ class ModuleController extends Controller
                 $table->decimal('quantity', 8, 2);
                 $table->date('record');
                 $table->integer('user')->nullable();
-                $table->text('observation')->nullable();
-
+                $table->text('observation');
                 $table->timestamps();
             });
         }
