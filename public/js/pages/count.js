@@ -112,7 +112,7 @@ $(function () {
 
     function getProducts(kiosk, module, table, date) {
         blockUI(); // Inicia el bloqueo de la interfaz de usuario (UI)
-        
+
         $.ajax({
             url: "listProducts", // Endpoint de la API
             type: "GET", // Tipo de solicitud HTTP
@@ -135,6 +135,10 @@ $(function () {
                 let tableBody = $("#table-count tbody"); // Suponiendo que tienes una tabla con el id 'table-count'
                 tableBody.empty(); // Limpiar los datos existentes en la tabla
                 console.error("Error:", error.responseText);
+                Toast.fire({
+                    icon: 'warning',
+                    title: 'No hay ningun producto asiganado a este kiosko',
+                });
             })
             .always(function () {
                 $.unblockUI(); // Liberar el bloqueo de la interfaz de usuario
@@ -206,4 +210,17 @@ $(function () {
             overlayCSS: { opacity: 0.5 },
         });
     }
+
+    const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+        },
+    });
+
 });

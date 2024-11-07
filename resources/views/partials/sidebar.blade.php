@@ -34,6 +34,13 @@
         </li>
 
         <li class="menu-item">
+            <a href="" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-beaker-plus-outline"></i>
+                <div data-i18n="Register entry">Registrar pedido</div>
+            </a>
+        </li>
+
+        <li class="menu-item">
             <a href="{{ route('kiosks.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-food"></i>
                 <div data-i18n="Kiosks">kioskos</div>
@@ -114,9 +121,9 @@
         </li>
 
         <li class="menu-item">
-            <a href="" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-account-group"></i>
-                <div data-i18n="Users">Usuarios</div>
+            <a href="{{route('kardexes.index')}}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-chart-bar-stacked"></i>
+                <div data-i18n="Report">Reporte</div>
             </a>
         </li>
     </ul>

@@ -13,19 +13,19 @@ $(function () {
     ).headingColor;
 
     var t = $(".datatables-products"),
-        m = $(".select2");
+        m = $(".select2"),
+        placeholders = {
+            category: 'categoria',
+            family: 'familia',
+            line: 'linea',
+            group: 'grupo',
+            measure: 'unidad de medida',
+            product_group: 'grupo del producto',
+        };
 
     m.length &&
         m.each(function () {
             var sm = $(this);
-            const placeholders = {
-                category: 'categoria',
-                family: 'familia',
-                line: 'linea',
-                group: 'grupo',
-                measure: 'unidad de medida',
-                product_group: 'grupo del producto',
-            };
                 select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: sm.parent(),
@@ -484,8 +484,8 @@ $(function () {
                     icon: data.icon,
                     title: data.message,
                 });
-                $("#offcanvasProduct").offcanvas("hide");
-                // resetForm();
+                // $("#offcanvasProduct").offcanvas("hide");
+                resetForm();
             })
             .catch((error) => {
                 console.error("Error:", error);
@@ -502,82 +502,88 @@ $(function () {
     });
 
     function selectFamily(family, code) {
-        blockUI();
-        $.ajax({
-            url: "selectFamily",
-            method: "POST",
-            data: { family_code: family },
-            headers: {
-                "X-CSRF-TOKEN": csrfToken,
-            },
-            dataType: "json",
-            async: false,
-        })
-            .done((data) => {
-                $("#line").empty();
-                $("#line").append(
-                    $("<option>", {
-                        value: "",
-                        text: "Seleccione una linea",
-                    })
-                );
-                $("#group").empty();
-                $("#group").append(
-                    $("<option>", {
-                        value: "",
-                        text: "Seleccione un grupo",
-                    })
-                );
-                $.each(data, function (index, group) {
+        if(family){
+            blockUI();
+            $.ajax({
+                url: "selectFamily",
+                method: "POST",
+                data: { family_code: family },
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                },
+                dataType: "json",
+                async: false,
+            })
+                .done((data) => {
+                    $("#line").empty();
                     $("#line").append(
                         $("<option>", {
-                            value: group.code,
-                            text: group.name,
+                            value: "",
+                            text: "Seleccione una linea",
                         })
                     );
+                    $("#group").empty();
+                    $("#group").append(
+                        $("<option>", {
+                            value: "",
+                            text: "Seleccione un grupo",
+                        })
+                    );
+                    $.each(data, function (index, group) {
+                        $("#line").append(
+                            $("<option>", {
+                                value: group.code,
+                                text: group.name,
+                            })
+                        );
+                    });
+                })
+                .fail((error) => {
+                    console.log(error.responseText);
+                })
+                .always(() => {
+                    $.unblockUI();
                 });
-            })
-            .fail((error) => {
-                console.log(error.responseText);
-            })
-            .always(() => {
-                $.unblockUI();
-            });
+
+        }
     }
 
     function selectLine(line, code) {
-        blockUI();
-        $.ajax({
-            url: "selectLine",
-            method: "POST",
-            data: { line_code: line },
-            headers: {
-                "X-CSRF-TOKEN": csrfToken,
-            },
-        })
-            .done((data) => {
-                $("#group").empty();
-                $("#group").append(
-                    $("<option>", {
-                        value: "",
-                        text: "Seleccione un grupo",
-                    })
-                );
-                $.each(data, function (index, group) {
+        if(line){
+            blockUI();
+            $.ajax({
+                url: "selectLine",
+                method: "POST",
+                data: { line_code: line },
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                },
+            })
+                .done((data) => {
+                    $("#group").empty();
                     $("#group").append(
                         $("<option>", {
-                            value: group.code,
-                            text: group.name,
+                            value: "",
+                            text: "Seleccione un grupo",
                         })
                     );
+                    $.each(data, function (index, group) {
+                        $("#group").append(
+                            $("<option>", {
+                                value: group.code,
+                                text: group.name,
+                            })
+                        );
+                    });
+                })
+                .fail((error) => {
+                    console.log(error.responseText);
+                })
+                .always(() => {
+                    $.unblockUI();
                 });
-            })
-            .fail((error) => {
-                console.log(error.responseText);
-            })
-            .always(() => {
-                $.unblockUI();
-            });
+
+        }
     }
 
     function resetForm() {

@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CountController;
+use App\Http\Controllers\DetailsEntryController;
 use App\Http\Controllers\distributionController;
+use App\Http\Controllers\EntryController;
 use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KardexController;
 use App\Http\Controllers\KioskController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
@@ -115,4 +118,9 @@ Route::controller(CountController::class)->group(function () {
     Route::get('Conteo', 'index')->name('count.index');
     Route::get('listProducts', 'listProducts');
     Route::post('updateCount', 'update');
+});
+
+Route::controller(KardexController::class)->group(function () {
+    Route::get('Reporte', 'index')->name('kardexes.index');
+    Route::get('showKardexes', 'show');
 });

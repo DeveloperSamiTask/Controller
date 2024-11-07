@@ -53,7 +53,6 @@ class Product extends Model
     public static function show()
     {
         $products = self::with('kiosks')->get();
-        Log::info($products);
         $data = [];
 
         foreach ($products as $row) {

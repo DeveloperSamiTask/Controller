@@ -212,6 +212,7 @@
     "Coupons": "Cupones",
     "Reservations": "Reservas",
     "Register count": "Registar conteo",
+    "Register entry": "Registar ingreso",
     "Kiosks": "Kioskos",
     "Families": "Familias",
     "Lines": "Lineas",
@@ -222,5 +223,6 @@
     "Add Module": "Agregar Modulo",
     "Measures": "Medidas",
     "Modules": "Modulos",
-    "Distribution": "Distribución"
+    "Distribution": "Distribución",
+    "Report": "Reporte"
 }
