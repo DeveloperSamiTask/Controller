@@ -25,11 +25,7 @@ class ModuleController extends Controller
     public function store(Request $request)
     {
         $normalizedName = strtolower(preg_replace('/[^a-zA-Z0-9]/', '_', $request->name));
-
-        // Generar el nombre de la tabla basado en el nombre del módulo
         $tableName = 'conteo_' . $normalizedName;
-
-        // Verificar si la tabla no existe y luego crearla
         if (!Schema::hasTable($tableName)) {
             Schema::create($tableName, function (Blueprint $table) {
                 $table->id();
@@ -40,12 +36,10 @@ class ModuleController extends Controller
                 $table->date('record');
                 $table->integer('user')->nullable();
                 $table->text('observation');
-
                 $table->timestamps();
             });
         }
 
-        // Crear el módulo
         $module = new Module;
         $module->name = $request->name;
         $module->table = $tableName;

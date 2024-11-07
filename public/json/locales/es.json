@@ -212,6 +212,7 @@
     "Coupons": "Cupones",
     "Reservations": "Reservas",
     "Register count": "Registar conteo",
+    "Register entry": "Registar ingreso",
     "Kiosks": "Kioskos",
     "Families": "Familias",
     "Lines": "Lineas",
@@ -223,5 +224,9 @@
     "Measures": "Medidas",
     "Modules": "Modulos",
     "Distribution": "Distribución",
+<<<<<<< HEAD
     "list": "Lista"
+=======
+    "Report": "Reporte"
+>>>>>>> 065ca38f9c21c63c25de44f21dca50f4e3153a88
 }
