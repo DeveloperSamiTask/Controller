@@ -11,6 +11,7 @@ use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGroupController;
+use App\Http\Controllers\RecipesController;
 use App\Http\Controllers\UnitMeasurementController;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Constraint\Count;
@@ -90,7 +91,7 @@ Route::controller(UnitMeasurementController::class)->group(function () {
 });
 
 Route::controller(ProductController::class)->group(function () {
-    Route::get('Produtos', 'index')->name('products.index');
+    Route::get('Productos', 'index')->name('products.index');
     Route::get('showProducts', 'show');
     Route::post('insertProduct', 'store');
     Route::post('updateProduct', 'update');
@@ -115,4 +116,17 @@ Route::controller(CountController::class)->group(function () {
     Route::get('Conteo', 'index')->name('count.index');
     Route::get('listProducts', 'listProducts');
     Route::post('updateCount', 'update');
+});
+
+Route::controller(RecipesController::class)->group(function () {
+    Route::get('Recetas', 'index')->name('recipes.index');
+    Route::get('Formula', 'formula')->name('recipes.formula');
+    Route::get('showRecipes', 'show');
+    Route::post('insertRecipe', 'store');
+    Route::post('updateRecipe', 'update');
+    Route::post('deleteRecipe/{recipeId}', 'delete');
+    Route::post('KioskFormula', 'searchByKiosk');
+    Route::post('formulaProducts', 'formulaProducts');
+    Route::post('insertFormulaProduct', 'insertFormula');
+    Route::post('updateQuantity', 'updateQuantity');
 });

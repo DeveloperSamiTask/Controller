@@ -39,6 +39,11 @@ class Product extends Model
         return $this->belongsTo(UnitMeasurement::class, 'unit_measure', 'code');
     }
 
+    public function formulas()
+    {
+        return $this->hasMany(Formula::class, 'product_id'); // Asegúrate que la clave foránea sea la correcta
+    }
+
     // public function kiosks()
     // {
     //     return $this->belongsToMany(Kiosk::class, 'kiosk_product')

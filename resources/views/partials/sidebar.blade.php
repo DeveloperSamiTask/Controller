@@ -34,16 +34,16 @@
         </li>
 
         <li class="menu-item">
-            <a href="{{ route('kiosks.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-food"></i>
-                <div data-i18n="Kiosks">kioskos</div>
+            <a href="{{ route('modules.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-storefront-outline"></i>
+                <div data-i18n="Modules">Modulos</div>
             </a>
         </li>
 
         <li class="menu-item">
-            <a href="{{ route('modules.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-storefront-outline"></i>
-                <div data-i18n="Modules">Modulos</div>
+            <a href="{{ route('kiosks.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-food"></i>
+                <div data-i18n="Kiosks">kioskos</div>
             </a>
         </li>
 
@@ -103,6 +103,26 @@
                 <li class="menu-item">
                     <a href="{{ route('measures.index') }}" class="menu-link">
                         <div data-i18n="Measures">Medidas</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons mdi mdi-list-box-outline"></i>
+                <div>Recetas</div>
+            </a>
+            <ul class="menu-sub">
+
+                <li class="menu-item">
+                    <a href="{{ route('recipes.index') }}" class="menu-link">
+                        <div data-i18n="list">Lista</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="{{ route('recipes.formula') }}" class="menu-link">
+                        <div data-i18n="Formula">Formula</div>
                     </a>
                 </li>
             </ul>

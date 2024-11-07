@@ -64,7 +64,7 @@ class GroupSeeder extends Seeder
             ['family_code' => '02', 'line_code' => '008', 'code' => '0046', 'name' => 'PRECOCIDA'],
             ['family_code' => '02', 'line_code' => '008', 'code' => '0047', 'name' => 'PROCESADA'],
             ['family_code' => '02', 'line_code' => '009', 'code' => '0048', 'name' => 'HELADOS'],
-            
+
             ['family_code' => '02', 'line_code' => '010', 'code' => '0049', 'name' => 'VERDURAS'],
             ['family_code' => '03', 'line_code' => '001', 'code' => '0050', 'name' => 'MENAJE'],
             ['family_code' => '03', 'line_code' => '001', 'code' => '0051', 'name' => 'UTENSILIOS'],
@@ -128,7 +128,7 @@ class GroupSeeder extends Seeder
             ['family_code' => '09', 'line_code' => '002', 'code' => '0109', 'name' => 'SERVICIO DE INTERNET'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0110', 'name' => 'SERVICIO DE AGUA Y DESAGUE'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0111', 'name' => 'SERVICIO DE TELEFONO FIJO'],
-            
+
             ['family_code' => '08', 'line_code' => '004', 'code' => '0112', 'name' => 'SERVICIO DE CABLE'],
             ['family_code' => '08', 'line_code' => '004', 'code' => '0113', 'name' => 'SERVICIO DE TELEFONOS MOVILES'],
             ['family_code' => '08', 'line_code' => '004', 'code' => '0114', 'name' => 'SERVICIO DE ENERGIA ELECTRICA'],
@@ -219,7 +219,7 @@ class GroupSeeder extends Seeder
             ['family_code' => '09', 'line_code' => '001', 'code' => '0198', 'name' => 'CUMPLEAÑOS-TORTA'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0199', 'name' => 'BOWLING'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0200', 'name' => 'EPP UNIFORMES DE SEGURIDAD'],
-            
+
         ];
 
         DB::table('groups')->insert($groups);
