@@ -34,19 +34,29 @@
         </li>
 
         <li class="menu-item">
-            <a href="{{ route('modules.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-storefront-outline"></i>
-                <div data-i18n="Modules">Modulos</div>
-                <a href="" class="menu-link">
-                    <i class="menu-icon tf-icons mdi mdi-beaker-plus-outline"></i>
-                    <div data-i18n="Register entry">Registrar pedido</div>
-                </a>
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons mdi mdi-basket-plus-outline"></i>
+                <div>Pedidos</div>
+            </a>
+            <ul class="menu-sub">
+
+                <li class="menu-item">
+                    <a href="{{ route('order.index') }}" class="menu-link">
+                        <div data-i18n="list">Lista</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="{{ route('orderDetails.index') }}" class="menu-link">
+                        <div data-i18n="New">Nuevo</div>
+                    </a>
+                </li>
+            </ul>
         </li>
 
         <li class="menu-item">
-            <a href="{{ route('kiosks.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-food"></i>
-                <div data-i18n="Kiosks">kioskos</div>
+            <a href="{{ route('modules.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-storefront-outline"></i>
+                <div data-i18n="Modules">Modulos</div>
             </a>
         </li>
 

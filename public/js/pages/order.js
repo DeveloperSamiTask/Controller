@@ -1,5 +1,6 @@
 "use strict";
 $(function () {
+    let csrfToken = $('meta[name="csrf-token"]').attr("content");
     let t, a, n;
     n = (
         isDarkStyle
@@ -11,98 +12,21 @@ $(function () {
               config.colors)
     ).headingColor;
     var today = new Date();
-
-    $("#stadistics").block({
-        message:
-            '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
-        css: { backgroundColor: "transparent", color: "#fff", border: "0" },
-        overlayCSS: { opacity: 0.5 },
-    });
-
-    // Obtener la fecha exactamente un mes atrás
-    var oneMonthAgo = new Date();
-    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-
-    // Formatear las fechas en formato ISO
-    var startDate = formatDate(oneMonthAgo);
-    var endDate = formatDate(today);
+    $("#date").flatpickr();
     var e,
-        s = $(".datatables-entries"),
+        s = $(".datatables-orders"),
         i = $(".select2"),
         status = {
-            paid: {
-                title: "CONFIRMAR",
+            0: {
+                title: "Pendiente",
                 class: "rounded-pill bg-label-danger",
             },
-            confirmed: {
-                title: "CONFIRMADO",
-                class: "rounded-pill bg-label-info",
-            },
-            used: {
-                title: "USADO",
+            1: {
+                title: "Atendido",
                 class: "rounded-pill bg-label-success",
             },
         };
 
-    $("#flatpickr-range").flatpickr({
-        mode: "range",
-        dateFormat: "Y-m-d",
-        defaultDate: [startDate, endDate],
-        locale: {
-            rangeSeparator: " Hasta ",
-        },
-        onChange: function (selectedDates, dateStr, instance) {
-            if (selectedDates && selectedDates.length === 2) {
-                $.blockUI({
-                    message:
-                        '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
-                    css: { backgroundColor: "transparent", border: "0" },
-                    overlayCSS: { opacity: 0.5 },
-                });
-                var Checked = $(".switch-input").prop("checked");
-
-                var isChecked = Checked ? "1" : "0";
-
-                var startDate = selectedDates[0].toISOString();
-                var endDate = selectedDates[1].toISOString();
-
-                $.ajax({
-                    url: "TableBooking",
-                    type: "GET",
-                    data: {
-                        start_date: startDate,
-                        end_date: endDate,
-                        isChecked: isChecked,
-                    },
-                })
-                    .done((response) => {
-                        const arr = response.data;
-
-                        var contadorShift1 = 0;
-                        var contadorShift2 = 0;
-
-                        arr.forEach(function (registro) {
-                            if (registro.status === "used") {
-                                contadorShift1++;
-                            } else if (registro.status === "paid") {
-                                contadorShift2++;
-                            }
-                        });
-
-                        $("#total").text(arr.length);
-                        $("#shift1").text(contadorShift1);
-                        $("#shift2").text(contadorShift2);
-                        e.clear().rows.add(arr).draw();
-                    })
-                    .fail(function (error) {
-                        console.error("error:", error.responseText);
-                    })
-                    .always(function (response) {
-                        $.unblockUI();
-                    });
-            }
-        },
-    });
     i.length &&
         i.length &&
         i.each(function () {
@@ -115,23 +39,15 @@ $(function () {
         }),
         s.length &&
             (e = s.DataTable({
-                ajax: "TableBooking",
+                ajax: "showOrders",
                 columns: [
                     { data: "" },
                     { data: "code" },
-                    { data: "id" },
-                    { data: "client" },
-                    { data: "description" },
-                    { data: "guests" },
-                    { data: "coupon" },
-                    { data: "price" },
+                    { data: "module" },
+                    { data: "kiosk" },
                     { data: "date" },
-                    { data: "shop" },
-                    { data: "doctype" },
-                    { data: "ruc" },
-                    { data: "rsocial" },
-                    { data: "dir" },
                     { data: "status" },
+                    { data: "" },
                 ],
                 columnDefs: [
                     {
@@ -148,52 +64,60 @@ $(function () {
                     {
                         targets: 1,
                         render: function (e, t, a, n) {
-                            return `<a href="javascript:void(0)"><span>${e}</span></a>`;
+
+                            return `<a href="PedidoDetalle/${a.id}"><span>#${e}</span></a>`;
                         },
                     },
                     {
                         targets: 2,
-                        render: function (e, t, a, n) {
-                            return `<a href="javascript:void(0)"><span>${e}</span></a>`;
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
                         },
                     },
                     {
-                        targets: 5,
-                        className: "text-center",
-                        render: function (e, t, a, n) {
-                            return `<span>${e}</span>`;
+                        targets: 3,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
                         },
                     },
 
                     {
-                        targets: 8,
-                        render: function (e, t, a, n) {
-                            return `${e} ${a.hour}`;
-                        },
-                    },
-                    {
-                        targets: [10, 11, 12, 13],
-                        visible: false,
-                    },
-                    {
-                        targets: -1,
-                        render: function (a) {
+                        targets: 5,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
                             return (
-                                '<button class="btn ' +
-                                status[a].class +
-                                ' waves-effect waves-light" text-capitalized="">' +
-                                status[a].title +
-                                "</button>"
+
+                                `<div class="btn-group">
+                                    <button type="button" class="btn ${status[t].class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${status[t].title}</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${status[!t ? 1 : 0].title}</a></li>
+                                    </ul>
+                                </div>`
+
                             );
                         },
                     },
+                    {
+                        targets: -1,
+                        title: "Acciones",
+                        searchable: !1,
+                        orderable: !1,
+                        className: "text-center",
+                        render: function (t, e, n, s) {
+                            return (`<div class="d-flex align-items-sm-center justify-content-sm-center">
+                                        <a href="PedidoDetalle/${n.id}" class="btn btn-sm btn-icon datatable_details"><i class="mdi mdi-magnify-plus-outline"></i></a>
+                                    </div>`);
+                        },
+                    },
                 ],
-                order: [[2, "desc"]],
+                order: [[3, "desc"]],
                 dom: '<"row mx-2"<"col-md-2"<"me-3"l>><"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-3 mb-md-0 gap-3"fB>>>t<"row mx-2"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
                 language: {
                     sLengthMenu: "Mostrar _MENU_",
                     search: "",
-                    searchPlaceholder: "Buscar..",
+                    searchPlaceholder: "Buscar Pedido",
                 },
                 buttons: [
                     {
@@ -376,12 +300,21 @@ $(function () {
                             },
                         ],
                     },
+                    // {
+                    //     text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Agregar</span>',
+                    //     className:
+                    //         "add-new btn btn-primary ms-n1 waves-effect waves-light",
+                    //     attr: {
+                    //         "data-bs-toggle": "offcanvas",
+                    //         "data-bs-target": "#offcanvasOrder",
+                    //     },
+                    // },
                 ],
                 responsive: {
                     details: {
                         display: $.fn.dataTable.Responsive.display.modal({
                             header: function (e) {
-                                return "Details of " + e.data().full_name;
+                                return "Details of " + e.data().orders;
                             },
                         }),
                         type: "column",
@@ -406,57 +339,6 @@ $(function () {
                         },
                     },
                 },
-                initComplete: function () {
-                    var array = s.DataTable().rows().data();
-
-                    var contadorShift1 = 0;
-                    var contadorShift2 = 0;
-
-                    array.each(function (registro) {
-                        if (registro.status === "used") {
-                            contadorShift1++;
-                        } else if (registro.status === "paid") {
-                            contadorShift2++;
-                        }
-                    });
-
-                    $("#total").text(array.length);
-                    $("#shift1").text(contadorShift1);
-                    $("#shift2").text(contadorShift2);
-
-                    this.api()
-                        .columns(14)
-                        .every(function () {
-                            var t = this,
-                                a = $(
-                                    '<select id="FilterTransaction" class="select2 form-select text-capitalize"><option value=""> Seleccionar Estado </option></select>'
-                                )
-                                    .appendTo(".user_status")
-                                    .on("change", function () {
-                                        var e = $.fn.dataTable.util.escapeRegex(
-                                            $(this).val()
-                                        );
-                                        t.search(
-                                            e ? "^" + e + "$" : "",
-                                            !0,
-                                            !1
-                                        ).draw();
-                                    });
-                            t.data()
-                                .unique()
-                                .sort()
-                                .each(function (e, t) {
-                                    a.append(
-                                        '<option value="' +
-                                            status[e].title +
-                                            '" class="text-capitalize">' +
-                                            status[e].title +
-                                            "</option>"
-                                    );
-                                });
-                        });
-                    $("#stadistics").unblock();
-                },
             })),
         setTimeout(() => {
             $(".dataTables_filter .form-control").removeClass(
@@ -467,20 +349,168 @@ $(function () {
                 );
         }, 300);
 
-    e.on("click", "datatable_details", function () {
-        let row = $(this).closest("tr");
-        let rowData = $(this).closest("table").DataTable().row(row).data();
-        console.log(rowData.id);
+    $(".add-new").on("click", function () {
+        $("#offcanvasTitle").text("Agregar Pedido");
+        $(".data-submit").text("Agregar");
+        $("#date").flatpickr({
+            dateFormat: "d-m-Y",
+            defaultDate: today,
+        });
     });
 
-    function formatDate(date) {
-        var year = date.getFullYear();
-        var month = (date.getMonth() + 1).toString().padStart(2, "0");
-        var day = date.getDate().toString().padStart(2, "0");
-        var hours = date.getHours().toString().padStart(2, "0");
-        var minutes = date.getMinutes().toString().padStart(2, "0");
-        var seconds = date.getSeconds().toString().padStart(2, "0");
-        return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+    e.on("click", ".updateStatus", function () {
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
+        var selectedStatus = $(this).text();
+
+        blockUI();
+        $.ajax({
+            url: "updateOrder",
+            method: "POST",
+            data: { order_id: rowData.id, status: selectedStatus },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                s.DataTable().ajax.reload();
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+    });
+
+    $("#offcanvasOrder").on("hidden.bs.offcanvas", function () {
+        f.reset();
+        fv.resetForm(true);
+    });
+
+    const f = document.getElementById("addNewOrderForm"),
+        urlMap = {
+            "Agregar Pedido": "insertOrder",
+            "Editar Pedido": "updateOrder",
+        };
+
+    const fv = FormValidation.formValidation(f, {
+        fields: {
+            name: {
+                validators: {
+                    notEmpty: {
+                        message:
+                            "Obligatorio ingresar el nombre del pedido",
+                    },
+                },
+            },
+            date: {
+                validators: {
+                    notEmpty: {
+                        message:
+                            "Obligatorio seleccionar la fecha del pedido",
+                    },
+                },
+            },
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap5: new FormValidation.plugins.Bootstrap5({
+                eleValidClass: "is-valid",
+                rowSelector: function (t, e) {
+                    return ".mb-4";
+                },
+            }),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            autoFocus: new FormValidation.plugins.AutoFocus(),
+        },
+    });
+
+    fv.on("core.form.valid", function () {
+        const method = $("#offcanvasTitle").text();
+        sendDataServe(urlMap[method]);
+    });
+
+    function sendDataServe(url) {
+        const submitBtn = document.querySelector(".data-submit");
+
+        // Cambiar el estilo del botón y obtener la función de restablecimiento
+        const resetBtn = setLoadingState(submitBtn);
+
+        const formData = new FormData(f);
+
+        formData.append("_token", $('meta[name="csrf-token"]').attr("content"));
+
+        fetch(url, {
+            method: "POST",
+            body: formData,
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(
+                        "Hubo un problema al procesar el formulario."
+                    );
+                }
+                return response.json();
+            })
+            .then((data) => {
+                s.DataTable().ajax.reload();
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+                $("#offcanvasOrder").offcanvas("hide");
+            })
+            .catch((error) => {
+                console.error("Error:", error.message);
+            })
+            .finally(() => {
+                resetBtn();
+            });
     }
+
+    // Función para cambiar el estilo del botón durante la carga y deshabilitarlo
+    function setLoadingState(btnElement) {
+        // Guardar el estado original del botón
+        const originalContent = btnElement.innerHTML;
+        const originalDisabled = btnElement.disabled;
+
+        // Cambiar el contenido del botón a un spinner y "Loading..."
+        btnElement.innerHTML =
+            '<span class="spinner-border me-1" role="status" aria-hidden="true"></span>Cargando ...';
+        btnElement.disabled = true;
+
+        // Devolver la función para restaurar el contenido original del botón y habilitarlo nuevamente
+        return function resetBtn() {
+            btnElement.innerHTML = originalContent;
+            btnElement.disabled = originalDisabled;
+        };
+    }
+
+    function blockUI() {
+        $.blockUI({
+            message:
+                '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+            css: { backgroundColor: "transparent", border: "0" },
+            overlayCSS: { opacity: 0.5 },
+        });
+    }
+
+    const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+        },
+    });
+
 }),
     (function () {})();

@@ -54,7 +54,7 @@ class ModuleController extends Controller
         return response()->json([
             'success' => true,
             'icon' => 'success',
-            'message' => 'Categoría agregada exitosamente'
+            'message' => 'Modulo agregada exitosamente'
         ]);
     }
 
@@ -69,7 +69,7 @@ class ModuleController extends Controller
         return response()->json([
             'success' => true,
             'icon' => 'success',
-            'message' => 'Categoría actualizada exitosamente'
+            'message' => 'Modulo actualizada exitosamente'
         ]);
     }
 

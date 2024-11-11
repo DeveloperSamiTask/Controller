@@ -10,6 +10,8 @@ use App\Http\Controllers\KardexController;
 use App\Http\Controllers\KioskController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderDetailsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGroupController;
 use App\Http\Controllers\RecipesController;
@@ -32,6 +34,29 @@ use PHPUnit\Framework\Constraint\Count;
 
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('admin.dashboard');
+});
+
+Route::controller(CountController::class)->group(function () {
+    Route::get('Conteo', 'index')->name('count.index');
+    Route::get('listProducts', 'listProducts');
+    Route::post('updateCount', 'update');
+});
+
+Route::controller(OrderController::class)->group(function () {
+    Route::get('Pedido', 'index')->name('order.index');
+    Route::get('showOrders', 'show');
+    Route::post('insertOrder', 'store')->name('order.store');
+    Route::post('updateOrder', 'update');
+    Route::post('selectOrder', 'select');
+    // Route::post('deleteOrder/{order}', 'destroy');
+});
+
+Route::controller(OrderDetailsController::class)->group(function () {
+    Route::get('PedidoDetalle/{order?}', 'index')->name('orderDetails.index');
+    Route::get('showOrderDetails', 'show')->name('orderDetails.show');
+    Route::post('insertOrderDetails', 'store')->name('orderDetails.store');
+    Route::post('updateOrderDetails', 'update')->name('orderDetails.update');
+    Route::post('deleteOrderDetails/{orderDetails}', 'destroy')->name('orderDetails.destroy');
 });
 
 Route::controller(KioskController::class)->group(function () {
@@ -111,12 +136,6 @@ Route::controller(ProductGroupController::class)->group(function () {
 Route::controller(distributionController::class)->group(function () {
     Route::get('Distribucion', 'index')->name('distribution.index');
     Route::post('insertKioskProduct', 'store');
-});
-
-Route::controller(CountController::class)->group(function () {
-    Route::get('Conteo', 'index')->name('count.index');
-    Route::get('listProducts', 'listProducts');
-    Route::post('updateCount', 'update');
 });
 
 Route::controller(RecipesController::class)->group(function () {
