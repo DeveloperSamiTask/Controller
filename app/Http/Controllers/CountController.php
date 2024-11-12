@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Kardex\CreateKardex;
 use App\Models\Kiosk;
 use App\Models\Module;
 use App\Models\Product;
@@ -107,6 +108,12 @@ class CountController extends Controller
         $updated = DB::table($request->table) // Usamos la tabla dinámica proporcionada en la solicitud
             ->where('id', $recordId) // Condición para encontrar el registro
             ->update([$attribute => $newValue]); // Actualizamos el atributo especificado
+
+
+        if ($attribute == 'quantity') {
+            $tableModule = DB::table($request->table)->where('id', $recordId)->first();
+            (new CreateKardex)->create($tableModule->kiosk_id, $tableModule->product_id, $newValue, 'CONTEO');
+        }
 
         // Si no se actualizó ningún registro, retornar un error
         if ($updated === 0) {

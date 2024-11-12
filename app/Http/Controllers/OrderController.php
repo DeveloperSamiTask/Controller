@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Kardex\CreateKardex;
 use App\Models\Order;
 use App\Models\OrderDetails;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
@@ -43,15 +45,20 @@ class OrderController extends Controller
         } else {
             $order->details()->create([
                 'product_id' => $request->product_id,
-                'quantity' => $request->quantity
+                'quantity' => $request->quantity,
+                'user_id' => 1,  // auth()->id(),
             ]);
         }
+
+        $orderDetails = $order->details()->where('product_id', $request->product_id)->first();
+        (new CreateKardex)->create($order->kiosk_id, $orderDetails->product_id, $orderDetails->quantity, 'INGRESO');
 
         return response()->json([
             'success' => true,
             'icon' => 'success',
             'message' => 'Producto agregado exitosamente',
             'orderId' => $order->id,
+            'orderCode' => $order->code,
             'moduleId' => $order->module_id,
             'kioskId' => $order->kiosk_id,
         ]);

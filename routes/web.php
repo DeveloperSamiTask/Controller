@@ -15,6 +15,8 @@ use App\Http\Controllers\OrderDetailsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductGroupController;
 use App\Http\Controllers\RecipesController;
+use App\Http\Controllers\TransferController;
+use App\Http\Controllers\TransferDetailsController;
 use App\Http\Controllers\UnitMeasurementController;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Constraint\Count;
@@ -44,19 +46,18 @@ Route::controller(CountController::class)->group(function () {
 
 Route::controller(OrderController::class)->group(function () {
     Route::get('Pedido', 'index')->name('order.index');
-    Route::get('showOrders', 'show');
+    Route::get('showOrders', 'show')->name('order.show');
     Route::post('insertOrder', 'store')->name('order.store');
-    Route::post('updateOrder', 'update');
-    Route::post('selectOrder', 'select');
-    // Route::post('deleteOrder/{order}', 'destroy');
+    Route::post('updateOrder', 'update')->name('order.update');
+    Route::post('selectOrder', 'select')->name('order.select');
 });
 
 Route::controller(OrderDetailsController::class)->group(function () {
-    Route::get('PedidoDetalle/{order?}', 'index')->name('orderDetails.index');
-    Route::get('showOrderDetails', 'show')->name('orderDetails.show');
-    Route::post('insertOrderDetails', 'store')->name('orderDetails.store');
-    Route::post('updateOrderDetails', 'update')->name('orderDetails.update');
-    Route::post('deleteOrderDetails/{orderDetails}', 'destroy')->name('orderDetails.destroy');
+    Route::get('PedidoDetalle/{order?}', 'index')->name('details.index');
+    Route::get('showDetalle', 'show')->name('details.show');
+    Route::post('insertDetalle', 'store')->name('details.store');
+    Route::post('updateDetalle', 'update')->name('details.update');
+    Route::post('deleteDetalle/{orderDetails}', 'destroy')->name('details.destroy');
 });
 
 Route::controller(KioskController::class)->group(function () {
@@ -136,6 +137,19 @@ Route::controller(ProductGroupController::class)->group(function () {
 Route::controller(distributionController::class)->group(function () {
     Route::get('Distribucion', 'index')->name('distribution.index');
     Route::post('insertKioskProduct', 'store');
+});
+
+Route::controller(TransferController::class)->group(function () {
+    Route::get('Traslado', 'index')->name('transfer.index');
+    Route::get('showTransfer', 'show');
+    Route::post('insertTransfer', 'store');
+});
+
+Route::controller(TransferDetailsController::class)->group(function () {
+    Route::get('TrasladoDetalle/{transfer}', 'index')->name('transferDetails.index');
+    Route::get('showTransferDetails', 'show')->name('transferDetails.show');
+    Route::get('TrasladoNuevo', 'create')->name('transferDetails.create');
+    // Route::post('insertTransferDetails', 'store');
 });
 
 Route::controller(RecipesController::class)->group(function () {

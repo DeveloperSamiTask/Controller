@@ -15,7 +15,7 @@ class OrderDetailsController extends Controller
     {
         $title = "Detalle del Pedido";
         $modules = Module::get(['id', 'name']);
-        $order = $order->load('details');
+        $order->load(['module', 'kiosk', 'details']);
         return view("orderDetails.index", compact('order', 'title', 'modules'));
     }
 
@@ -32,10 +32,20 @@ class OrderDetailsController extends Controller
 
     public function update(Request $request)
     {
-        $orderDetails = OrderDetails::findOrFail($request->ordetDetailsId);
-        $orderDetails->product_id = $request->product_id;
+        $order = Order::findOrFail($request->order_id);
+        $orderDetails = OrderDetails::findOrFail($request->order_details_id);
         $orderDetails->quantity = $request->quantity;
         $orderDetails->save();
+
+        
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto actualizado exitosamente',
+            'orderId' => $order->id,
+            'orderCode' => $order->code,
+        ]);
+
     }
 
     public function destroy(OrderDetails $orderDetails)

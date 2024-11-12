@@ -28,6 +28,7 @@ $(function () {
                 columns: [
                     { data: "" },
                     { data: "code" },
+                    { data: "concept" },
                     { data: "date" },
                     { data: "module" },
                     { data: "kiosk" },
@@ -48,14 +49,42 @@ $(function () {
                         },
                     },
                     {
-                        targets: 1,
+                        targets: 2,
                         orderable: !1,
                         render: function (t, e, s, n) {
-                            return `${t}`;
+                            return `<a href="#"><span>${t}</span></a>`;
                         },
                     },
                     {
                         targets: 2,
+                        orderable: !1,
+                        render: function (t, e, s, n) {
+                            return `${t ?? ''}`;
+                        },
+                    },
+                    {
+                        targets: 3,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
+                    {
+                        targets: 4,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
+                    {
+                        targets: 5,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
+                    {
+                        targets: 6,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
                             return `<span class="h6 ps-0">${t}</span>`;

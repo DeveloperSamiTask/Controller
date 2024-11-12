@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class OrderDetails extends Model
 {
     use HasFactory;
-    protected $fillable = ['order_id', 'product_id', 'quantity'];
+    protected $fillable = ['user_id', 'order_id', 'product_id', 'quantity'];
 
     public function order()
     {

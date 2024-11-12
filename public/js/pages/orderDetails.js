@@ -166,6 +166,7 @@ $(function () {
     d.on("click", ".datatable_delete", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
+        console.log(rowData );
 
         Swal.fire({
             title: "¿Estás seguro?",
@@ -184,12 +185,11 @@ $(function () {
                 blockUI();
 
                 $.ajax({
-                    url: "deleteOrderDetails/" + rowData.id,
-                    type: "DELETE",
+                    url: "deleteDetalle/" + rowData.id,
+                    type: "POST",
                     headers: {
                         "X-CSRF-TOKEN": csrfToken,
                     },
-                    dataType: "json",
                 })
                     .done((data) => {
                         t.DataTable().ajax.reload();
@@ -213,8 +213,6 @@ $(function () {
 
     $("#orderId").change(function () {
         var order = $(this).val();
-        console.log(order);
-
     });
 
     if(dataOrder && Object.keys(dataOrder).length > 0){
@@ -255,8 +253,8 @@ $(function () {
 
     const f = document.getElementById("addNewOrderDetailsForm"),
         urlMap = {
-            "Agregar Producto": insertOrder,
-            "Editar Producto": updateOrderDetails,
+            "Agregar Producto": 'insertOrder',
+            "Editar Producto": 'updateDetalle',
         };
 
     const fv = FormValidation.formValidation(f, {
@@ -304,6 +302,7 @@ $(function () {
 
         formData.append("_token", $('meta[name="csrf-token"]').attr("content"));
         formData.append('order_id', $("#orderId").val() || null);
+        formData.append('order_details_id', $("#orderDetailsId").val() || null);
         formData.append('module_id', $('#module').val());
         formData.append('kiosk_id', $('#kiosk').val());
 
@@ -321,11 +320,13 @@ $(function () {
                 return response.json();
             })
             .then((data) => {
-                resetForm();
+                if($("#offcanvasTitle").text() != 'Editar Producto'){
+                    resetForm();
+                }
                 $('#orderId').val(data.orderId);
+                $('#orderCode').val(data.orderCode);
+                $('.divOrderCode').show();
                 t.DataTable().ajax.reload();
-                $('#module').prop('disabled', true);
-                $('#kiosk').prop('disabled', true);
                 Toast.fire({
                     icon: data.icon,
                     title: data.message,
@@ -360,7 +361,7 @@ $(function () {
     function selectModule(module, code) {
         blockUI();
         $.ajax({
-            url: "/selectModule",
+            url: "selectModule",
             method: "POST",
             data: { module_id: module },
             headers: {
@@ -395,7 +396,7 @@ $(function () {
     function selectKiosk(kiosk, code) {
         blockUI();
         $.ajax({
-            url: "/selectKiosk",
+            url: "selectKiosk",
             method: "POST",
             data: { kiosk_id: kiosk },
             headers: {
@@ -410,11 +411,13 @@ $(function () {
                         text: "Seleccionar productos",
                     })
                 );
-                $.each(data.selectProducts, function (index, group) {
+                console.log(data);
+
+                $.each(data.data, function (index, group) {
                     $("#product_id").append(
                         $("<option>", {
                             value: group.id,
-                            text: group.description,
+                            text: group.product,
                         })
                     );
                 });

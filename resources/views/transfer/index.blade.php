@@ -1,0 +1,39 @@
+@extends('layouts/app')
+@section('title', $title)
+@section('content')
+
+    <div class="container-xxl flex-grow-1 container-p-y">
+
+        <h4 class="py-3 mb-4">
+            <span class="text-muted fw-light">Traslado /</span> Lista
+        </h4>
+
+        <div class="card mb-4">
+            <div class="card-header border-bottom">
+                <h5 class="card-title">Lista de traslados</h5>
+            </div>
+            <div class="card-datatable table-responsive">
+                <table class="datatables-transfer table">
+                    <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Codigo</th>
+                            <th>Usuario</th>
+                            <th>Kiosko de origen</th>
+                            <th>Kiosko de destino</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+    </div>
+@endsection
+
+
+@section('scripts')
+    <script src="{{ asset('js/pages/transfer.js') }}"></script>
+@endsection

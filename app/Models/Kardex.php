@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Kardex extends Model
 {
     use HasFactory;
-    protected $fillable = ['module_id', 'kiosk_id', 'product_id', 'date', 'previous_quantity', 'quantity', 'current_quantity', 'user'];
+    protected $fillable = ['module_id', 'kiosk_id', 'product_id', 'concept', 'code', 'date', 'previous_quantity', 'quantity', 'current_quantity', 'user'];
 
     public function module()
     {
@@ -34,6 +34,7 @@ class Kardex extends Model
             $data[] = [
                 'id' => $row->id,
                 'code' => $row->code,
+                'concept' => $row->concept,
                 'date' => $row->date,
                 'module_id' => $row->module_id,
                 'module' => optional($row->module)->name,

@@ -211,8 +211,8 @@
     "Edit User": "Editar Usuario",
     "Coupons": "Cupones",
     "Reservations": "Reservas",
-    "Register count": "Registar conteo",
-    "Register entry": "Registar ingreso",
+    "Register count": "Registrar conteo",
+    "Register entry": "Registrar ingreso",
     "Kiosks": "Kioskos",
     "Families": "Familias",
     "Lines": "Lineas",
@@ -226,5 +226,9 @@
     "Distribution": "Distribución",
     "list": "Lista",
     "Report": "Reporte",
-    "Place order": "Realizar pedido"
+    "Place order": "Realizar pedido",
+    "New": "Nuevo",
+    "Translate": "Traslado",
+    "Kardex": "Kardex",
+    "Report general": "Reporte general"
 }

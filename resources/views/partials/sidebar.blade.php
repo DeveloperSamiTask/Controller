@@ -46,7 +46,7 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('orderDetails.index') }}" class="menu-link">
+                    <a href="{{ route('details.index') }}" class="menu-link">
                         <div data-i18n="New">Nuevo</div>
                     </a>
                 </li>
@@ -63,7 +63,7 @@
         <li class="menu-item">
             <a href="{{ route('kiosks.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-food"></i>
-                <div data-i18n="Kiosks">kioskos</div>
+                <div data-i18n="Kiosks">Kioskos</div>
             </a>
         </li>
 
@@ -86,12 +86,31 @@
             </ul>
         </li>
 
-
         <li class="menu-item">
             <a href="{{ route('distribution.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-database-plus"></i>
                 <div data-i18n="Distribution">Distribución</div>
             </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons mdi mdi-axis-x-rotate-clockwise"></i>
+                <div>Traslados</div>
+            </a>
+            <ul class="menu-sub">
+
+                <li class="menu-item">
+                    <a href="{{ route('transfer.index') }}" class="menu-link">
+                        <div data-i18n="list">Lista</div>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="{{ route('transferDetails.create') }}" class="menu-link">
+                        <div data-i18n="New">Nuevo</div>
+                    </a>
+                </li>
+            </ul>
         </li>
 
         <li class="menu-item">
@@ -155,8 +174,14 @@
 
         <li class="menu-item">
             <a href="{{ route('kardexes.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-chart-timeline"></i>
+                <div data-i18n="Kardex">Kardex</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="{{ route('kardexes.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-chart-bar-stacked"></i>
-                <div data-i18n="Report">Reporte</div>
+                <div data-i18n="Report general">Reporte general</div>
             </a>
         </li>
     </ul>

@@ -18,6 +18,7 @@
                         <tr>
                             <th></th>
                             <th>Codigo</th>
+                            <th>Concepto</th>
                             <th>Fecha</th>
                             <th>Modulo</th>
                             <th>Kiosko</th>
