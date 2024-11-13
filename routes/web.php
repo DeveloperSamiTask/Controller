@@ -65,6 +65,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::controller(KioskController::class)->group(function () {
         Route::get('Kioskos', 'index')->name('kiosks.index');
         Route::get('showKiosks', 'show');
+
         Route::post('insertKiosk', 'store');
         Route::post('updateKiosk', 'update');
         Route::post('selectKiosk', 'select');
@@ -165,6 +166,10 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('formulaProducts', 'formulaProducts');
         Route::post('insertFormulaProduct', 'insertFormula');
         Route::post('updateQuantity', 'updateQuantity');
+
+
+        Route::get('Ventas', 'sales')->name('recipes.sales');
+        Route::get('getFormulas', 'getFormulas');
     });
 
     Route::controller(UserController::class)->group(function () {
@@ -179,9 +184,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('showKardex', [ReportController::class, 'showKardex'])->name('kardex.show');
         Route::get('Kioskos', [ReportController::class, 'kiosks'])->name('kiosks');
         Route::get('showKioskos', [ReportController::class, 'showKiosks'])->name('kiosks.show');
-
     });
-
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
