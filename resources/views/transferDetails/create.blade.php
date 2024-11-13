@@ -21,7 +21,7 @@
                             </div> --}}
                         <div class="row h-100">
 
-                            <div class="col-lg-6 col-md-6 col-sm-12 form-floating form-floating-outline mb-4">
+                            <div class="col-lg-4 col-md-6 col-sm-12 form-floating form-floating-outline mb-4">
                                 <select id="origin_module_id" name="origin_module_id" class="select2 form-select">
                                     <option value="">Seleccionar modulo</option>
                                     @foreach ($modules as $module)
@@ -30,9 +30,13 @@
                                 </select>
                                 <label for="origin_module_id">Modulo</label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-sm-12 form-floating form-floating-outline mb-4">
+                            <div class="col-lg-4 col-md-6 col-sm-12 form-floating form-floating-outline mb-4">
                                 <select id="origin_kiosk_id" name="origin_kiosk_id" class="select2 form-select"></select>
                                 <label for="origin_kiosk_id">Kiosko</label>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12 form-floating form-floating-outline">
+                                <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date" name="date">
+                                <label for="date">Fecha conteo</label>
                             </div>
                         </div>
 
@@ -129,6 +133,7 @@
 @endsection
 
 @section('styles')
+<link rel="stylesheet" href="{{ asset('vendor/libs/flatpickr/flatpickr.css') }}">
 @endsection
 
 @section('scripts')
@@ -136,6 +141,7 @@
         // const urlOrderDetails = "{{ route('details.show') }}";
         // const dataOrder = @json($order ?? null);
     </script>
+    <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
 
     <script src="{{ asset('js/pages/transferDetailsCreate.js') }}"></script>
 @endsection

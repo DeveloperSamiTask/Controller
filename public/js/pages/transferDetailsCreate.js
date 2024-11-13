@@ -1,7 +1,7 @@
 "use strict";
 $(function () {
     let csrfToken = $('meta[name="csrf-token"]').attr("content");
-    let e, s, n, d;
+    let e, s, n, d, today = new Date();
     n = (
         isDarkStyle
             ? ((e = config.colors_dark.borderColor),
@@ -13,7 +13,13 @@ $(function () {
     ).headingColor;
 
     var t = $(".datatables-transfer-details"),
-        m = $(".select2");
+        m = $(".select2"),
+        l = document.querySelector("#date");
+        l &&
+            l.flatpickr({
+                dateFormat: "d-m-Y",
+                defaultDate: today,
+            }),
     m.length &&
         m.each(function () {
             var sm = $(this);
@@ -330,6 +336,7 @@ $(function () {
             originKiosk: $("#origin_kiosk_id").val(),
             destinationModule: $("#destination_module_id").val(),
             destinationKiosk: $("#destination_kiosk_id").val(),
+            date: $("#date").val(),
         };
 
         fetch('insertTransfer', {

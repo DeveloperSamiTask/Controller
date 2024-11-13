@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Log;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -21,6 +22,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rol',
+        'kiosks_allowed',
+        'status',
     ];
 
     /**
@@ -41,4 +45,30 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public static function show()
+    {
+        $users = self::all();
+        $kiosks = Kiosk::pluck('name', 'id')->toArray();
+
+        $data = [];
+        foreach ($users as $row) {
+            $ids = explode(",", $row->kiosks_allowed);
+            $array = array_map(function ($number) use ($kiosks){
+                return $kiosks[(int)$number] ?? "";
+            }, $ids);
+            $labels = implode(", ", $array);
+            $data[] = [
+                'id' => $row->id,
+                'name' => $row->name,
+                'email' => $row->email,
+                'rol' => $row->rol,
+                'kiosks_allowed' => $labels,
+                'kiosks_allowed_ids' => $row->kiosks_allowed,
+            ];
+        }
+
+        return $data;
+    }
+
 }

@@ -24,7 +24,7 @@ $(function () {
         }),
         t.length &&
             (t.DataTable({
-                ajax: "showKardexes",
+                ajax: urlKardex,
                 columns: [
                     { data: "" },
                     { data: "code" },

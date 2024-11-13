@@ -31,7 +31,7 @@ class TransferController extends Controller
         $transfer->origin_kiosk_id = $request->originKiosk;
         $transfer->destination_module_id = $request->destinationModule;
         $transfer->destination_kiosk_id = $request->destinationKiosk;
-        $transfer->date = now();
+        $transfer->date = $request->date;
         $transfer->status = true;
         $transfer->save();
         $transfer->code = now()->format('Ymd') . $transfer->id . $transfer->origin_kiosk_id . $transfer->destination_kiosk_id;

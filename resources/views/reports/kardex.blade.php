@@ -5,7 +5,7 @@
     <div class="container-xxl flex-grow-1 container-p-y">
 
         <h4 class="py-3 mb-4">
-            <span class="text-muted fw-light">Reporte</span>
+            <span class="text-muted fw-light">Reporte /</span> Kardex
         </h4>
 
         <div class="card mb-4">
@@ -39,6 +39,10 @@
 @endsection
 
 @section('scripts')
+
+    <script>
+        const urlKardex = "{{ route('reports.kardex.show') }}";
+    </script>
 
     <script src="{{ asset('js/pages/kardex.js') }}"></script>
 

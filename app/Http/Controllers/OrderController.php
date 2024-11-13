@@ -30,7 +30,6 @@ class OrderController extends Controller
             $order = new Order();
             $order->module_id = $request->module_id;
             $order->kiosk_id = $request->kiosk_id;
-            $order->date = now();
             $order->status = false;
             $order->save();
             $order->code = $request->kiosk_id . now()->format('Ymd') . $order->id;
@@ -68,6 +67,7 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($request->order_id);
         $order->status = $request->status == 'Atendido' ? true : false;
+        $order->date = now();
         $order->save();
 
         return response()->json([

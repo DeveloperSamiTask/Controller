@@ -47,105 +47,6 @@ id="layout-navbar">
         </li>
         <!-- / Style Switcher-->
 
-        <!-- Quick links  -->
-        {{-- <li class="nav-item dropdown-shortcuts navbar-dropdown dropdown me-1 me-xl-0">
-            <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow"
-                href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                aria-expanded="false">
-                <i class='mdi mdi-view-grid-plus-outline mdi-24px'></i>
-            </a>
-            <div class="dropdown-menu dropdown-menu-end py-0">
-                <div class="dropdown-menu-header border-bottom">
-                    <div class="dropdown-header d-flex align-items-center py-3">
-                        <h5 class="text-body mb-0 me-auto">Shortcuts</h5>
-                        <a href="javascript:void(0)" class="dropdown-shortcuts-add text-muted"
-                            data-bs-toggle="tooltip" data-bs-placement="top"
-                            title="Add shortcuts"><i
-                                class="mdi mdi-view-grid-plus-outline mdi-24px"></i></a>
-                    </div>
-                </div>
-                <div class="dropdown-shortcuts-list scrollable-container">
-                    <div class="row row-bordered overflow-visible g-0">
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-calendar fs-4"></i>
-                            </span>
-                            <a href="app-calendar.html" class="stretched-link">Calendar</a>
-                            <small class="text-muted mb-0">Appointments</small>
-                        </div>
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-file-document-outline fs-4"></i>
-                            </span>
-                            <a href="app-invoice-list.html" class="stretched-link">Invoice
-                                App</a>
-                            <small class="text-muted mb-0">Manage Accounts</small>
-                        </div>
-                    </div>
-                    <div class="row row-bordered overflow-visible g-0">
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-account-outline fs-4"></i>
-                            </span>
-                            <a href="app-user-list.html" class="stretched-link">User App</a>
-                            <small class="text-muted mb-0">Manage Users</small>
-                        </div>
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-shield-check-outline fs-4"></i>
-                            </span>
-                            <a href="app-access-roles.html" class="stretched-link">Role
-                                Management</a>
-                            <small class="text-muted mb-0">Permission</small>
-                        </div>
-                    </div>
-                    <div class="row row-bordered overflow-visible g-0">
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-chart-pie-outline fs-4"></i>
-                            </span>
-                            <a href="index.html" class="stretched-link">Dashboard</a>
-                            <small class="text-muted mb-0">Analytics</small>
-                        </div>
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-cog-outline fs-4"></i>
-                            </span>
-                            <a href="pages-account-settings-account.html"
-                                class="stretched-link">Setting</a>
-                            <small class="text-muted mb-0">Account Settings</small>
-                        </div>
-                    </div>
-                    <div class="row row-bordered overflow-visible g-0">
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-help-circle-outline fs-4"></i>
-                            </span>
-                            <a href="pages-faq.html" class="stretched-link">FAQs</a>
-                            <small class="text-muted mb-0">FAQs & Articles</small>
-                        </div>
-                        <div class="dropdown-shortcuts-item col">
-                            <span
-                                class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
-                                <i class="mdi mdi-dock-window fs-4"></i>
-                            </span>
-                            <a href="modal-examples.html" class="stretched-link">Modals</a>
-                            <small class="text-muted mb-0">Useful Popups</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li> --}}
-        <!-- Quick links -->
-
-
         <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-2 me-xl-1">
             <a class="nav-link btn btn-text-secondary rounded-pill btn-icon dropdown-toggle hide-arrow"
                 href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside"
@@ -185,7 +86,7 @@ id="layout-navbar">
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
                 <li>
-                    <a class="dropdown-item" href="pages-account-settings-account.html">
+                    <a class="dropdown-item" href="#">
                         <div class="d-flex">
                             <div class="flex-shrink-0 me-3">
                                 <div class="avatar avatar-online">
@@ -195,8 +96,8 @@ id="layout-navbar">
                             </div>
                             <div class="flex-grow-1">
                                 <span
-                                    class="fw-medium d-block"></span>
-                                <small class="text-muted label-rol"></small>
+                                    class="fw-medium d-block">{{auth()->user()->name}}</span>
+                                <small class="text-muted label-rol">{{auth()->user()->rol}}</small>
                             </div>
                         </div>
                     </a>
@@ -205,13 +106,13 @@ id="layout-navbar">
                     <div class="dropdown-divider"></div>
                 </li>
                 <li>
-                    <a class="dropdown-item" href="pages-profile-user.html">
+                    <a class="dropdown-item" href="#">
                         <i class="mdi mdi-account-outline me-2"></i>
                         <span class="align-middle">Mi perfil</span>
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item" href="pages-account-settings-account.html">
+                    <a class="dropdown-item" href="#">
                         <i class="mdi mdi-cog-outline me-2"></i>
                         <span class="align-middle">Configuraciones</span>
                     </a>
@@ -221,7 +122,7 @@ id="layout-navbar">
                     <div class="dropdown-divider"></div>
                 </li>
                 <li>
-                    <a class="dropdown-item" href="javascript:void(0)" id="logout">
+                    <a class="dropdown-item" href="{{route('logout')}}">
                         <i class="mdi mdi-logout me-2"></i>
                         <span class="align-middle">Cerrar Sessión</span>
                     </a>
