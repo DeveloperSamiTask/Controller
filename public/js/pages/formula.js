@@ -158,7 +158,7 @@ $(function () {
         $.ajax({
             url: "updateQuantity",
             method: "POST",
-            data: { productId: row, quantity: quantity },
+            data: { productId: row, quantity: quantity, recipeId: recipe },
             headers: {
                 "X-CSRF-TOKEN": csrfToken,
             },
@@ -169,6 +169,7 @@ $(function () {
                     icon: data.icon,
                     title: data.message,
                 });
+                $("#modalUpdate").modal("hide");
             })
             .fail((error) => {
                 console.log(error.responseText);

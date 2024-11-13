@@ -163,6 +163,9 @@ Route::controller(RecipesController::class)->group(function () {
     Route::post('formulaProducts', 'formulaProducts');
     Route::post('insertFormulaProduct', 'insertFormula');
     Route::post('updateQuantity', 'updateQuantity');
+
+    Route::get('Ventas', 'sales')->name('recipes.sales');
+    Route::get('getFormulas', 'getFormulas');
 });
 
 Route::controller(KardexController::class)->group(function () {

@@ -164,6 +164,11 @@
                         <div data-i18n="Formula">Formula</div>
                     </a>
                 </li>
+                <li class="menu-item">
+                    <a href="{{ route('recipes.sales') }}" class="menu-link">
+                        <div data-i18n="Sales">Ventas</div>
+                    </a>
+                </li>
             </ul>
         </li>
 

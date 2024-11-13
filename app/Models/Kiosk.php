@@ -37,6 +37,13 @@ class Kiosk extends Model
         return $this->belongsToMany(Product::class)->withPivot('status');
     }
 
+    // Relación con Recipe
+    public function recipes()
+    {
+        return $this->hasMany(Recipe::class, 'kiosk_id');
+    }
+
+
     public static function slctKiosk($moduleId)
     {
         return self::where('module_id', $moduleId)
@@ -49,14 +56,13 @@ class Kiosk extends Model
         // Realiza la consulta con un JOIN para obtener el campo 'table' de 'modules'
         $query = self::select('kiosks.id', 'kiosks.name', 'kiosks.module_id', 'modules.table')
             ->join('modules', 'modules.id', '=', 'kiosks.module_id');
-    
+
         // Si se proporciona un moduleId, aplica el filtro where
         if ($moduleId) {
             $query->where('kiosks.module_id', $moduleId);
         }
-    
+
         // Retorna los resultados como un conjunto de modelos Eloquent
         return $query->get();
     }
-    
 }
