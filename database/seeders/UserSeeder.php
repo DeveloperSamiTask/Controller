@@ -22,6 +22,7 @@ class UserSeeder extends Seeder
             'password' => bcrypt('12345678'),
             'rol' => "Adminstrador",
             'kiosks_allowed' => "1,2,3",
+            'status' => true,
         ]);
     }
 }
