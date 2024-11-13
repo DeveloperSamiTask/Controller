@@ -144,6 +144,7 @@ class RecipesController extends Controller
     public function updateQuantity(Request $request)
     {
         // Obtén el ID del producto y la cantidad desde el request
+        $recipeId = $request->input('recipeId'); // ID de la receta
         $productId = $request->input('productId'); // ID del producto
         $quantity = $request->input('quantity'); // Cantidad del producto
 
@@ -156,7 +157,7 @@ class RecipesController extends Controller
         }
 
         // Actualiza el registro en la tabla Formula
-        Formula::where('product_id', $productId)
+        Formula::where('product_id', $productId)->where('recipe_id', $recipeId)
             ->update([
                 'quantity' => $quantity,
             ]);
@@ -166,5 +167,34 @@ class RecipesController extends Controller
             'icon' => 'success',
             'message' => 'Cantidad actualizada correctamente.',
         ]);
+    }
+
+
+    /** Sales **/
+
+    public function sales(Request $request)
+    {
+        $title = 'Ventas';
+        $kiosks = Kiosk::all();
+
+        return view('recipes.sales', compact('title', 'kiosks'));
+    }
+
+    public function getFormulas(Request $request)
+    {
+        $kiosk = Kiosk::select('id', 'name')->find($request->kiosk);
+
+        $formulas = Recipe::where('kiosk_id', $kiosk->id)
+            ->with([
+                'ingredients' => function ($query) {
+                    $query->select('id', 'recipe_id', 'product_id', 'quantity');
+                },
+                'ingredients.product' => function ($query) {
+                    $query->select('id', 'sku', 'description', 'unit_measure');
+                }
+            ])
+            ->get();
+
+        return response()->json(['data' => $formulas, 'kiosk' => $kiosk]);
     }
 }

@@ -12,8 +12,15 @@ class Formula extends Model
     protected $table = 'recipe_ingredient';
     protected $fillable = ['recipe_id', 'product_id', 'quantity'];
 
+    // Relación con Product
     public function product()
     {
-        return $this->belongsTo(Product::class, 'product_id'); // 'product_id' es la clave foránea en la tabla formula
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    // Relación con Recipe
+    public function recipe()
+    {
+        return $this->belongsTo(Recipe::class, 'recipe_id');
     }
 }

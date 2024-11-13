@@ -12,9 +12,16 @@ class Recipe extends Model
     protected $table = 'recipes';
     protected $fillable = ['kiosk_id', 'name'];
 
+    // Relación con Kiosk
     public function kiosk()
     {
-        return $this->belongsTo(Kiosk::class);
+        return $this->belongsTo(Kiosk::class, 'kiosk_id');
+    }
+
+    // Relación con RecipeIngredient
+    public function ingredients()
+    {
+        return $this->hasMany(Formula::class, 'recipe_id');
     }
 
 
