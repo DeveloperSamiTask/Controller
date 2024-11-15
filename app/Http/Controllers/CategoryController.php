@@ -10,7 +10,6 @@ class CategoryController extends Controller
     public function index()
     {
         $title = 'Categorias';
-        // $categories = Category::get();
         return view('categories.index', compact('title'));
     }
 

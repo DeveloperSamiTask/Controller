@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('families', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique(); // Código único para la familia (por ejemplo, "01" para Bebidas)
+            $table->string('code')->unique()->nullable(); // Código único para la familia (por ejemplo, "01" para Bebidas)
             $table->string('name'); // Nombre descriptivo de la familia (ej. Bebidas, Alimentos)
             $table->string('description')->nullable(); // Descripción adicional de la familia
             $table->timestamps();

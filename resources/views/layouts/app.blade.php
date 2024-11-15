@@ -13,8 +13,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="title" content="Sistema controller">
 
-    <meta name="description"
-        content="¡Bienvenido al sistema controller!">
+    <meta name="description" content="¡Bienvenido al sistema controller!">
     <meta property="og:image" content="{{ asset('img/logo.png') }}">
 
     <!-- Favicon -->
@@ -80,7 +79,7 @@
             <!-- Layout container -->
             <div class="layout-page">
                 <!-- Navbar -->
-                    @include('partials.navbar')
+                @include('partials.navbar')
                 <!-- / Navbar -->
                 <!-- Content wrapper -->
                 <div class="content-wrapper">

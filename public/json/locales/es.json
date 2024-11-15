@@ -211,7 +211,8 @@
     "Edit User": "Editar Usuario",
     "Coupons": "Cupones",
     "Reservations": "Reservas",
-    "Register count": "Registar conteo",
+    "Register count": "Registrar conteo",
+    "Register entry": "Registrar ingreso",
     "Kiosks": "Kioskos",
     "Families": "Familias",
     "Lines": "Lineas",
@@ -219,5 +220,16 @@
     "Add Family": "Agregar Familia",
     "Add Group": "Agregar Grupo",
     "Add Line": "Agregar Linea",
-    "Add Module": "Agregar Modulo"
+    "Add Module": "Agregar Modulo",
+    "Measures": "Medidas",
+    "Modules": "Modulos",
+    "Distribution": "Distribución",
+    "list": "Lista",
+    "Report": "Reporte",
+    "Place order": "Realizar pedido",
+    "New": "Nuevo",
+    "Translate": "Traslado",
+    "Kardex": "Kardex",
+    "Report general": "Reporte general",
+    "Sales": "Ventas"
 }

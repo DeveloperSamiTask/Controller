@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Actions\Kardex\CreateKardex;
+use App\Models\Order;
+use App\Models\OrderDetails;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class OrderController extends Controller
+{
+    public function index()
+    {
+        $title = "Pedido";
+        return view("order.index", compact('title'));
+    }
+
+    public function show()
+    {
+        $orders = Order::show();
+        return response()->json(['data' => $orders]);
+    }
+
+    public function store(Request $request)
+    {
+        $order = Order::find($request->order_id);
+
+        if(!$order){
+            $order = new Order();
+            $order->module_id = $request->module_id;
+            $order->kiosk_id = $request->kiosk_id;
+            $order->status = false;
+            $order->save();
+            $order->code = $request->kiosk_id . now()->format('Ymd') . $order->id;
+            $order->save();
+        }
+
+        $orderDetail = $order->details()->where('product_id', $request->product_id)->first();
+
+        if ($orderDetail) {
+            $orderDetail->quantity += $request->quantity;
+            $orderDetail->save();
+        } else {
+            $order->details()->create([
+                'product_id' => $request->product_id,
+                'quantity' => $request->quantity,
+                'user_id' => 1,  // auth()->id(),
+            ]);
+        }
+
+        $orderDetails = $order->details()->where('product_id', $request->product_id)->first();
+        (new CreateKardex)->create($order->kiosk_id, $orderDetails->product_id, $orderDetails->quantity, 'INGRESO');
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto agregado exitosamente',
+            'orderId' => $order->id,
+            'orderCode' => $order->code,
+            'moduleId' => $order->module_id,
+            'kioskId' => $order->kiosk_id,
+        ]);
+    }
+
+    public function update(Request $request)
+    {
+        $order = Order::findOrFail($request->order_id);
+        $order->status = $request->status == 'Atendido' ? true : false;
+        $order->date = now();
+        $order->save();
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Pedido actualizado exitosamente'
+        ]);
+
+    }
+
+    public function destroy($id)
+    {
+        //
+    }
+}

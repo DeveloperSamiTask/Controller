@@ -12,115 +12,60 @@ $(function () {
               config.colors)
     ).headingColor;
 
-
     var t = $(".datatables-products"),
         m = $(".select2"),
-        a = {
-            1: { title: "Scheduled", class: "bg-label-warning" },
-            2: { title: "Publish", class: "bg-label-success" },
-            3: { title: "Inactive", class: "bg-label-danger" },
-        },
-        o = { 0: { title: "inactive" }, 1: { title: "active" } };
+        placeholders = {
+            category: 'categoria',
+            family: 'familia',
+            line: 'linea',
+            group: 'grupo',
+            measure: 'unidad de medida',
+            product_group: 'grupo del producto',
+        };
 
-    const commentEditor = document.querySelector(".comment-editor");
-    commentEditor &&
-        new Quill(commentEditor, {
-            modules: { toolbar: ".comment-toolbar" },
-            placeholder: "Ingrese la descripción del producto...",
-            theme: "snow",
-        }),
-        m.length &&
-            m.each(function () {
-                var sm = $(this);
+    m.length &&
+        m.each(function () {
+            var sm = $(this);
                 select2Focus(sm),
-                    sm.wrap('<div class="position-relative"></div>').select2({
-                        dropdownParent: sm.parent(),
-                        placeholder: sm.data("placeholder"),
-                    });
-            }),
+                sm.wrap('<div class="position-relative"></div>').select2({
+                    dropdownParent: sm.parent(),
+                    placeholder: `Seleccionar ${placeholders[sm[0].id]}`,
+                });
+        }),
         t.length &&
             (t.DataTable({
-                ajax: "tableProducts",
+                ajax: "showProducts",
                 columns: [
-                    { data: "code" },
-                    { data: "code2" },
-                    { data: "code3" },
-                    { data: "name" },
+                    { data: "id" },
+                    { data: "sku" },
+                    { data: "sku_starsoft" },
+                    { data: "description" },
                     { data: "category" },
-                    { data: "unit" },
-                    { data: "stock" },
-                    { data: "status" },
+                    { data: "family" },
+                    { data: "line" },
+                    { data: "group" },
+                    { data: "measure" },
+                    { data: "d_parafait" },
+                    { data: "d_book" },
                     { data: "" },
                 ],
                 columnDefs: [
                     {
-                        className: "control",
-                        searchable: !1,
-                        orderable: !1,
-                        responsivePriority: 2,
-                        targets: 0,
-                        render: function (t, e, s, n) {
-                            return "";
-                        },
-                    },
-                    {
-                        targets: 1,
-                        orderable: !1,
-                        checkboxes: {
-                            selectAllRender:
-                                '<input type="checkbox" class="form-check-input">',
-                        },
-                        render: function () {
-                            return '<input type="checkbox" class="dt-checkboxes form-check-input" >';
-                        },
-                        searchable: !1,
-                    },
-                    {
-                        targets: 4,
-                        responsivePriority: 1,
-
-                        render: function (t, e, s, n) {
-                            return `<span class="h6">${t}</span>`;
-                        },
-                    },
-                    {
-                        targets: [6, 7],
-                        className: "text-center",
-                        render: function (t, e, s, n) {
-                            return `<span class="h6">S/. ${t}</span>`;
-                        },
-                    },
-                    {
-                        targets: 8,
-                        className: "text-center",
-                        render: function (t, e, s, n) {
-                            return `<span class="h6"> ${t}</span>`;
-                        },
-                    },
-                    {
-                        targets: -2,
-                        render: function (t, e, s, n) {
-                            s = t;
-                            return (
-                                "<span class='text-truncate'>" +
-                                {
-                                    inactive:
-                                        '<label class="switch switch-primary switch-sm"><input type="checkbox" class="switch-input" id="switch"><span class="switch-toggle-slider"><span class="switch-off"></span></span></label>',
-                                    active: '<label class="switch switch-primary switch-sm"><input type="checkbox" class="switch-input" checked=""><span class="switch-toggle-slider"><span class="switch-on"></span></span></label>',
-                                }[o[s].title] +
-                                '<span class="d-none">' +
-                                o[s].title +
-                                "</span></span>"
-                            );
-                        },
+                        targets: [0, 9, 10],
+                        visible: !1,
                     },
                     {
                         targets: -1,
                         title: "Acciones",
                         searchable: !1,
                         orderable: !1,
-                        render: function (t, e, s, n) {
-                            return '<div class="d-flex align-items-center"><a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_edit" data-bs-placement="top" title="Delete Invoice"><i class="mdi mdi-pencil-outline mdi-20px mx-1"></i></a></div>';
+                        className: "text-center",
+                        render: function (t, e, n, s) {
+                            return (
+                                '<div class="d-flex align-items-sm-center justify-content-sm-center">' +
+                                '<button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>' +
+                                '<a href="app-invoice-preview.html" data-bs-toggle="tooltip" class="text-body" data-bs-placement="top" aria-label="Preview Invoice" data-bs-original-title="Preview Invoice"><i class="mdi mdi-eye-outline mdi-20px mx-1"></i></a><a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_delete" data-bs-placement="top" aria-label="Eliminar producto" data-bs-original-title="Delete Invoice"><i class="mdi mdi-delete-outline mdi-20px mx-1"></i></a></div>'
+                            );
                         },
                     },
                 ],
@@ -326,7 +271,7 @@ $(function () {
                             "add-new btn btn-primary mb-3 mb-md-0 waves-effect waves-light",
                         attr: {
                             "data-bs-toggle": "offcanvas",
-                            "data-bs-target": "#offcanvasAddProduct",
+                            "data-bs-target": "#offcanvasProduct",
                         },
                         init: function (e, t, a) {
                             $(t).removeClass("btn-secondary");
@@ -362,120 +307,10 @@ $(function () {
                         },
                     },
                 },
-                initComplete: function () {
-                    this.api()
-                        .columns(-2)
-                        .every(function () {
-                            var e = this,
-                                s = $(
-                                    '<select id="ProductStatus" class="selectTable form-select text-capitalize"><option value="">Status</option></select>'
-                                )
-                                    .appendTo(".product_status")
-                                    .on("change", function () {
-                                        var t = $.fn.dataTable.util.escapeRegex(
-                                            $(this).val()
-                                        );
-                                        e.search(
-                                            t ? "^" + t + "$" : "",
-                                            !0,
-                                            !1
-                                        ).draw();
-                                    });
-                            e.data()
-                                .unique()
-                                .sort()
-                                .each(function (t, e) {
-                                    s.append(
-                                        '<option value="' +
-                                            a[t].title +
-                                            '">' +
-                                            a[t].title +
-                                            "</option>"
-                                    );
-                                });
-                        }),
-                        this.api()
-                            .columns(4)
-                            .every(function () {
-                                var e = this,
-                                    s = $(
-                                        '<select id="ProductCategory" class="selectTable form-select text-capitalize"><option value="">Categoria</option></select>'
-                                    )
-                                        .appendTo(".product_category")
-                                        .on("change", function () {
-                                            var t =
-                                                $.fn.dataTable.util.escapeRegex(
-                                                    $(this).val()
-                                                );
-                                            e.search(
-                                                t ? "^" + t + "$" : "",
-                                                !0,
-                                                !1
-                                            ).draw();
-                                        });
-                                e.data()
-                                    .unique()
-                                    .sort()
-                                    .each(function (t, e) {
-                                        s.append(
-                                            '<option value="' +
-                                                t +
-                                                '">' +
-                                                t +
-                                                "</option>"
-                                        );
-                                    });
-                            }),
-                        this.api()
-                            .columns(5)
-                            .every(function () {
-                                var e = this,
-                                    s = $(
-                                        '<select id="ProductSubCategory" class="selectTable form-select text-capitalize"><option value=""> SubCategorias </option></select>'
-                                    )
-                                        .appendTo(".product_subcategory")
-                                        .on("change", function () {
-                                            var t =
-                                                $.fn.dataTable.util.escapeRegex(
-                                                    $(this).val()
-                                                );
-                                            e.search(
-                                                t ? "^" + t + "$" : "",
-                                                !0,
-                                                !1
-                                            ).draw();
-                                        });
-                                e.data()
-                                    .unique()
-                                    .sort()
-                                    .each(function (t, e) {
-                                        s.append(
-                                            '<option value="' +
-                                                t +
-                                                '">' +
-                                                t +
-                                                "</option>"
-                                        );
-                                    });
-                            });
-                    let o = $(".selectTable");
-                    o.each(function () {
-                        var t = $(this);
-                        select2Focus(t),
-                            t
-                                .wrap('<div class="position-relative"></div>')
-                                .select2({
-                                    dropdownParent: t.parent(),
-                                    placeholder: t.data("placeholder"),
-                                });
-                    });
-                },
             }),
-
-                $(".dataTables_length").addClass("mt-0 mt-md-3"),
-                $(".dt-action-buttons").addClass("pt-0"),
-                $(".dt-buttons").addClass("d-flex flex-wrap")
-            ),
+            $(".dataTables_length").addClass("mt-0 mt-md-3"),
+            $(".dt-action-buttons").addClass("pt-0"),
+            $(".dt-buttons").addClass("d-flex flex-wrap")),
         setTimeout(() => {
             $(".dataTables_filter .form-control").removeClass(
                 "form-control-sm"
@@ -486,106 +321,135 @@ $(function () {
         }, 300);
 
     $(".add-new").on("click", function () {
-        $(".offcanvas-title")
-            .attr("data-i18n", "Add Category")
-            .text("Agregar Categoria");
+        $("#offcanvasTitle").text("Agregar Producto");
         $(".data-submit").text("Agregar");
     });
 
-    $("#category").change(function () {
-        var categoryId = $(this).val();
-        searchSubcategory(categoryId);
+    $("#family").change(function () {
+        var familyCode = $(this).val();
+        selectFamily(familyCode);
     });
 
-    $("#productModal").on("hidden.bs.modal", function () {
-        resetForm();
+    $("#line").change(function () {
+        var lineCode = $(this).val();
+        selectLine(lineCode);
     });
 
     t.on("click", ".datatable_edit", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
-        $("#offcanvasAddProduct")
-            .attr("data-i18n", "Edit Category")
-            .text("Editar Categoria");
+        $("#offcanvasTitle").text("Editar Producto");
 
-        $("#product_id").val(rowData.id);
-        $("#category").val(rowData.category_id).trigger("change");
-        $("#product").val(rowData.name);
-        $("#description .ql-editor").html(rowData.description);
-        $("#pricelj").val(rowData.pricelj);
-        $("#pricefds").val(rowData.pricefds);
-        $("#stock").val(rowData.stock);
-        $("#limit").val(rowData.guest);
+        $("#productId").val(rowData.id);
+        $("#sku_starsoft").val(rowData.sku_starsoft);
+        $("#category").val(rowData.category_code).trigger("change");
+        $("#family").val(rowData.family_code).trigger("change");
+        $("#line").val(rowData.line_code).trigger("change");
+        $("#group").val(rowData.group_code).trigger("change");
+        $("#measure").val(rowData.measure_code).trigger("change");
+        $("#product_group").val(rowData.group_id).trigger("change");
+        $("#description").val(rowData.description);
+        $("#d_parafait").val(rowData.d_parafait);
+        $("#d_book").val(rowData.d_book);
+        $("#unit_measure").val(rowData.unit_measure);
 
-        $("#offcanvasEcommerceCategoryList").offcanvas("show");
-        $("#subcategory").val(rowData.subcategory_id).trigger("change");
+        $("#offcanvasProduct").offcanvas("show");
         $(".data-submit").text("Editar");
     });
+    t.on("click", ".datatable_delete", function () {
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
 
-    const f = document.getElementById("addNewProductForm");
+        Swal.fire({
+            title: "¿Estás seguro?",
+            text: "¡No podrás recuperar este registro!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Si, eliminar",
+            customClass: {
+              confirmButton: "btn btn-primary me-3 waves-effect waves-light",
+              cancelButton: "btn btn-outline-secondary waves-effect",
+            },
+            buttonsStyling: false,
+        }).then((willDelete) => {
+            if (willDelete.isConfirmed) {
+                // `isConfirmed` es la propiedad correcta para verificar la confirmación
+                blockUI();
+
+                $.ajax({
+                    url: "deleteProduct/" + rowData.id,
+                    type: "DELETE",
+                    headers: {
+                        "X-CSRF-TOKEN": csrfToken,
+                    },
+                    dataType: "json",
+                })
+                    .done((data) => {
+                        t.DataTable().ajax.reload();
+                        Toast.fire({
+                            icon: data.icon,
+                            title: data.message,
+                        });
+                    })
+                    .fail((error) => {
+                        console.error("Error:", error);
+                    })
+                    .always(() => {
+                        $.unblockUI();
+                    });
+            } else {
+                Swal.close();
+            }
+        });
+
+    });
+
+    const f = document.getElementById("productForm"),
+        urlMap = {
+            "Agregar Producto": "insertProduct",
+            "Editar Producto": "updateProduct",
+        };
 
     const fv = FormValidation.formValidation(f, {
         fields: {
-            category: {
-                validators: {
-                    notEmpty: { message: "Selecciona una categoría" },
-                },
-            },
-            subcategory: {
-                validators: {
-                    notEmpty: { message: "Selecciona una subcategoría" },
-                },
-            },
-            product: {
+            description: {
                 validators: {
                     notEmpty: { message: "Ingresa un nombre de producto" },
                 },
             },
-            price: {
+            category: {
                 validators: {
-                    notEmpty: { message: "Ingresa un precio" },
+                    notEmpty: { message: "selecciona una categoría" },
                 },
             },
-            stock: {
+            family: {
                 validators: {
-                    notEmpty: { message: "Ingresa la cantidad de stock" },
+                    notEmpty: { message: "selecciona una familia" },
                 },
             },
-            limit: {
+            group: {
                 validators: {
-                    notEmpty: { message: "Ingresa el límite de personas" },
+                    notEmpty: { message: "selecciona un grupo" },
+                },
+            },
+            line: {
+                validators: {
+                    notEmpty: { message: "selecciona una linea" },
+                },
+            },
+            measure: {
+                validators: {
+                    notEmpty: { message: "selecciona una medida" },
                 },
             },
         },
-
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),
             bootstrap5: new FormValidation.plugins.Bootstrap5({
                 eleValidClass: "is-valid",
                 rowSelector: function (t, e) {
-                    switch (e) {
-                        case "formValidationName":
-                        case "formValidationEmail":
-                        case "formValidationPass":
-                        case "formValidationConfirmPass":
-                        case "formValidationFile":
-                        case "formValidationDob":
-                        case "formValidationSelect2":
-                        case "formValidationLang":
-                        case "formValidationTech":
-                        case "formValidationHobbies":
-                        case "formValidationBio":
-                        case "formValidationGender":
-                            return ".col-md-6";
-                        case "formValidationPlan":
-                            return ".col-xl-3";
-                        case "formValidationSwitch":
-                        case "formValidationCheckbox":
-                            return ".col-12";
-                        default:
-                            return ".row";
-                    }
+                    return ".mb-4";
                 },
             }),
             submitButton: new FormValidation.plugins.SubmitButton(),
@@ -594,23 +458,17 @@ $(function () {
     });
 
     fv.on("core.form.valid", function () {
-        const method = $("#titleModal").text();
-        if (method == "Editar Producto") {
-            updateDataServe();
-        } else {
-            sendDataServe();
-        }
+        const method = $("#offcanvasTitle").text();
+        sendDataServe(urlMap[method]);
     });
 
-    function sendDataServe() {
+    function sendDataServe(url) {
         blockUI();
 
-        let formData = new FormData(f),
-            description = $("#description .ql-editor").html();
-        formData.append("description", description);
+        let formData = new FormData(f);
         formData.append("_token", csrfToken);
 
-        fetch("newProduct", {
+        fetch(url, {
             method: "POST",
             body: formData,
         })
@@ -626,7 +484,8 @@ $(function () {
                     icon: data.icon,
                     title: data.message,
                 });
-                $("#productModal").modal("hide");
+                // $("#offcanvasProduct").offcanvas("hide");
+                resetForm();
             })
             .catch((error) => {
                 console.error("Error:", error);
@@ -636,52 +495,101 @@ $(function () {
             });
     }
 
-    function updateDataServe() {
-        blockUI();
+    $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {
+        f.reset();
+        fv.resetForm(true);
+        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
+    });
 
-        let formData = new FormData(f),
-            description = $("#description .ql-editor").html();
-        formData.append("description", description);
-        formData.append("_token", csrfToken);
-
-        fetch("editProduct", {
-            method: "POST",
-            body: formData,
-        })
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Error en la solicitud");
-                }
-                return response.json();
+    function selectFamily(family, code) {
+        if(family){
+            blockUI();
+            $.ajax({
+                url: "selectFamily",
+                method: "POST",
+                data: { family_code: family },
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                },
+                dataType: "json",
+                async: false,
             })
-            .then((data) => {
-                t.DataTable().ajax.reload();
-                Toast.fire({
-                    icon: data.icon,
-                    title: data.message,
+                .done((data) => {
+                    $("#line").empty();
+                    $("#line").append(
+                        $("<option>", {
+                            value: "",
+                            text: "Seleccione una linea",
+                        })
+                    );
+                    $("#group").empty();
+                    $("#group").append(
+                        $("<option>", {
+                            value: "",
+                            text: "Seleccione un grupo",
+                        })
+                    );
+                    $.each(data, function (index, group) {
+                        $("#line").append(
+                            $("<option>", {
+                                value: group.code,
+                                text: group.name,
+                            })
+                        );
+                    });
+                })
+                .fail((error) => {
+                    console.log(error.responseText);
+                })
+                .always(() => {
+                    $.unblockUI();
                 });
-                $("#productModal").modal("hide");
+
+        }
+    }
+
+    function selectLine(line, code) {
+        if(line){
+            blockUI();
+            $.ajax({
+                url: "selectLine",
+                method: "POST",
+                data: { line_code: line },
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                },
             })
-            .catch((error) => {
-                console.error("Error:", error);
-            })
-            .finally(() => {
-                $.unblockUI();
-            });
+                .done((data) => {
+                    $("#group").empty();
+                    $("#group").append(
+                        $("<option>", {
+                            value: "",
+                            text: "Seleccione un grupo",
+                        })
+                    );
+                    $.each(data, function (index, group) {
+                        $("#group").append(
+                            $("<option>", {
+                                value: group.code,
+                                text: group.name,
+                            })
+                        );
+                    });
+                })
+                .fail((error) => {
+                    console.log(error.responseText);
+                })
+                .always(() => {
+                    $.unblockUI();
+                });
+
+        }
     }
 
     function resetForm() {
-        clearEditorContent();
-        fv.resetForm(true);
         f.reset();
-
-        $("#category").val(null).trigger("change");
-    }
-
-    function changeLabel(title, message, button) {
-        $("#titleModal").text(title);
-        $("#messageModal").text(message);
-        $(".btn-send").text(button);
+        fv.resetForm(true);
+        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
     }
 
     function blockUI() {
@@ -691,47 +599,6 @@ $(function () {
             css: { backgroundColor: "transparent", border: "0" },
             overlayCSS: { opacity: 0.5 },
         });
-    }
-
-    function searchSubcategory(category, id) {
-        $.ajax({
-            url: "selectSubCat",
-            method: "POST",
-            data: { category_id: category },
-            headers: {
-                "X-CSRF-TOKEN": csrfToken,
-            },
-            dataType: "json",
-            async: false,
-        })
-            .done((data) => {
-                $("#subcategory").empty();
-
-                $.each(data, function (index, subcategory) {
-                    $("#subcategory").append(
-                        $("<option>", {
-                            value: subcategory.id,
-                            text: subcategory.name,
-                        })
-                    );
-                });
-            })
-            .fail((error) => {
-                console.log(error.responseText);
-            })
-            .always(() => {});
-    }
-
-    function clearEditorContent() {
-        const commentEditor = document.querySelector(".comment-editor");
-        if (commentEditor) {
-            const quill = new Quill(commentEditor, {
-                modules: { toolbar: ".comment-toolbar" },
-                placeholder: "Ingrese la descripción del producto...",
-                theme: "snow",
-            });
-            quill.setText("");
-        }
     }
 
     const Toast = Swal.mixin({
