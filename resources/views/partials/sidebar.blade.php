@@ -35,164 +35,166 @@
         @endif
 
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-basket-plus-outline"></i>
-                <div>Pedidos</div>
-            </a>
-            <ul class="menu-sub">
+        @if (Auth::user()->rol == 'Administrador')
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-basket-plus-outline"></i>
+                    <div>Pedidos</div>
+                </a>
+                <ul class="menu-sub">
 
-                <li class="menu-item">
-                    <a href="{{ route('order.index') }}" class="menu-link">
-                        <div data-i18n="list">Lista</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('details.index') }}" class="menu-link">
-                        <div data-i18n="New">Nuevo</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+                    <li class="menu-item">
+                        <a href="{{ route('order.index') }}" class="menu-link">
+                            <div data-i18n="list">Lista</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('details.index') }}" class="menu-link">
+                            <div data-i18n="New">Nuevo</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-pot"></i>
-                <div>Productos</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="{{ route('products.index') }}" class="menu-link">
-                        <div data-i18n="Products">Productos</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('productGroups.index') }}" class="menu-link">
-                        <div data-i18n="Groups">Grupos</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-pot"></i>
+                    <div>Productos</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('products.index') }}" class="menu-link">
+                            <div data-i18n="Products">Productos</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('productGroups.index') }}" class="menu-link">
+                            <div data-i18n="Groups">Grupos</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="menu-item">
-            <a href="{{ route('distribution.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-database-plus"></i>
-                <div data-i18n="Distribution">Distribución</div>
-            </a>
-        </li>
+            <li class="menu-item">
+                <a href="{{ route('distribution.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-database-plus"></i>
+                    <div data-i18n="Distribution">Distribución</div>
+                </a>
+            </li>
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-axis-x-rotate-clockwise"></i>
-                <div>Traslados</div>
-            </a>
-            <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-axis-x-rotate-clockwise"></i>
+                    <div>Traslados</div>
+                </a>
+                <ul class="menu-sub">
 
-                <li class="menu-item">
-                    <a href="{{ route('transfer.index') }}" class="menu-link">
-                        <div data-i18n="list">Lista</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('transferDetails.create') }}" class="menu-link">
-                        <div data-i18n="New">Nuevo</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+                    <li class="menu-item">
+                        <a href="{{ route('transfer.index') }}" class="menu-link">
+                            <div data-i18n="list">Lista</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('transferDetails.create') }}" class="menu-link">
+                            <div data-i18n="New">Nuevo</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
-                <div>Inventario</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="{{ route('modules.index') }}" class="menu-link">
-                        <div data-i18n="Modules">Modulos</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('kiosks.index') }}" class="menu-link">
-                        <div data-i18n="Kiosks">Kioskos</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('categories.index') }}" class="menu-link">
-                        <div data-i18n="Categories">Categorias</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('families.index') }}" class="menu-link">
-                        <div data-i18n="Families">Familias</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('lines.index') }}" class="menu-link">
-                        <div data-i18n="Lines">Lineas</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('groups.index') }}" class="menu-link">
-                        <div data-i18n="Groups">Grupos</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('measures.index') }}" class="menu-link">
-                        <div data-i18n="Measures">Medidas</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
+                    <div>Inventario</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('modules.index') }}" class="menu-link">
+                            <div data-i18n="Modules">Modulos</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('kiosks.index') }}" class="menu-link">
+                            <div data-i18n="Kiosks">Kioskos</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('categories.index') }}" class="menu-link">
+                            <div data-i18n="Categories">Categorias</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('families.index') }}" class="menu-link">
+                            <div data-i18n="Families">Familias</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('lines.index') }}" class="menu-link">
+                            <div data-i18n="Lines">Lineas</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('groups.index') }}" class="menu-link">
+                            <div data-i18n="Groups">Grupos</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('measures.index') }}" class="menu-link">
+                            <div data-i18n="Measures">Medidas</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons mdi mdi-list-box-outline"></i>
-                <div>Recetas</div>
-            </a>
-            <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-list-box-outline"></i>
+                    <div>Recetas</div>
+                </a>
+                <ul class="menu-sub">
 
-                <li class="menu-item">
-                    <a href="{{ route('recipes.index') }}" class="menu-link">
-                        <div data-i18n="list">Lista</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('recipes.formula') }}" class="menu-link">
-                        <div data-i18n="Formula">Formula</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="{{ route('recipes.sales') }}" class="menu-link">
-                        <div data-i18n="Sales">Ventas</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
+                    <li class="menu-item">
+                        <a href="{{ route('recipes.index') }}" class="menu-link">
+                            <div data-i18n="list">Lista</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('recipes.formula') }}" class="menu-link">
+                            <div data-i18n="Formula">Formula</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('recipes.sales') }}" class="menu-link">
+                            <div data-i18n="Sales">Ventas</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <li class="menu-item">
-            <a href="{{ route('users.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-account-multiple"></i>
-                <div data-i18n="Users">Usuarios</div>
-            </a>
-        </li>
+            <li class="menu-item">
+                <a href="{{ route('users.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-account-multiple"></i>
+                    <div data-i18n="Users">Usuarios</div>
+                </a>
+            </li>
 
-        <!-- Reports -->
-        <li class="menu-header fw-medium mt-4">
-            <span class="menu-header-text" data-i18n="Reports">Reportes</span>
-        </li>
+            <!-- Reports -->
+            <li class="menu-header fw-medium mt-4">
+                <span class="menu-header-text" data-i18n="Reports">Reportes</span>
+            </li>
 
-        <li class="menu-item">
-            <a href="{{ route('reports.kardex') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-chart-timeline"></i>
-                <div data-i18n="Kardex">Kardex</div>
-            </a>
-        </li>
-        <li class="menu-item">
-            <a href="{{ route('reports.kiosks') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-chart-bar-stacked"></i>
-                <div data-i18n="Report general">Reporte general</div>
-            </a>
-        </li>
+            <li class="menu-item">
+                <a href="{{ route('reports.kardex') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-chart-timeline"></i>
+                    <div data-i18n="Kardex">Kardex</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="{{ route('reports.kiosks') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-chart-bar-stacked"></i>
+                    <div data-i18n="Report general">Reporte general</div>
+                </a>
+            </li>
+        @endif
     </ul>
 </aside>
