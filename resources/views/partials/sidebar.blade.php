@@ -35,7 +35,7 @@
         @endif
 
 
-        @if (Auth::user()->rol == 'Adminstrador')
+        @if (Auth::user()->rol == 'Administrador')
             <li class="menu-item">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i class="menu-icon tf-icons mdi mdi-basket-plus-outline"></i>
@@ -195,7 +195,7 @@
                     <div data-i18n="Report general">Reporte general</div>
                 </a>
             </li>
-
+            
         @endif
     </ul>
 </aside>
