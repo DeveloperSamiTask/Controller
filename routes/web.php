@@ -184,6 +184,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('showKardex', [ReportController::class, 'showKardex'])->name('kardex.show');
         Route::get('Kioskos', [ReportController::class, 'kiosks'])->name('kiosks');
         Route::get('showKioskos', [ReportController::class, 'showKiosks'])->name('kiosks.show');
+        Route::post('downloadKiosks', [ReportController::class, 'downloadKiosks'])->name('kiosks.download');
     });
 });
 

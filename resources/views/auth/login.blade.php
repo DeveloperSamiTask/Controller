@@ -24,9 +24,9 @@
                 <form id="formAuthentication" class="mb-3" action="{{route('auth.login.attempt')}}" method="POST">
                     @csrf
                     <div class="form-floating form-floating-outline mb-3">
-                        <input type="email" class="form-control" id="email" name="email"
-                            placeholder="admin@gmail.com" autofocus="">
-                        <label for="email">Correo electronico</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                            placeholder="admin" autofocus="">
+                        <label for="username">Nombre de usuario</label>
                     </div>
                     <div class="mb-3">
                         <div class="form-password-toggle">

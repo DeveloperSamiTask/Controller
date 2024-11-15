@@ -47,15 +47,14 @@
                     <thead class="table-light">
                         <tr>
                             <th></th>
-                            <th>Codigo</th>
-                            <th>Concepto</th>
                             <th>Fecha</th>
-                            <th>Modulo</th>
-                            <th>Kiosko</th>
                             <th>Producto</th>
-                            <th>Stock anterior</th>
-                            <th>Cantidad</th>
-                            <th>Stock Actual</th>
+                            <th>Kiosko</th>
+                            <th>Stock Inicial</th>
+                            <th>Ingreso</th>
+                            <th>Salida</th>
+                            <th>Venta</th>
+                            <th>Stock Final</th>
                         </tr>
                     </thead>
                 </table>
