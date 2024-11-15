@@ -152,7 +152,7 @@ $(function () {
         // Recorrer cada producto y agregarlo como una fila
         products.forEach((product) => {
             let row = `<tr>
-                <td>${product.product_name}</td>
+                <td class="text-dark">${product.product_name}</td>
                 <td class="editable" data-attribute="quantity" data-record-id="${product.id}" contenteditable="true">${product.quantity}</td>
                 <td>${product.record}</td>
                 <td class="editable" data-attribute="observation" data-record-id="${product.id}" contenteditable="true">${product.observation}</td>

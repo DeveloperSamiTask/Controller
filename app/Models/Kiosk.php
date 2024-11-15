@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Auth;
 
 class Kiosk extends Model
 {
@@ -53,11 +54,15 @@ class Kiosk extends Model
 
     public static function countKiosk($moduleId = null)
     {
-        // Realiza la consulta con un JOIN para obtener el campo 'table' de 'modules'
-        $query = self::select('kiosks.id', 'kiosks.name', 'kiosks.module_id', 'modules.table')
-            ->join('modules', 'modules.id', '=', 'kiosks.module_id');
+        // Obtener los IDs de kioskos permitidos del usuario autenticado
+        $allowedKiosks = explode(',', Auth::user()->kiosks_allowed);
 
-        // Si se proporciona un moduleId, aplica el filtro where
+        // Construir la consulta
+        $query = self::select('kiosks.id', 'kiosks.name', 'kiosks.module_id', 'modules.table')
+            ->join('modules', 'modules.id', '=', 'kiosks.module_id')
+            ->whereIn('kiosks.id', $allowedKiosks); // Filtrar por kioskos permitidos
+
+        // Si se proporciona un moduleId, aplica el filtro adicional
         if ($moduleId) {
             $query->where('kiosks.module_id', $moduleId);
         }
