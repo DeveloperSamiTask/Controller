@@ -195,6 +195,7 @@
                     <div data-i18n="Report general">Reporte general</div>
                 </a>
             </li>
+            
         @endif
     </ul>
 </aside>
