@@ -360,6 +360,14 @@ $(function () {
                     },
                 },
             },
+            username: {
+                validators: {
+                    notEmpty: {
+                        message:
+                            "Obligatorio ingresar el nombre de usuario",
+                    },
+                },
+            },
             email: {
                 validators: {
                     notEmpty: {

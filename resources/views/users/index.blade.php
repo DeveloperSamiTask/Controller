@@ -18,6 +18,7 @@
                         <tr>
                             <th></th>
                             <th>Nombre</th>
+                            <th>Nombre de usuario</th>
                             <th>Correo electronico</th>
                             <th>Rol</th>
                             <th>Kioskos permitidos</th>
@@ -40,6 +41,10 @@
                         <div class="form-floating form-floating-outline mb-4">
                             <input type="text" class="form-control" id="name" placeholder="JUAN PEREZ" name="name">
                             <label for="name">Nombre</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="text" class="form-control" id="username" placeholder="JPEREZ" name="username">
+                            <label for="username">Nombre de usuario</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-4">
                             <input type="email" class="form-control" id="email" placeholder="juanperez@gmail.com" name="email">

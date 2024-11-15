@@ -28,6 +28,7 @@ class UserController extends Controller
 
         $user = new User;
         $user->name = $request->name;
+        $user->username = $request->username;
         $user->email = $request->email;
         $user->password = bcrypt($request->password);
         $user->rol = $request->rol;
@@ -46,6 +47,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($request->userId);
         $user->name = $request->name;
+        $user->username = $request->username;
         $user->email = $request->email;
         $user->rol = $request->rol;
         $user->kiosks_allowed = implode(',', $request->kiosks);

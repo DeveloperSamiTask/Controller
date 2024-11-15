@@ -2,6 +2,11 @@
     <thead>
         <tr>
             <th style="text-align: center;">{{ $date }}</th>
+            @foreach ($kiosks as $kiosk)
+                @for ($i=1; $i<=7; $i++)
+                    <th style="text-align: center;">{{ $kiosk->name }}</th>
+                @endfor
+            @endforeach
         </tr>
         <tr>
             <th>Nombre del producto</th>
