@@ -167,27 +167,30 @@ $(function () {
     $(document).on("input", ".input_quantity", function () {
         // Obtiene el ID de la receta desde el atributo data-id
         let recipeId = $(this).data("id");
-        
+
         // Convierte la cantidad ingresada a número, o usa 0 si está vacío
         let quantity = parseFloat($(this).val()) || 0;
-        
+
         // Intenta parsear el atributo data-ingredient-ids como JSON
         try {
             // Obtenemos los IDs de los ingredientes de data-ingredient-ids
             let ingredientIds = JSON.parse($(this).attr("data-ingredient-ids"));
-            
+
             console.log("IDs de ingredientes:", ingredientIds);
             console.log("ID de receta:", recipeId);
             console.log("Cantidad ingresada:", quantity);
-    
+
             // Lógica para manejar los ingredientes
             ingredientIds.forEach((ingredientId) => {
                 // Obtiene la cantidad del ingrediente desde el <td> correspondiente
-                let ingredientQuantity = parseFloat($(`#quantity_${recipeId}_${ingredientId}`).text()) || 0;
-                
+                let ingredientQuantity =
+                    parseFloat(
+                        $(`#quantity_${recipeId}_${ingredientId}`).text()
+                    ) || 0;
+
                 // Calcula el total multiplicando la cantidad del ingrediente por la cantidad ingresada
                 let total = ingredientQuantity * quantity;
-    
+
                 // Actualiza el valor en el <td> correspondiente al total
                 $(`#total_${recipeId}_${ingredientId}`).text(total.toFixed(2)); // Limita a dos decimales
             });
@@ -195,7 +198,6 @@ $(function () {
             console.error("Error al parsear ingredientIds:", error);
         }
     });
-    
 
     $("#saveData").on("click", function () {
         // get the quantity of each ingredient in the recipe
@@ -207,8 +209,6 @@ $(function () {
         });
 
         console.log("Ingredientes:", ingredients);
-
-   
     });
 
     function blockUI() {
