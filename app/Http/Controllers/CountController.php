@@ -8,6 +8,7 @@ use App\Models\Module;
 use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CountController extends Controller
@@ -16,6 +17,7 @@ class CountController extends Controller
     {
         $title = 'Conteo';
         $kiosks = Kiosk::countKiosk();
+      
         return view('count.index', compact('title', 'kiosks'));
     }
 
