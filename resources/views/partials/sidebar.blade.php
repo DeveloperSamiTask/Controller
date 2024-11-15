@@ -25,13 +25,15 @@
         <li class="menu-header fw-medium mt-4">
             <span class="menu-header-text" data-i18n="Cont">Conteo</span>
         </li>
+        @if (Auth::user()->rol == 'Administrador' || Auth::user()->rol == 'Cajero')
+            <li class="menu-item">
+                <a href="{{ route('count.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-cash-sync"></i>
+                    <div data-i18n="Register count">Registrar conteo</div>
+                </a>
+            </li>
+        @endif
 
-        <li class="menu-item">
-            <a href="{{ route('count.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-cash-sync"></i>
-                <div data-i18n="Register count">Registrar conteo</div>
-            </a>
-        </li>
 
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
