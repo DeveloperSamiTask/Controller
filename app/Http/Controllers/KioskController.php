@@ -69,7 +69,7 @@ class KioskController extends Controller
         foreach ($products as $row) {
             $data[] = [
                 'id' => $row->id,
-                'position' => $row->position,
+                'position' => $row->pivot->position,
                 'product' => $row->description,
                 'measure' => $row->unit_measure,
                 'status' => $row->pivot->status,

@@ -225,7 +225,7 @@ $(function () {
         $.ajax({
             url: "updatePosition",
             method: "POST",
-            data: { productId: productId, position: position },
+            data: { kioskId: kiosk, productId: productId, position: position },
             headers: {
                 "X-CSRF-TOKEN": csrfToken,
             },

@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\ProductGroup;
 use App\Models\UnitMeasurement;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use SebastianBergmann\CodeCoverage\Report\Xml\Unit;
 
 class ProductController extends Controller
@@ -44,8 +45,6 @@ class ProductController extends Controller
         $product->group_code = $request->group;
         $product->parafait_description = $request->d_parafait;
         $product->description_book = $request->d_book;
-        $product->position = Product::count() + 1;
-
         // Primero guardamos el producto para obtener el ID
         $product->save();
 
@@ -64,7 +63,6 @@ class ProductController extends Controller
             'message' => 'Producto agregado exitosamente'
         ]);
     }
-
 
     public function update(Request $request)
     {
@@ -91,31 +89,51 @@ class ProductController extends Controller
 
     public function updatePosition(Request $request)
     {
-        $product = Product::findOrFail($request->productId);
-        $newPosition = $request->position;
-        $groupId = $product->group_id;  // Guardamos el grupo del producto
+        $kiosk = Kiosk::findOrFail($request->kioskId);
 
-        if ($product->position != $newPosition) {
-            if ($newPosition > $product->position) {
-                Product::where('group_id', $groupId)
-                    ->where('position', '>', $product->position)
-                    ->where('position', '<=', $newPosition)
-                    ->decrement('position'); // Disminuye la posición de los productos en ese rango
+        // Actualizar la posición del producto específico
+        $kiosk->products()->updateExistingPivot($request->productId, [
+            'position' => $request->position,
+        ]);
+
+        // Obtener todos los productos relacionados con el kiosco
+        $products = $kiosk->products()->get();
+
+        // Reordenar las posiciones de los productos
+        $newPosition = 1;
+        foreach ($products as $product) {
+            // Evitar cambiar la posición del producto actualizado
+            if ($product->id == $request->productId) {
+                $product->pivot->position = $request->position; // Asegura que esté en la posición correcta
+            } else {
+                $product->pivot->position = $newPosition >= $request->position ? $newPosition + 1 : $newPosition;
             }
-            else {
-                Product::where('group_id', $groupId)
-                    ->where('position', '<', $product->position)
-                    ->where('position', '>=', $newPosition)
-                    ->increment('position'); // Aumenta la posición de los productos en ese rango
-            }
-            $product->position = $newPosition;
-            $product->save();
+            $kiosk->products()->updateExistingPivot($product->id, [
+                'position' => $product->pivot->position,
+            ]);
+
+            $newPosition++;
         }
+
+        // if ($product->kiosks[0]->pivot->position != $newPosition) {
+        //     if ($newPosition > $product->kiosks[0]->pivot->position) {
+        //         Product::where('position', '>', $product->kiosks[0]->pivot->position)
+        //             ->where('position', '<=', $newPosition)
+        //             ->decrement('position'); // Disminuye la posición de los productos en ese rango
+        //     }
+        //     else {
+        //         Product::where('position', '<', $product->kiosks[0]->pivot->position)
+        //             ->where('position', '>=', $newPosition)
+        //             ->increment('position'); // Aumenta la posición de los productos en ese rango
+        //     }
+        //     $product->kiosks[0]->pivot->position = $newPosition;
+        //     $product->save();
+        // }
 
         return response()->json([
             'success' => true,
             'icon' => 'success',
-            'message' => 'Producto actualizado exitosamente'
+            'message' => 'Posision actualizada exitosamente'
         ]);
     }
 
