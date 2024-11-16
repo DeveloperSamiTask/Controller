@@ -195,7 +195,14 @@
                     <div data-i18n="Report general">Reporte general</div>
                 </a>
             </li>
-            
         @endif
+
+        <li class="menu-item">
+            <a href="{{ route('reports.count') }}" class="menu-link">
+                <i class="menu-icon tf-icons mdi mdi-counter"></i>
+                <div data-i18n="Kardex">Reporte Conteo Diario</div
+            </a>
+        </li>
+
     </ul>
 </aside>

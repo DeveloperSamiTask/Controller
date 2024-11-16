@@ -128,4 +128,8 @@ class CountController extends Controller
             'message' => 'Producto actualizado exitosamente'
         ]);
     }
+
+    public function report(){
+        
+    }
 }
