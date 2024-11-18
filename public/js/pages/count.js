@@ -91,6 +91,21 @@ $(function () {
         }
     });
 
+    // Aplicar la restricción al evento 'input' en celdas editables
+    $(".editable").on("input", function (event) {
+        restrictInput(event);
+    });
+
+    // Función para permitir solo números y puntos
+    function restrictInput(event) {
+        const currentValue = event.target.textContent;
+        // Usar una expresión regular para permitir solo números y puntos
+        const allowedValue = currentValue.replace(/[^0-9.]/g, ""); // Eliminar todo excepto números y puntos
+
+        // Actualizar el contenido de la celda con el valor permitido
+        event.target.textContent = allowedValue;
+    }
+
     $("#module").change(function () {
         var kiosk = $(this).val();
         var table = $(this).find("option:selected").data("table");
@@ -104,8 +119,6 @@ $(function () {
         var kiosk = $("#module").val();
         var table = $("#module").find("option:selected").data("table");
         var module = $("#module").find("option:selected").data("module");
-
-        console.log(this.value);
 
         getProducts(kiosk, module, table, this.value);
     });
@@ -136,8 +149,8 @@ $(function () {
                 tableBody.empty(); // Limpiar los datos existentes en la tabla
                 console.error("Error:", error.responseText);
                 Toast.fire({
-                    icon: 'warning',
-                    title: 'No hay ningun producto asiganado a este kiosko',
+                    icon: "warning",
+                    title: "No hay ningun producto asiganado a este kiosko",
                 });
             })
             .always(function () {
@@ -166,8 +179,80 @@ $(function () {
             var attribute = $(this).data("attribute");
             var recordId = $(this).data("record-id");
 
-            // Enviar el nuevo valor al servidor para actualizar el producto
-            updateProduct(recordId, attribute, newValue);
+            // Validar los datos antes de enviarlos
+            if (attribute === "quantity") {
+                // Asegurarse de que la cantidad sea un número o punto
+                if (!/^\d*\.?\d+$/.test(newValue)) {
+                    alert("La cantidad debe ser un número válido");
+                    return; // No enviar datos si la validación falla
+                }
+            }
+
+            // Si el valor ha cambiado, proceder con la actualización
+            if (newValue !== $(this).data("original-value")) {
+                updateProduct(recordId, attribute, newValue);
+            }
+        });
+
+        // Para evitar que el texto vuelva al valor original, almacenamos el valor inicial
+        $(".editable").on("focus", function () {
+            $(this).data("original-value", $(this).text());
+        });
+
+        // Evitar ingresar letras en las celdas de cantidad
+        $(".editable[data-attribute='quantity']").on(
+            "keypress",
+            function (event) {
+                // Permitimos solo números (0-9) y el punto (.)
+                var key = event.key;
+                if (!/[\d\.]/.test(key)) {
+                    event.preventDefault(); // Bloquea la tecla presionada si no es un número o punto
+                }
+            }
+        );
+
+        // Seleccionar todo el contenido cuando se hace clic en una celda editable
+        $(".editable").on("click", function () {
+            // Seleccionar el contenido de la celda
+            document.execCommand("selectAll", false, null);
+            $(this).focus();
+        });
+
+        // Manejar el evento de pegar (paste)
+        $(".editable[data-attribute='quantity']").on("paste", function (event) {
+            // Obtener el contenido pegado
+            var pastedData = event.originalEvent.clipboardData.getData("Text");
+
+            // Procesar el contenido pegado
+            var pastedValues = pastedData.split("\n"); // Dividir por filas (como en Excel)
+            var rowIndex = $(this).closest("tr").index(); // Obtener el índice de la fila actual
+
+            // Asegurarse de que haya suficientes filas para pegar
+            pastedValues.forEach((value, index) => {
+                if (rowIndex + index < products.length) {
+                    let newValue = value.trim();
+                    if (/^\d*\.?\d+$/.test(newValue)) {
+                        // Validar que sea un número válido
+                        // Actualizar la celda de la tabla
+                        $(
+                            `#table-count tbody tr:eq(${
+                                rowIndex + index
+                            }) .editable[data-attribute='quantity']`
+                        ).text(newValue);
+                        // También actualizar el valor en la base de datos o en la tabla
+                        updateProduct(
+                            products[rowIndex + index].id,
+                            "quantity",
+                            newValue
+                        );
+                    } else {
+                        alert("Solo se permiten números o puntos.");
+                    }
+                }
+            });
+
+            // Prevenir que se pegue el texto por defecto en la celda
+            event.preventDefault();
         });
     }
 
@@ -222,5 +307,4 @@ $(function () {
             toast.onmouseleave = Swal.resumeTimer;
         },
     });
-
 });

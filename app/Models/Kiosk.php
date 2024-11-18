@@ -35,7 +35,7 @@ class Kiosk extends Model
 
     public function products(): BelongsToMany
     {
-        return $this->belongsToMany(Product::class)->withPivot('status');
+        return $this->belongsToMany(Product::class)->withPivot('status', 'position')->orderBy('position');
     }
 
     // Relación con Recipe

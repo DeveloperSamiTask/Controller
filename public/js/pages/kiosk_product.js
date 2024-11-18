@@ -19,9 +19,9 @@ $(function () {
         m.each(function () {
             var sm = $(this);
             const placeholders = {
-                module: 'modulo',
-                kiosk: 'kiosko',
-                products: 'productos',
+                module: "modulo",
+                kiosk: "kiosko",
+                products: "productos",
             };
             select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
@@ -30,8 +30,8 @@ $(function () {
                 });
         }),
         t.length &&
-            (d = t.DataTable({
-                    columns: [
+            ((d = t.DataTable({
+                columns: [
                     { data: "id" },
                     { data: "position" },
                     { data: "product" },
@@ -52,8 +52,10 @@ $(function () {
                     {
                         targets: 4,
                         render: function (t, e, s, n) {
-                            return (`<label class="switch switch-success">
-                                        <input type="checkbox" id="statusProduct" class="switch-input" ${t ? 'checked' : ''} />
+                            return `<label class="switch switch-success">
+                                        <input type="checkbox" id="statusProduct" class="switch-input" ${
+                                            t ? "checked" : ""
+                                        } />
                                         <span class="switch-toggle-slider">
                                         <span class="switch-on">
                                             <i class="bx bx-check"></i>
@@ -62,8 +64,10 @@ $(function () {
                                             <i class="bx bx-x"></i>
                                         </span>
                                         </span>
-                                        <span class="switch-label">${t ? 'Activo' : 'Inactivo'}</span>
-                                    </label>`);
+                                        <span class="switch-label">${
+                                            t ? "Activo" : "Inactivo"
+                                        }</span>
+                                    </label>`;
                         },
                     },
                 ],
@@ -111,7 +115,7 @@ $(function () {
                         },
                     },
                 },
-            }),
+            })),
             $(".dataTables_length").addClass("mt-0 mt-md-3"),
             $(".dt-action-buttons").addClass("pt-0"),
             $(".dt-buttons").addClass("d-flex flex-wrap")),
@@ -141,15 +145,15 @@ $(function () {
 
     $("#products").change(function () {
         var product = $(this).val();
-        $('#addProducts').attr('disabled', true);
-        if(product.length > 0){
-            $('#addProducts').attr('disabled', false);
+        $("#addProducts").attr("disabled", true);
+        if (product.length > 0) {
+            $("#addProducts").attr("disabled", false);
         }
     });
 
-    $(document).on('change', '#statusProduct', function () {
-        var status = $(this).prop('checked');
-        var kiosk = $('#kiosk').val();
+    $(document).on("change", "#statusProduct", function () {
+        var status = $(this).prop("checked");
+        var kiosk = $("#kiosk").val();
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
@@ -180,15 +184,15 @@ $(function () {
     t.on("click", ".updatePosition", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
-        $('#productId').val(rowData.id);
-        $('#position').val(rowData.position);
+        $("#productId").val(rowData.id);
+        $("#position").val(rowData.position);
     });
 
     $("#addProducts").on("click", function () {
-        const products = $('#products').val();
-        const kiosk = $('#kiosk').val();
+        const products = $("#products").val();
+        const kiosk = $("#kiosk").val();
 
-        if(products.length > 0){
+        if (products.length > 0) {
             blockUI();
             $.ajax({
                 url: "insertKioskProduct",
@@ -211,30 +215,27 @@ $(function () {
                 .always(() => {
                     $.unblockUI();
                 });
-
-
         }
-
     });
 
     $("#savePosition").on("click", function () {
-        const productId = $('#productId').val();
-        const position = $('#position').val();
-        const kiosk = $('#kiosk').val();
+        const productId = $("#productId").val();
+        const position = $("#position").val();
+        const kiosk = $("#kiosk").val();
         blockUI();
         $.ajax({
             url: "updatePosition",
             method: "POST",
-            data: { productId: productId, position: position },
+            data: { kioskId: kiosk, productId: productId, position: position },
             headers: {
                 "X-CSRF-TOKEN": csrfToken,
             },
         })
             .done((data) => {
                 selectKiosk(kiosk);
-                $('#modalUpdatePosition').modal('hide');
-                $('#productId').val(null);
-                $('#position').val(null);
+                $("#modalUpdatePosition").modal("hide");
+                $("#productId").val(null);
+                $("#position").val(null);
                 Toast.fire({
                     icon: data.icon,
                     title: data.message,
@@ -246,7 +247,6 @@ $(function () {
             .always(() => {
                 $.unblockUI();
             });
-
     });
 
     $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {

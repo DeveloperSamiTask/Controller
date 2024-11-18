@@ -44,15 +44,9 @@ class Product extends Model
         return $this->hasMany(Formula::class, 'product_id'); // Asegúrate que la clave foránea sea la correcta
     }
 
-    // public function kiosks()
-    // {
-    //     return $this->belongsToMany(Kiosk::class, 'kiosk_product')
-    //                 ->withPivot('module_id');
-    // }
-
     public function kiosks(): BelongsToMany
     {
-        return $this->belongsToMany(Kiosk::class)->withPivot('status');
+        return $this->belongsToMany(Kiosk::class)->withPivot('status', 'position')->orderBy('position');
     }
 
     public static function show()
