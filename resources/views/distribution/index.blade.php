@@ -97,7 +97,8 @@
                         <div class="row">
                             <div class="col">
                                 <label for="nameWithTitle" class="form-label">Posicion</label>
-                                <input type="number" id="position" class="form-control" placeholder="Ingresar la posicion deseada">
+                                <input type="number" id="position" class="form-control"
+                                    placeholder="Ingresar la posicion deseada">
                             </div>
                         </div>
                     </div>

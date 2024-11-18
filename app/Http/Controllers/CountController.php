@@ -17,17 +17,25 @@ class CountController extends Controller
     {
         $title = 'Conteo';
         $kiosks = Kiosk::countKiosk();
-      
+
         return view('count.index', compact('title', 'kiosks'));
     }
 
-    public function listProducts()
+    public function listProducts(Request $request)
     {
-        // Obtener los parámetros de la solicitud
-        $moduleId = request('module');
-        $kioskId = request('kiosk');
-        $recordDate = Carbon::createFromFormat('d-m-Y', request('date'))->format('Y-m-d'); // Convertir la fecha
-        $tableName = request('table');
+        // Validación de parámetros de entrada
+        $validated = $request->validate([
+            'module' => 'required|integer',
+            'kiosk' => 'required|integer',
+            'date' => 'required|date_format:d-m-Y',
+            'table' => 'required|string',
+        ]);
+
+        // Obtener los parámetros validados
+        $moduleId = $validated['module'];
+        $kioskId = $validated['kiosk'];
+        $recordDate = Carbon::createFromFormat('d-m-Y', $validated['date'])->format('Y-m-d'); // Convertir la fecha
+        $tableName = $validated['table'];
 
         // Buscar el Kiosk
         $kiosk = Kiosk::find($kioskId);
@@ -37,12 +45,14 @@ class CountController extends Controller
             return response()->json(['error' => 'Kiosk not found'], 404);
         }
 
-        // Obtener los productos del Kiosk
-        $productIds = $kiosk->products()->where('kiosk_product.status', 1)->pluck('id');
+        // Obtener los productos del Kiosk con status = 1 y ordenados por position
+        $productIds = $kiosk->products()->where('kiosk_product.status', 1)
+            ->orderBy('kiosk_product.position')
+            ->pluck('id');
 
         // Si no hay productos activos, retornar respuesta vacía o mensaje
         if ($productIds->isEmpty()) {
-            return response()->json(['message' => 'No active products found for this kiosk'], 404);
+            return response()->json(['message' => 'No se encontraron productos activos para este quiosco.'], 404);
         }
 
         // Recolectar los registros a insertar
@@ -71,9 +81,20 @@ class CountController extends Controller
             }
         }
 
-        // Insertar los nuevos registros si los hay
+        // Inserción de los nuevos registros con transacciones
         if (!empty($newRecords)) {
-            DB::table($tableName)->insert($newRecords);
+            try {
+                DB::beginTransaction();
+
+                // Insertar solo los nuevos registros
+                DB::table($tableName)->insertOrIgnore($newRecords);
+
+                // Commit de la transacción si todo va bien
+                DB::commit();
+            } catch (\Exception $e) {
+                DB::rollBack();
+                return response()->json(['error' => 'An error occurred while processing your request.'], 500);
+            }
         }
 
         // Obtener los registros del día actual para el kiosk
@@ -82,9 +103,12 @@ class CountController extends Controller
             ->where('record', $recordDate)
             ->get();
 
+        // Obtener todos los productos en un solo query
+        $products = Product::whereIn('id', $records->pluck('product_id'))->get()->keyBy('id');
+
         // Agregar el nombre del producto a cada registro
-        $recordsWithProductName = $records->map(function ($record) {
-            $product = Product::find($record->product_id); // Encontrar el producto relacionado
+        $recordsWithProductName = $records->map(function ($record) use ($products) {
+            $product = $products->get($record->product_id);
             $record->product_name = $product ? $product->description : 'Producto no encontrado';
             return $record;
         });
@@ -92,6 +116,7 @@ class CountController extends Controller
         // Retornar los registros con el nombre del producto
         return response()->json($recordsWithProductName);
     }
+
 
 
     public function update(Request $request)
@@ -129,7 +154,5 @@ class CountController extends Controller
         ]);
     }
 
-    public function report(){
-        
-    }
+    public function report() {}
 }
