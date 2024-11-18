@@ -21,7 +21,7 @@ class UserSeeder extends Seeder
             'username' => 'admin',
             'email' => 'admin@gmail.com',
             'password' => bcrypt('12345678'),
-            'rol' => "Adminstrador",
+            'rol' => "Administrador",
             'kiosks_allowed' => "1,2,3",
             'status' => true,
         ]);

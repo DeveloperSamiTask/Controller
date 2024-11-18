@@ -151,6 +151,8 @@ class ProductController extends Controller
         ]);
     }
 
+
+
     public function updateStatus(Request $request)
     {
         $kiosk = Kiosk::findOrFail($request->kiosk);
