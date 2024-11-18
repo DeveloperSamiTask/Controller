@@ -46,7 +46,7 @@ class Product extends Model
 
     public function kiosks(): BelongsToMany
     {
-        return $this->belongsToMany(Kiosk::class)->withPivot('status', 'position');
+        return $this->belongsToMany(Kiosk::class)->withPivot('status', 'position')->orderBy('position');
     }
 
     public static function show()

@@ -91,44 +91,58 @@ class ProductController extends Controller
     {
         $kiosk = Kiosk::findOrFail($request->kioskId);
 
-        // Actualizar la posición del producto específico
-        $kiosk->products()->updateExistingPivot($request->productId, [
-            'position' => $request->position,
-        ]);
+        // // Actualizar la posición del producto específico
+        // $kiosk->products()->updateExistingPivot($request->productId, [
+        //     'position' => $request->position,
+        // ]);
 
         // Obtener todos los productos relacionados con el kiosco
         $products = $kiosk->products()->get();
+        $productId = $request->productId;  // El ID del producto a mover
+        $newPosition = $request->position;
 
-        // Reordenar las posiciones de los productos
-        $newPosition = 1;
-        foreach ($products as $product) {
-            // Evitar cambiar la posición del producto actualizado
-            if ($product->id == $request->productId) {
-                $product->pivot->position = $request->position; // Asegura que esté en la posición correcta
-            } else {
-                $product->pivot->position = $newPosition >= $request->position ? $newPosition + 1 : $newPosition;
-            }
-            $kiosk->products()->updateExistingPivot($product->id, [
-                'position' => $product->pivot->position,
+        if ($newPosition < 1 || $newPosition > $products->count()) {
+            return response()->json([
+                'success' => true,
+                'icon' => 'error',
+                'message' => 'Posision fuera de rango'
             ]);
-
-            $newPosition++;
         }
 
-        // if ($product->kiosks[0]->pivot->position != $newPosition) {
-        //     if ($newPosition > $product->kiosks[0]->pivot->position) {
-        //         Product::where('position', '>', $product->kiosks[0]->pivot->position)
-        //             ->where('position', '<=', $newPosition)
-        //             ->decrement('position'); // Disminuye la posición de los productos en ese rango
-        //     }
-        //     else {
-        //         Product::where('position', '<', $product->kiosks[0]->pivot->position)
-        //             ->where('position', '>=', $newPosition)
-        //             ->increment('position'); // Aumenta la posición de los productos en ese rango
-        //     }
-        //     $product->kiosks[0]->pivot->position = $newPosition;
-        //     $product->save();
-        // }
+        $productToMove = $products->firstWhere('id', $productId);
+        $currentPosition = $productToMove->pivot->position;
+
+        if ($currentPosition == $newPosition) {
+            return response()->json([
+                'success' => true,
+                'icon' => 'warning',
+                'message' => 'El producto ya se encuentra en esa posicion'
+            ]);
+        }
+
+        if ($newPosition < $currentPosition) {
+            // Mover hacia arriba: Aumentar posiciones de los productos en el rango afectado
+            $kiosk->products()->where('position', '>=', $newPosition)
+                ->where('position', '<', $currentPosition)
+                ->increment('position');
+        } else {
+            // Mover hacia abajo: Disminuir posiciones de los productos en el rango afectado
+            $kiosk->products()->where('position', '>', $currentPosition)
+                ->where('position', '<=', $newPosition)
+                ->decrement('position');
+        }
+
+        // Finalmente, actualizar la posición del producto que estamos moviendo
+        $productToMove->pivot->position = $newPosition;
+        $productToMove->pivot->save();
+
+        // Asegurarnos de que las posiciones se actualicen correctamente en la base de datos
+        // Esto asegura que todas las posiciones se mantengan consecutivas sin huecos
+        $kiosk->products()->orderBy('position')->get()->each(function ($product, $index) {
+            $product->pivot->position = $index + 1;
+            $product->pivot->save();
+        });
+
 
         return response()->json([
             'success' => true,
