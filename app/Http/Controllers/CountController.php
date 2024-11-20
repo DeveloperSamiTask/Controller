@@ -117,8 +117,6 @@ class CountController extends Controller
         return response()->json($recordsWithProductName);
     }
 
-
-
     public function update(Request $request)
     {
         $recordId = $request->record_id;

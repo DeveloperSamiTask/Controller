@@ -1,7 +1,7 @@
 "use strict";
 
 $(function () {
-    let e, n, s;
+    let e, n, s, today = new Date();;
     s = (
         isDarkStyle
             ? ((e = config.colors_dark.borderColor),
@@ -12,19 +12,40 @@ $(function () {
               config.colors)
     ).headingColor;
     let t = $(".datatables-kardexes"),
-        o = $(".select2");
+        o = $(".select2"),
+        m = document.querySelector("#date_finish"),
+        l = document.querySelector("#date_init");
+        l &&
+            l.flatpickr({
+                dateFormat: "d-m-Y",
+            });
+        m &&
+            m.flatpickr({
+                dateFormat: "d-m-Y",
+            });
     o.length &&
         o.each(function () {
             var t = $(this);
+            const placeholders = {
+                product: "producto",
+            };
             select2Focus(t),
                 t.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: t.parent(),
-                    placeholder: t.data("placeholder"),
+                    placeholder: `Seleccionar ${placeholders[t[0].id]}`,
                 });
         }),
         t.length &&
             (t.DataTable({
-                ajax: urlKardex,
+                ajax: {
+                    url: urlKardex,
+                    type: "GET",
+                    data: function (d) {
+                        d.product = $("#product").val();
+                        d.date_init = $("#date_init").val();
+                        d.date_finish = $("#date_finish").val();
+                    },
+                },
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -329,6 +350,44 @@ $(function () {
 
     });
 
+    $('#product').change(function () {
+        resetButton();
+    })
+
+    $('#date_init').change(function () {
+        resetButton();
+    })
+
+    $('#date_finish').change(function () {
+        resetButton();
+    })
+
+    $(".data-search").on("click", function () {
+        const product = $('#product').val();
+        const date_init = $('#date_init').val();
+        const date_finish = $('#date_finish').val();
+
+        blockUI();
+        $.ajax({
+            url: urlKardex,
+            method: "GET",
+            data: { product: product, date_init: date_init, date_finish: date_finish },
+        })
+            .done((data) => {
+                console.log(data);
+
+                $('.card-table').show();
+                t.DataTable().ajax.reload();
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+
+    });
+
     // Función para cambiar el estilo del botón durante la carga y deshabilitarlo
     function setLoadingState(btnElement) {
         // Guardar el estado original del botón
@@ -345,6 +404,23 @@ $(function () {
             btnElement.innerHTML = originalContent;
             btnElement.disabled = originalDisabled;
         };
+    }
+
+    function resetButton() {
+        $('.data-search').addClass('disabled').prop('disabled', true);
+
+        if($('#date_init').val() && $('#date_finish').val() && $('#product').val()){
+            return $('.data-search').removeClass('disabled').prop('disabled', false);
+        }
+    }
+
+    function blockUI() {
+        $.blockUI({
+            message:
+                '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+            css: { backgroundColor: "transparent", border: "0" },
+            overlayCSS: { opacity: 0.5 },
+        });
     }
 
     const Toast = Swal.mixin({

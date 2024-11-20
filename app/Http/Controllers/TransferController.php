@@ -43,8 +43,8 @@ class TransferController extends Controller
                 'quantity' => $product[2],
             ]);
 
-            (new CreateKardex)->create($transfer->origin_kiosk_id, $product[0], $product[0], 'SALIDA', $transfer->code);
-            (new CreateKardex)->create($transfer->destination_kiosk_id, $product[0], $product[0], 'INGRESO', $transfer->code);
+            (new CreateKardex)->create($transfer->origin_kiosk_id, $product[0], $product[0], 'SALIDA - TRASLADO', $transfer->code);
+            (new CreateKardex)->create($transfer->destination_kiosk_id, $product[0], $product[0], 'INGRESO - TRASLADO', $transfer->code);
         }
 
         return response()->json([

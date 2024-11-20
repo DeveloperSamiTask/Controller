@@ -107,12 +107,12 @@
             <!-- Inventario -->
             <li
                 class="menu-item {{ setOpen(['modules.index', 'kiosks.index', 'categories.index', 'families.index', 'lines.index', 'groups.index', 'measures.index'], 'open') }}">
-                <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
-                    <div>Inventario</div>
-                </a>
-                <ul class="menu-sub">
-                    <li class="menu-item {{ setActive('modules.index') }}">
+                    <a href="javascript:void(0);" class="menu-link menu-toggle">
+                        <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
+                        <div>Inventario</div>
+                    </a>
+                    <ul class="menu-sub">
+                        <li class="menu-item {{ setActive('modules.index') }}">
                         <a href="{{ route('modules.index') }}" class="menu-link">
                             <div data-i18n="Modules">Modulos</div>
                         </a>
@@ -197,6 +197,12 @@
                 <a href="{{ route('reports.kiosks') }}" class="menu-link">
                     <i class="menu-icon tf-icons mdi mdi-chart-bar-stacked"></i>
                     <div data-i18n="Report general">Reporte general</div>
+                </a>
+            </li>
+            <li class="menu-item {{ setActive('reports.comercial') }}">
+                <a href="{{ route('reports.comercial') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-chart-multiline"></i>
+                    <div data-i18n="Report comercial">Reporte comercial</div>
                 </a>
             </li>
         @endif
