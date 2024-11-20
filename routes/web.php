@@ -45,6 +45,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('listProducts', 'listProducts');
         Route::post('updateCount', 'update');
         Route::get('Reporte/Conteo', 'report')->name('reports.count');
+        Route::get('Reporte/getCountByDateRange', 'dailyCount');
     });
 
     Route::controller(OrderController::class)->group(function () {

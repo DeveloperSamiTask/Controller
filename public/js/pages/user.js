@@ -32,6 +32,7 @@ $(function () {
                 columns: [
                     { data: "" },
                     { data: "name" },
+                    { data: "username" },
                     { data: "email" },
                     { data: "rol" },
                     { data: "kiosks_allowed" },
@@ -329,6 +330,7 @@ $(function () {
 
         $("#name").val(rowData.name);
         $("#email").val(rowData.email);
+        $("#username").val(rowData.username);
         $("#rol").val(rowData.rol).trigger("change");
         $("#kiosks").val(numeros).trigger("change");
 
