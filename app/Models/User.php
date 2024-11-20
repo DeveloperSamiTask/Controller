@@ -63,6 +63,7 @@ class User extends Authenticatable
                 'id' => $row->id,
                 'name' => $row->name,
                 'email' => $row->email,
+                'username' => $row->username,
                 'rol' => $row->rol,
                 'kiosks_allowed' => $labels,
                 'kiosks_allowed_ids' => $row->kiosks_allowed,

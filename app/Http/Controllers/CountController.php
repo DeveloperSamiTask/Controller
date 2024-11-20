@@ -7,6 +7,7 @@ use App\Models\Kiosk;
 use App\Models\Module;
 use App\Models\Product;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -152,5 +153,62 @@ class CountController extends Controller
         ]);
     }
 
-    public function report() {}
+    public function report()
+    {
+        $title = 'Reporte Conteo Diario';
+
+        $kiosks = Module::countModule();
+
+        return view('count.report', compact('title', 'kiosks'));
+    }
+
+    public function dailyCount(Request $request)
+    {
+
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $startDateString = Carbon::parse($request->input('start_date'))->startOfDay();
+            $endDateString = Carbon::parse($request->input('end_date'))->endOfDay();
+        } else {
+            // Fecha del inicio de ayer (00:00:00)
+            $startDate = new DateTime();
+            $startDate->modify('-2 day'); // Día anterior
+            $startDate->setTime(0, 0, 0);
+            $startDateString = $startDate->format('Y-m-d H:i:s');
+
+            // Fecha del fin de ayer (23:59:59)
+            $endDate = new DateTime();
+            $endDate->modify('2 day'); // Día anterior
+            $endDate->setTime(23, 59, 59);
+            $endDateString = $endDate->format('Y-m-d H:i:s');
+        }
+
+
+        $table = $request->module;
+
+        $data = DB::table($table)
+            ->join('kiosks', "$table.kiosk_id", '=', 'kiosks.id') // Relación con kiosks
+            ->join('products', "$table.product_id", '=', 'products.id') // Relación con products
+            ->join('users', "$table.user", '=', 'users.id') // Relación con usuarios
+            ->join('kiosk_product', function ($join) use ($table) {
+                $join->on("$table.kiosk_id", '=', 'kiosk_product.kiosk_id')
+                    ->on("$table.product_id", '=', 'kiosk_product.product_id'); // Relación con posición
+            })
+            ->whereBetween("$table.record", [$startDateString, $endDateString]) // Rango de fechas
+            ->select(
+                "$table.id", // ID principal
+                'products.sku', // SKU del producto
+                'products.description as product', // Nombre del producto
+                "$table.quantity", // Cantidad
+                'kiosks.name as kiosk', // Nombre del kiosko
+                'users.name as user', // Nombre del usuario
+                "$table.record as date", // Fecha del registro
+                'kiosk_product.position' // Posición del producto en el kiosko
+            )
+            ->orderBy('kiosk_product.position') // Ordenar por posición
+            ->orderBy("$table.record") // Luego ordenar por nombre del producto
+            ->get();
+
+        // Retornar los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
 }
