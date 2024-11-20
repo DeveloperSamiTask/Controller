@@ -205,7 +205,7 @@
         <li class="menu-item {{ setActive('reports.count') }}">
             <a href="{{ route('reports.count') }}" class="menu-link">
                 <i class="menu-icon tf-icons mdi mdi-counter"></i>
-                <div data-i18n="Kardex">Reporte Conteo Diario</div>
+                <div data-i18n="Daily count report">Reporte Conteo Diario</div>
             </a>
         </li>
     </ul>
