@@ -14,10 +14,6 @@ $(function () {
     // Obtener la fecha de hoy
     var today = new Date();
 
-    // Obtener la fecha exactamente un mes atrás
-    var oneMonthAgo = new Date();
-    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-
     // Obtener la fecha de ayer
     var yesterday = new Date();
     yesterday.setDate(today.getDate() - 1);
@@ -27,9 +23,12 @@ $(function () {
         return date.toISOString().split("T")[0]; // Solo la parte de la fecha
     }
 
-    // Formatear las fechas
-    var startDate = formatDate(oneMonthAgo);
-    var endDate = formatDate(yesterday);
+    // Formatear la fecha de ayer
+    var yesterdayFormatted = formatDate(yesterday);
+
+    // Asignar la fecha de ayer a las variables
+    var startDate = yesterdayFormatted;
+    var endDate = yesterdayFormatted;
     var e,
         s = $(".datatables-entries"),
         i = $(".select2");
