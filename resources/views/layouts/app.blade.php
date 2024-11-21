@@ -14,10 +14,10 @@
     <meta name="title" content="Sistema controller">
 
     <meta name="description" content="¡Bienvenido al sistema controller!">
-    <meta property="og:image" content="{{ asset('img/logo.png') }}">
+    <meta property="og:image" content="{{ asset('img/favicon.jpg') }}">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('img/logo.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('img/favicon.jpg') }}">
 
 
     <!-- Fonts -->

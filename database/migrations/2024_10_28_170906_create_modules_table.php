@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name'); // Nombre del módulo, como CETICO, GRANJITA, etc.
             $table->text('description')->nullable(); // Descripción del módulo
             $table->string('table');
+            $table->string('table_recipe');
             $table->timestamps();
         });
     }

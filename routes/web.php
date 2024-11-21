@@ -172,6 +172,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::get('Ventas', 'sales')->name('recipes.sales');
         Route::get('getFormulas', 'getFormulas');
+        Route::post('insertSales', 'insertSales');
     });
 
     Route::controller(UserController::class)->group(function () {
@@ -187,6 +188,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('Kioskos', [ReportController::class, 'kiosks'])->name('kiosks');
         Route::get('showKioskos', [ReportController::class, 'showKiosks'])->name('kiosks.show');
         Route::post('downloadKiosks', [ReportController::class, 'downloadKiosks'])->name('kiosks.download');
+        Route::get('Comercial', [ReportController::class, 'comercial'])->name('comercial');
+        Route::get('showComercial', [ReportController::class, 'showComercial'])->name('comercial.show');
+        Route::post('downloadComercial', [ReportController::class, 'downloadComercial'])->name('comercial.download');
+        Route::get('Palapa-Cetico', [ReportController::class, 'palapaCetico'])->name('palapa-cetico');
+        Route::get('showPalapaCetico', [ReportController::class, 'showPalapaCetico'])->name('palapa-cetico.show');
+        Route::post('downloadPalapaCetico', [ReportController::class, 'downloadPalapaCetico'])->name('palapa-cetico.download');
     });
 });
 

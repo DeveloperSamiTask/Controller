@@ -1,0 +1,384 @@
+[33mcommit db11bc125aadc8d9f7a024bfe3dbfedc946bee19[m[33m ([m[1;36mHEAD -> [m[1;32mdev[m[33m, [m[1;31morigin/dev[m[33m)[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Thu Nov 21 15:33:54 2024 -0500
+
+    :rocket: Report
+
+[33mcommit 7db76ed4c938020933080fb78159e620f370d850[m
+Merge: a112d17 1290e44
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 20 12:48:32 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit a112d17ae1849fbe604c8854fa30009aa4a5ed05[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 20 12:48:22 2024 -0500
+
+    :rocket: Add report kardex and comercial
+
+[33mcommit 1290e4423d57238395719675221099d6f9df03c1[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 20 12:45:14 2024 -0500
+
+    :rocket: Added report daily counbt
+
+[33mcommit d6ec078ab02106c63ed4134d55b1d340841c0079[m
+Merge: 6ada99e 02dd2c7
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Mon Nov 18 13:08:28 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit 02dd2c792f311ed954d7ce26f0d2b3759f48e7c5[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Mon Nov 18 12:59:38 2024 -0500
+
+    :rocket: Upgrade algoritm position / New function count daily
+
+[33mcommit 6ada99e5ad7b0d8242c6b5108abfbbf9a7bf2006[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Mon Nov 18 12:49:18 2024 -0500
+
+    :bug: Position success!!
+
+[33mcommit d0b3214ad4832efb7181d64ae01ef65b96e4d799[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Mon Nov 18 11:22:05 2024 -0500
+
+    :rocket: Sidebar options active
+
+[33mcommit 79da38d9b2f8aa11c4eaca3f2e7cbac8da326bbc[m
+Merge: f6ee295 e48ba63
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Sat Nov 16 12:31:06 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit f6ee295d8744830b26ebbf479abf3603cc729ae5[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Sat Nov 16 12:31:02 2024 -0500
+
+    :rocket: Option Report count
+
+[33mcommit e48ba63ed7687156bb7996f0983476fb525b8c02[m
+Merge: 57f54c5 7e21254
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Sat Nov 16 09:41:07 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit 57f54c5bca8f85b553fa283d8b1a11c221d330d3[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Sat Nov 16 09:40:57 2024 -0500
+
+    :rocket: Update position succesfull!
+
+[33mcommit 7e21254e0ec49c7a8bff9f85103c857e09fecd1d[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 15:16:32 2024 -0500
+
+    :rocket: Added verified kiosks allowed
+
+[33mcommit 90a8e839adce58844b3d6617a7c7ea217ed75eb5[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 15:09:33 2024 -0500
+
+    :rocket: Added verified kiosks allowed
+
+[33mcommit 6568898a3893996c0c3d5719249cffef5c9e1bbc[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 14:55:30 2024 -0500
+
+    :rocket: New funtion
+
+[33mcommit 6ae4e4346833f2f8922f86f6b0eb96009ddb114d[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 14:54:59 2024 -0500
+
+    :rocket: Condition user
+
+[33mcommit dfd211ea4a54d4bb39f49f525bcfabe51698bb6e[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 14:52:03 2024 -0500
+
+    :rocket: Condition user
+
+[33mcommit b9f79ec5018c9a715a0cd8a114642fdd79155468[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Fri Nov 15 11:46:01 2024 -0500
+
+    :rocket: Add form crud login
+
+[33mcommit 71bd2f2ab952882645ab001ae958f33e9af9cac0[m
+Merge: 3bfd1bb c9207b1
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 10:47:46 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit 3bfd1bb376500d968f6a63e35fbab16c430f6a0b[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Fri Nov 15 10:47:31 2024 -0500
+
+    :rocket: Change seeder group
+
+[33mcommit c9207b16380ac29a7c36e14f3a2ed0d9c28112fc[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Fri Nov 15 10:45:35 2024 -0500
+
+    :rocket: Login completed!!
+
+[33mcommit f51a7d6f8eb1dc444491e877eeebe146779129f5[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 13 18:01:45 2024 -0500
+
+    :rocke: Added interface recipe sale
+
+[33mcommit ba21f9cc135335a4ca03591cb40a5a5693e24b08[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 13 17:57:29 2024 -0500
+
+    :rocket: Login success and Report working
+
+[33mcommit 731311c0fd260492ae99343bcc93c65a40821390[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 13 17:56:04 2024 -0500
+
+    :rocket: Login success and Report working
+
+[33mcommit 94252780554ca469c3a4b33be88bfdbdd6036969[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 13 17:54:43 2024 -0500
+
+    :rocket: Login success and Report working
+
+[33mcommit e8a8903e44857f0cc788f5a47d8d9b1fa262f014[m
+Merge: d7bc0eb b6f32d0
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 13 17:48:11 2024 -0500
+
+    :rocket: Login success and Report working
+
+[33mcommit d7bc0eb936e77a3920f41781f3b375197149294d[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 13 17:42:49 2024 -0500
+
+    :rocket: Login success and Report working
+
+[33mcommit b6f32d0a808a8245d4da488eaaac41926d3696ea[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 13 17:41:55 2024 -0500
+
+    :rocke: Added interface recipe sale
+
+[33mcommit a4be6ad5f5942c39ab5cef52f16b15b9730199a7[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Tue Nov 12 16:59:49 2024 -0500
+
+    :rocket: Transfer and Kardex Succesfull
+
+[33mcommit 2eb0e2880b060eaebe0c684573917aff1d36ff72[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Mon Nov 11 09:30:36 2024 -0500
+
+    :rocket: Ingreso Controller
+
+[33mcommit 54d444e3afe23f8c0db272ab8907c3b63a4e1f54[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Thu Nov 7 17:19:19 2024 -0500
+
+    :art: Delete commentary <<<
+
+[33mcommit 1265a90d37268dccfc360982300597f619b79edf[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Thu Nov 7 16:46:36 2024 -0500
+
+    :art: Delete commentary <<<
+
+[33mcommit 3d3f9b5ac62c098e5505a5af97a6db0a5edfef34[m
+Merge: c9490c9 065ca38
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Thu Nov 7 16:41:23 2024 -0500
+
+    :rocket: Success correction
+
+[33mcommit c9490c94271b41a462da44ebbca472887db63134[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Thu Nov 7 16:40:19 2024 -0500
+
+    :rocket: Success correction
+
+[33mcommit 065ca38f9c21c63c25de44f21dca50f4e3153a88[m
+Merge: a9923c7 303d706
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Thu Nov 7 16:38:43 2024 -0500
+
+    Success Correction
+
+[33mcommit a9923c7a0f43e483328093c6e54da49c2233030b[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Thu Nov 7 16:35:56 2024 -0500
+
+    Success Correction
+
+[33mcommit 303d706bfbb035c112a243bc5b2afbb971d2bb4c[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 17:33:40 2024 -0500
+
+    :bug: Fixed error atribute observation
+
+[33mcommit d6b8ba5484b721f84c41a66155cf7c4833c97f97[m
+Merge: f916ee2 ff842e1
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 6 17:21:23 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit ff842e16989aeac459372a920e99538355ec053b[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 17:20:17 2024 -0500
+
+    :rocket: Filter date
+
+[33mcommit f916ee28799b7a71cd2a2a6e36abe2e717afd721[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 6 16:34:09 2024 -0500
+
+    :rocket: Distribution update
+
+[33mcommit 12b29925711d2bb44ddbf11f77b901c116e51e99[m
+Merge: 8c03205 21f77c6
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 16:29:05 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit 8c03205e47a079fdd32913caa8a8daa3519f4109[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 16:28:59 2024 -0500
+
+    :rocket: Interface Count
+
+[33mcommit 21f77c674f6ed60c147178f68b9e0814f82e540f[m
+Merge: e644ee6 6ac2be7
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 6 16:25:50 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit e644ee6f3abfadcfac0055b35fe4a59715d882e5[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 6 16:23:41 2024 -0500
+
+    :rocket: Distribution controller
+
+[33mcommit 6ac2be7a216134e29f07e4dd47e8d609093d69b5[m
+Merge: 6a17c40 d7eb425
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 15:44:29 2024 -0500
+
+    Merge branch 'dev' of https://github.com/SystemsGV/controller into dev
+
+[33mcommit 6a17c404ae1ce563b5506508c54e3a6a8c11a783[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Nov 6 15:44:23 2024 -0500
+
+    :rocket: Interface Count
+
+[33mcommit d7eb4258a1db2c70f8a425f4c17dd5ffb1de90dd[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Nov 6 15:34:00 2024 -0500
+
+    :rocket: Distribution Controller
+
+[33mcommit b871f6d603750e4dc53247290bb4241f34c8bfc5[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Tue Nov 5 14:27:48 2024 -0500
+
+    :rocket: #6 Distribution product
+
+[33mcommit a09f8d51f9cb21cfa828a554327a060f1b052a52[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Tue Nov 5 09:53:58 2024 -0500
+
+    :rocket: Update Kiosk
+
+[33mcommit 5c1093d7cb258e6523eceba011f07dc4ebe9586f[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Mon Nov 4 12:42:06 2024 -0500
+
+    :rocket: Update produtcs
+
+[33mcommit a0f7ada72d5a048db69d05c6380b01b2c5d87ca6[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Mon Nov 4 11:33:23 2024 -0500
+
+    :rocket: Show/Insert data product
+
+[33mcommit 6d9e4d78b5b08b0970a7579101d7224a9949bdf7[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Thu Oct 31 09:19:42 2024 -0500
+
+    :rocket: Kiosk and Module Controller
+
+[33mcommit a40749caf2420c3b4482fde046dbc79de4f9c8dd[m
+Merge: c5e6ab3 344ede8
+Author: SystemsGV <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 15:51:28 2024 -0500
+
+    Merge pull request #4 from SystemsGV/design
+    
+    :rocket: Group Controller
+
+[33mcommit 344ede8a8c262877e57e622eab20d59f6581f0e7[m[33m ([m[1;32mdesign[m[33m)[m
+Merge: fd5577c c5e6ab3
+Author: SystemsGV <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 15:51:20 2024 -0500
+
+    Merge branch 'dev' into design
+
+[33mcommit c5e6ab3eab5e415900d7d291f5e79c827f85adc0[m
+Author: Emerson Valenzuela <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 15:49:03 2024 -0500
+
+    :rocket: MeasureController CRUD
+
+[33mcommit fd5577c208accf8b0520c35464142f5e35f363d2[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Oct 30 15:41:00 2024 -0500
+
+    :rocket: Group Controller
+
+[33mcommit a9dfd37bbec583aa65c17b40e5682f2135452961[m
+Merge: c6c19a6 f6d8956
+Author: SystemsGV <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 13:30:37 2024 -0500
+
+    Merge pull request #3 from SystemsGV/design
+    
+    Design
+
+[33mcommit f6d89565b4c9cb3259c3ec7473503f93f23da8c0[m
+Author: SystemsGV <jsistemasgv@gmail.com>
+Date:   Wed Oct 30 13:17:49 2024 -0500
+
+    :rocket: Family and Line Controller
+
+[33mcommit 3da9939cd3355e573aaca29a022959004f355f72[m
+Merge: a100a6e c6c19a6
+Author: SystemsGV <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 11:29:24 2024 -0500
+
+    Merge pull request #2 from SystemsGV/build
+    
+    Added CRUD Categories
+
+[33mcommit c6c19a693d836cafddd96dbc631456e86a22c2be[m
+Merge: 7d18a34 a100a6e
+Author: SystemsGV <144744129+SystemsGV@users.noreply.github.com>
+Date:   Wed Oct 30 11:27:30 2024 -0500
+
+    Merge pull request #1 from SystemsGV/design
+    
+    :rocket: Set seeder unit

@@ -69,10 +69,13 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            return (`<div class="d-flex align-items-sm-center justify-content-sm-center">
+                            return (`
+                                @if(Auth::user()->rol == 'Administrador')
+                                    <div class="d-flex align-items-sm-center justify-content-sm-center">
                                         <button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>
                                         <button class="btn btn-sm btn-icon datatable_delete"><i class="mdi mdi-trash-can-outline"></i></button>
-                                        </div>`);
+                                    </div>
+                                @endif`);
                         },
                     },
                 ],
@@ -215,16 +218,6 @@ $(function () {
         var order = $(this).val();
     });
 
-    if(dataOrder && Object.keys(dataOrder).length > 0){
-        $("#module").val(dataOrder.module_id).trigger("change");
-        $("#kiosk").val(dataOrder.module_id).trigger("change");
-        if(dataOrder.details.length > 0){
-            $('#module').prop('disabled', true);
-            $('#kiosk').prop('disabled', true);
-            $('.add-new').removeClass('disabled').prop('disabled', true);
-        }
-    }
-
     $("#module").change(function () {
         var module = $(this).val();
         selectModule(module);
@@ -235,15 +228,6 @@ $(function () {
         selectKiosk(kiosk);
         $('.add-new').removeClass('disabled').prop('disabled', false);
     });
-
-    // $("#product_id").change(function () {
-    //     var product = $(this).val();
-
-    //     // $('#addProducts').attr('disabled', true);
-    //     // if(product.length > 0){
-    //     //     // $('#addProducts').attr('disabled', false);
-    //     // }
-    // });
 
     $("#offcanvasOrderDetails").on("hidden.bs.offcanvas", function () {
         f.reset();
@@ -326,6 +310,9 @@ $(function () {
                 $('#orderId').val(data.orderId);
                 $('#orderCode').val(data.orderCode);
                 $('.divOrderCode').show();
+                $('#module').addClass('disabled').prop('disabled', true);
+                $('#kiosk').addClass('disabled').prop('disabled', true);
+                $('.add-new').removeClass('disabled').prop('disabled', false);
                 t.DataTable().ajax.reload();
                 Toast.fire({
                     icon: data.icon,

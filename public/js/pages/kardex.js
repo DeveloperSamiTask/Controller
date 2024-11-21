@@ -1,7 +1,9 @@
 "use strict";
 
 $(function () {
-    let e, n, s;
+    let e, n, s, today = new Date();
+    let csrfToken = $('meta[name="csrf-token"]').attr("content");
+    let startDate, endDate;
     s = (
         isDarkStyle
             ? ((e = config.colors_dark.borderColor),
@@ -12,19 +14,43 @@ $(function () {
               config.colors)
     ).headingColor;
     let t = $(".datatables-kardexes"),
-        o = $(".select2");
+        o = $(".select2"),
+        l = document.querySelector("#date");
+        l &&
+            l.flatpickr({
+                mode: "range",
+                dateFormat: "Y-m-d",
+                locale: {
+                    rangeSeparator: " Hasta ",
+                },
+            });
     o.length &&
         o.each(function () {
             var t = $(this);
+            const placeholders = {
+                module: "modulo",
+                kiosk: "kiosko",
+                product: "producto",
+            };
             select2Focus(t),
                 t.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: t.parent(),
-                    placeholder: t.data("placeholder"),
+                    placeholder: `Seleccionar ${placeholders[t[0].id]}`,
                 });
         }),
         t.length &&
             (t.DataTable({
-                ajax: urlKardex,
+                ajax: {
+                    url: urlKardex,
+                    type: "GET",
+                    data: function (d) {
+                        d.module = $("#module").val();
+                        d.kiosk = $("#kiosk").val();
+                        d.product = $("#product").val();
+                        d.start_date = startDate;
+                        d.end_date = endDate;
+                    },
+                },
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -329,6 +355,60 @@ $(function () {
 
     });
 
+    $("#module").change(function () {
+        var module = $(this).val();
+        resetButton();
+        selectModule(module);
+    });
+
+    $("#kiosk").change(function () {
+        var kiosk = $(this).val();
+        resetButton();
+        selectKiosk(kiosk);
+    });
+
+    $('#product').change(function () {
+        resetButton();
+    })
+
+    $('#date').change(function () {
+        var date = $(this).val();
+        resetButton();
+
+        startDate = date;
+        endDate = date;
+
+        if (date.includes('Hasta')) {
+            var dates = date.split(' Hasta ');
+            startDate = dates[0];
+            endDate = dates[1];
+        }
+    })
+
+    $(".data-search").on("click", function () {
+        const module = $('#module').val();
+        const kiosk = $('#kiosk').val();
+        const product = $('#product').val();
+
+        blockUI();
+        $.ajax({
+            url: urlKardex,
+            method: "GET",
+            data: { module: module, kiosk: kiosk, product: product, start_date: startDate, end_date: endDate,},
+        })
+            .done((data) => {
+                $('.card-table').show();
+                t.DataTable().ajax.reload();
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+
+    });
+
     // Función para cambiar el estilo del botón durante la carga y deshabilitarlo
     function setLoadingState(btnElement) {
         // Guardar el estado original del botón
@@ -345,6 +425,102 @@ $(function () {
             btnElement.innerHTML = originalContent;
             btnElement.disabled = originalDisabled;
         };
+    }
+
+    function selectModule(module, code) {
+        blockUI();
+        $.ajax({
+            url: "/selectModule",
+            method: "POST",
+            data: { module_id: module },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                $("#kiosk").empty();
+                $("#kiosk").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccione un kiosko",
+                    })
+                );
+                $("#product").empty();
+                $("#product").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccione un kiosko",
+                    })
+                );
+                $.each(data, function (index, group) {
+                    $("#kiosk").append(
+                        $("<option>", {
+                            value: group.id,
+                            text: group.name,
+                        })
+                    );
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+    }
+
+    function selectKiosk(kiosk, code) {
+        blockUI();
+        $.ajax({
+            url: "/selectKiosk",
+            method: "POST",
+            data: { kiosk_id: kiosk },
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                $("#product").empty();
+                $("#product").append(
+                    $("<option>", {
+                        value: "",
+                        text: "Seleccionar productos",
+                    })
+                );
+
+                $.each(data.data, function (index, group) {
+                    $("#product").append(
+                        $("<option>", {
+                            value: group.id,
+                            text: group.product,
+                            "data-name": group.product,
+                        })
+                    );
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
+    }
+
+    function resetButton() {
+        $('.data-search').addClass('disabled').prop('disabled', true);
+
+        if($('#date').val() && $('#module').val() && $('#kiosk').val() && $('#product').val()){
+            return $('.data-search').removeClass('disabled').prop('disabled', false);
+        }
+    }
+
+    function blockUI() {
+        $.blockUI({
+            message:
+                '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+            css: { backgroundColor: "transparent", border: "0" },
+            overlayCSS: { opacity: 0.5 },
+        });
     }
 
     const Toast = Swal.mixin({

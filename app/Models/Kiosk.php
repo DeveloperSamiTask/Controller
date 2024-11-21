@@ -13,7 +13,10 @@ class Kiosk extends Model
     protected $table = 'kiosks';
     protected $fillable = ['module_id', 'name', 'description'];
 
-
+    public function module()
+    {
+        return $this->belongsTo(Module::class, 'module_id');
+    }
 
     public static function show()
     {

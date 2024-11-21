@@ -50,7 +50,7 @@ class OrderController extends Controller
         }
 
         $orderDetails = $order->details()->where('product_id', $request->product_id)->first();
-        (new CreateKardex)->create($order->kiosk_id, $orderDetails->product_id, $orderDetails->quantity, 'INGRESO');
+        (new CreateKardex)->create($order->kiosk_id, $orderDetails->product_id, $orderDetails->quantity, 'INGRESO - ALMACEN');
 
         return response()->json([
             'success' => true,

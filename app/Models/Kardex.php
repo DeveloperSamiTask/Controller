@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,9 +26,13 @@ class Kardex extends Model
         return $this->belongsTo(Product::class);
     }
 
-    public static function show()
+    public static function show($date_init, $date_finish, $module, $kiosk, $product)
     {
-        $kardex = self::all();
+        $kardex = self::where('module_id', $module)
+                        ->where('kiosk_id', $kiosk)
+                        ->where('product_id', $product)
+                        ->whereBetween('date', [$date_init, $date_finish])
+                        ->get();
         $data = [];
 
         foreach ($kardex as $row) {

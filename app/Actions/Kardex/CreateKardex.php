@@ -28,8 +28,9 @@ class CreateKardex
 
             $conceptOperations = [
                 'CONTEO' => fn($quantity) => $quantity,
-                'INGRESO' => fn($quantity) => $ant_unit + $quantity,
-                'SALIDA' => fn($quantity) => $ant_unit - $quantity,
+                'INGRESO - ALMACEN' => fn($quantity) => $ant_unit + $quantity,
+                'INGRESO - TRASLADO' => fn($quantity) => $ant_unit + $quantity,
+                'SALIDA - TRASLADO' => fn($quantity) => $ant_unit - $quantity,
             ];
 
 
