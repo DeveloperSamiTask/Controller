@@ -190,13 +190,16 @@ class ReportController extends Controller
         $module = Schema::hasTable('conteo_comercial') ? DB::table('conteo_comercial')->first() : null;
         $data = [];
         if($module){
-            $products = Product::get();
+            $kiosks = Kiosk::where('module_id', $module->id)
+            ->with(['products' => function($query) {
+                $query->wherePivot('status', 1);
+            }])->get();
+
             $date = Carbon::parse($request->date)->format('Y-m-d');
             $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
 
-            foreach ($products as $product) {
-                $kiosks = Kiosk::where('module_id', $module->id)->get();
-                foreach ($kiosks as $kiosk) {
+            foreach ($kiosks as $kiosk) {
+                foreach ($kiosk->products as $product) {
                     $stockInicial = DB::table('conteo_comercial')
                         ->where('product_id', $product->id)
                         ->where('kiosk_id', $kiosk->id)
@@ -323,15 +326,18 @@ class ReportController extends Controller
         $module = Module::find($request->module);
         $data = [];
         if($module){
+
             $tableModule = Schema::hasTable($module->table) ? DB::table($module->table)->first() : null;
             if($tableModule){
-                $products = Product::get();
+                $kiosks = Kiosk::where('module_id', $module->id)
+                ->with(['products' => function($query) {
+                    $query->wherePivot('status', 1);
+                }])->get();
                 $date = Carbon::parse($request->date)->format('Y-m-d');
                 $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
 
-                foreach ($products as $product) {
-                    $kiosks = Kiosk::where('module_id', $module->id)->get();
-                    foreach ($kiosks as $kiosk) {
+                foreach ($kiosks as $kiosk) {
+                    foreach ($kiosks->products as $product) {
                         $stockInicial = DB::table($module->table)
                             ->where('product_id', $product->id)
                             ->where('kiosk_id', $kiosk->id)
