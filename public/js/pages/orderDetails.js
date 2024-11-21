@@ -215,16 +215,6 @@ $(function () {
         var order = $(this).val();
     });
 
-    if(dataOrder && Object.keys(dataOrder).length > 0){
-        $("#module").val(dataOrder.module_id).trigger("change");
-        $("#kiosk").val(dataOrder.module_id).trigger("change");
-        if(dataOrder.details.length > 0){
-            $('#module').prop('disabled', true);
-            $('#kiosk').prop('disabled', true);
-            $('.add-new').removeClass('disabled').prop('disabled', true);
-        }
-    }
-
     $("#module").change(function () {
         var module = $(this).val();
         selectModule(module);
@@ -235,15 +225,6 @@ $(function () {
         selectKiosk(kiosk);
         $('.add-new').removeClass('disabled').prop('disabled', false);
     });
-
-    // $("#product_id").change(function () {
-    //     var product = $(this).val();
-
-    //     // $('#addProducts').attr('disabled', true);
-    //     // if(product.length > 0){
-    //     //     // $('#addProducts').attr('disabled', false);
-    //     // }
-    // });
 
     $("#offcanvasOrderDetails").on("hidden.bs.offcanvas", function () {
         f.reset();
@@ -326,6 +307,9 @@ $(function () {
                 $('#orderId').val(data.orderId);
                 $('#orderCode').val(data.orderCode);
                 $('.divOrderCode').show();
+                $('#module').addClass('disabled').prop('disabled', true);
+                $('#kiosk').addClass('disabled').prop('disabled', true);
+                $('.add-new').removeClass('disabled').prop('disabled', false);
                 t.DataTable().ajax.reload();
                 Toast.fire({
                     icon: data.icon,

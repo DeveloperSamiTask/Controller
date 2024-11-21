@@ -42,7 +42,6 @@ $(function () {
                         d.date = $("#date").val();
                     },
                 },
-
                 columns: [
                     { data: "" },
                     { data: "date" },
@@ -367,7 +366,6 @@ $(function () {
             data: { module: module, date: date },
         })
             .done((data) => {
-                console.log(data);
                 t.DataTable().ajax.reload();
             })
             .fail((error) => {
