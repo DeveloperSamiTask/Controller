@@ -46,13 +46,15 @@ class ReportController extends Controller
         $data = [];
 
         if($module){
-            $products = Product::get();
             $date = Carbon::parse($request->date)->format('Y-m-d');
             $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
+            $kiosks = Kiosk::where('module_id', $module->id)
+                        ->with(['products' => function($query) {
+                            $query->wherePivot('status', 1);
+                        }])->get();
 
-            foreach ($products as $product) {
-                $kiosks = Kiosk::where('module_id', $module->id)->get();
-                foreach ($kiosks as $kiosk) {
+            foreach ($kiosks as $kiosk) {
+                foreach ($kiosk->products as $product) {
                     $stockInicial = DB::table($module->table)
                         ->where('product_id', $product->id)
                         ->where('kiosk_id', $kiosk->id)
