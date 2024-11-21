@@ -190,6 +190,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('Comercial', [ReportController::class, 'comercial'])->name('comercial');
         Route::get('showComercial', [ReportController::class, 'showComercial'])->name('comercial.show');
         Route::post('downloadComercial', [ReportController::class, 'downloadComercial'])->name('comercial.download');
+        Route::get('Palapa-Cetico', [ReportController::class, 'palapaCetico'])->name('palapa-cetico');
+        Route::get('showPalapaCetico', [ReportController::class, 'showPalapaCetico'])->name('palapa-cetico.show');
+        Route::post('downloadPalapaCetico', [ReportController::class, 'downloadPalapaCetico'])->name('palapa-cetico.download');
     });
 });
 

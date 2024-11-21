@@ -26,12 +26,12 @@ class Kardex extends Model
         return $this->belongsTo(Product::class);
     }
 
-    public static function show($date_init, $date_finish, $product)
+    public static function show($date_init, $date_finish, $module, $kiosk, $product)
     {
-        $dateInit = Carbon::parse($date_init)->format('Y-m-d');
-        $dateFinish = Carbon::parse($date_finish)->format('Y-m-d');
-        $kardex = self::where('product_id', $product)
-                        ->whereBetween('date', [$dateInit, $dateFinish])
+        $kardex = self::where('module_id', $module)
+                        ->where('kiosk_id', $kiosk)
+                        ->where('product_id', $product)
+                        ->whereBetween('date', [$date_init, $date_finish])
                         ->get();
         $data = [];
 

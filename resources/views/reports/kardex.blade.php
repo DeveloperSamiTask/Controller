@@ -14,24 +14,31 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="form-floating form-floating-outline col-lg-3 col-md-6">
-                        <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date_init">
-                        <label for="date">Fecha de inicio</label>
+                    <div class="form-floating form-floating-outline mb-4 col-md-6 col-lg-6">
+                        <div class="form-floating form-floating-outline">
+                            <input type="text" class="form-control" placeholder="YYYY-MM-DD to YYYY-MM-DD"
+                                id="date">
+                            <label for="date">Rango de Fechas</label>
+                        </div>
                     </div>
-                    <div class="form-floating form-floating-outline col-lg-3 col-md-6">
-                        <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date_finish">
-                        <label for="date">Fecha fin</label>
-                    </div>
-                    <div class="form-floating form-floating-outline mb-4 col-lg-4 col-md-6">
-                        <select id="product" name="product" class="select2 form-select">
-                            <option value="">Seleccionar producto</option>
-                            @foreach ($products as $product)
-                                <option value="{{ $product->id }}">{{ $product->description }}</option>
+                    <div class="form-floating form-floating-outline mb-4 col-lg-6 col-md-6">
+                        <select id="module" name="module" class="select2 form-select">
+                            <option value="">Seleccionar modulo</option>
+                            @foreach ($modules as $module)
+                                <option value="{{ $module->id }}">{{ $module->name }}</option>
                             @endforeach
                         </select>
+                        <label for="module">Modulo</label>
+                    </div>
+                    <div class="form-floating form-floating-outline mb-4 col-lg-4 col-md-6">
+                        <select id="kiosk" name="kiosk" class="select2 form-select"></select>
+                        <label for="kiosk">Kiosko</label>
+                    </div>
+                    <div class="form-floating form-floating-outline mb-4 col-lg-4 col-md-6">
+                        <select id="product" name="product" class="select2 form-select"></select>
                         <label for="product">Producto</label>
                     </div>
-                    <div class="col-lg-2 col-md-6 col-sm-12">
+                    <div class="col-lg-4 col-md-6 col-sm-12">
                         <button type="button" class="form-control btn btn-primary disabled data-search">
                             <span class="tf-icons mdi mdi-database-search-outline me-3"></span> Buscar
                         </button>
@@ -40,29 +47,29 @@
             </div>
         </div>
 
-            <div class="card mb-4 card-table" style="display: none">
-                <div class="card-header border-bottom">
-                    <h5 class="card-title">Reporte detallado</h5>
-                </div>
-                <div class="card-datatable table-responsive">
-                    <table class="datatables-kardexes table">
-                        <thead class="table-light">
-                            <tr>
-                                <th></th>
-                                <th>Codigo</th>
-                                <th>Concepto</th>
-                                <th>Fecha</th>
-                                <th>Modulo</th>
-                                <th>Kiosko</th>
-                                <th>Producto</th>
-                                <th>Stock anterior</th>
-                                <th>Cantidad</th>
-                                <th>Stock Actual</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+        <div class="card mb-4 card-table" style="display: none">
+            <div class="card-header border-bottom">
+                <h5 class="card-title">Reporte detallado</h5>
             </div>
+            <div class="card-datatable table-responsive">
+                <table class="datatables-kardexes table">
+                    <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Codigo</th>
+                            <th>Concepto</th>
+                            <th>Fecha</th>
+                            <th>Modulo</th>
+                            <th>Kiosko</th>
+                            <th>Producto</th>
+                            <th>Stock anterior</th>
+                            <th>Cantidad</th>
+                            <th>Stock Actual</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
     </div>
 @endsection
 

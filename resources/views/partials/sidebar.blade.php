@@ -205,6 +205,12 @@
                     <div data-i18n="Report comercial">Reporte comercial</div>
                 </a>
             </li>
+            <li class="menu-item {{ setActive('reports.palapa') }}">
+                <a href="{{ route('reports.palapa-cetico') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-chart-scatter-plot"></i>
+                    <div data-i18n="Report palapa-cetico">Reporte palapa-cetico</div>
+                </a>
+            </li>
         @endif
 
         <!-- Reporte Conteo Diario -->
