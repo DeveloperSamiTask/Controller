@@ -172,6 +172,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
         Route::get('Ventas', 'sales')->name('recipes.sales');
         Route::get('getFormulas', 'getFormulas');
+        Route::post('insertSales', 'insertSales');
     });
 
     Route::controller(UserController::class)->group(function () {

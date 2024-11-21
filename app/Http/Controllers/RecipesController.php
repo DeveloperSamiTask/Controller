@@ -7,7 +7,9 @@ use App\Models\Kiosk;
 use App\Models\Product;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
+use Illuminate\Support\Facades\Schema;
 
 class RecipesController extends Controller
 {
@@ -175,14 +177,14 @@ class RecipesController extends Controller
     public function sales(Request $request)
     {
         $title = 'Ventas';
-        $kiosks = Kiosk::all();
-
+        $kiosks = Kiosk::with('module')->get();
         return view('recipes.sales', compact('title', 'kiosks'));
     }
 
     public function getFormulas(Request $request)
     {
         $kiosk = Kiosk::select('id', 'name')->find($request->kiosk);
+        $date = \Carbon\Carbon::createFromFormat('d-m-Y',  $request->date)->toDateString();
 
         $formulas = Recipe::where('kiosk_id', $kiosk->id)
             ->with([
@@ -195,6 +197,144 @@ class RecipesController extends Controller
             ])
             ->get();
 
+        // Para cada fórmula, obtenemos la cantidad total vendida en la fecha especificada
+        $formulas->each(function ($recipe) use ($date) {
+            $recipe->total_quantity_sold = DB::table('recipe_sales')
+                ->where('recipe_id', $recipe->id)
+                ->where('sale_date', $date)
+                ->sum('quantity');
+        });
+
         return response()->json(['data' => $formulas, 'kiosk' => $kiosk]);
+    }
+
+    public function insertSales(Request $request)
+    {
+        $validated = $request->validate([
+            'ingredients' => 'required|array|min:1',
+            'ingredients.*.id' => 'required|integer|exists:recipes,id',
+            'ingredients.*.quantity' => 'required|integer|min:0',
+            'table' => 'required|string', // Validación básica para la tabla
+            'module' => 'required|integer|exists:modules,id',
+            'kiosk' => 'required|integer|exists:kiosks,id',
+            'date' => 'required|date_format:d-m-Y',
+        ]);
+
+        $tableName = $validated['table'];
+
+        // Verificar si la tabla existe
+        if (!Schema::hasTable($tableName)) {
+            return response()->json([
+                'icon' => 'error',
+                'message' => 'La tabla seleccionada no es válida.',
+                'errors' => ['table' => ['La tabla seleccionada no existe.']],
+            ], 422);
+        }
+
+        // Procesar los datos validados
+        $ingredients = $validated['ingredients'];
+        $module = $validated['module'];
+        $kiosk = $validated['kiosk'];
+        $date = \Carbon\Carbon::createFromFormat('d-m-Y', $validated['date'])->toDateString();
+
+        $salesData = [];
+        $recipeSalesData = [];
+
+        foreach ($ingredients as $ingredient) {
+            $recipeId = $ingredient['id'];
+            $quantitySold = $ingredient['quantity'];
+
+            // Registrar o actualizar la venta de la receta
+            $existingRecipeSale = DB::table('recipe_sales')
+                ->where('recipe_id', $recipeId)
+                ->where('sale_date', $date)
+                ->first();
+
+            if ($existingRecipeSale) {
+                // Si ya existe, actualizamos la cantidad total de la receta
+                DB::table('recipe_sales')
+                    ->where('id', $existingRecipeSale->id)
+                    ->update([
+                        'quantity' => $quantitySold,  // Reemplazamos la cantidad total
+                        'updated_at' => now(),
+                    ]);
+            } else {
+                // Si no existe, insertamos un nuevo registro
+                $recipeSalesData[] = [
+                    'recipe_id' => $recipeId,
+                    'module_id' => $module,
+                    'kiosk_id' => $kiosk,
+                    'quantity' => $quantitySold,
+                    'sale_date' => $date,
+                    'user_id' => auth()->id(),
+                    'observation' => '',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+
+            // Obtener los ingredientes de la receta
+            $recipeIngredients = DB::table('recipe_ingredient')
+                ->where('recipe_id', $recipeId)
+                ->get();
+
+            foreach ($recipeIngredients as $recipeIngredient) {
+                $productId = $recipeIngredient->product_id;
+                $recipeQuantity = $recipeIngredient->quantity;
+                $totalQuantitySold = $recipeQuantity * $quantitySold;
+
+                if ($totalQuantitySold > 0) {
+                    // Verificamos si ya existe un registro para este producto en el día
+                    $existingSale = DB::table($tableName)
+                        ->where('recipe_id', $recipeId)
+                        ->where('product_id', $productId)
+                        ->where('record', $date)
+                        ->first();
+
+                    if ($existingSale) {
+                        // Si ya existe, actualizamos el registro con el nuevo valor
+                        DB::table($tableName)
+                            ->where('id', $existingSale->id)
+                            ->update([
+                                'sale' => $quantitySold,  // Reemplazamos la cantidad vendida
+                                'total' => $totalQuantitySold,  // Reemplazamos el total vendido
+                                'updated_at' => now(),
+                            ]);
+                    } else {
+                        // Si no existe, insertamos un nuevo registro
+                        $salesData[] = [
+                            'module_id' => $module,
+                            'kiosk_id' => $kiosk,
+                            'recipe_id' => $recipeId,
+                            'product_id' => $productId,
+                            'quantity' => $recipeQuantity,
+                            'sale' => $quantitySold,
+                            'total' => $totalQuantitySold,
+                            'record' => $date,
+                            'user' => auth()->id(),
+                            'observation' => '',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ];
+                    }
+                }
+            }
+        }
+
+        // Insertar o actualizar ventas de ingredientes
+        if (!empty($salesData)) {
+            DB::table($tableName)->insert($salesData);
+        }
+
+        // Insertar o actualizar ventas de recetas
+        if (!empty($recipeSalesData)) {
+            DB::table('recipe_sales')->insert($recipeSalesData);
+        }
+
+        return response()->json([
+            'icon' => 'success',
+            'message' => 'Ventas registradas o actualizadas exitosamente',
+            'table' =>  $tableName
+        ]);
     }
 }

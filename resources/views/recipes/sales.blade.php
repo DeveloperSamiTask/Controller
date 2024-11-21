@@ -28,10 +28,16 @@
                                     <select id="kiosk" name="kiosk" class="select2 form-select">
                                         <option value="">Seleccionar kiosko</option>
                                         @foreach ($kiosks as $row)
-                                            <option value="{{ $row->id }}">{{ $row->name }}</option>
+                                            <option data-module="{{ $row->module->id }}"
+                                                data-table="{{ $row->module->table_recipe }}" value="{{ $row->id }}">
+                                                {{ $row->name }}</option>
                                         @endforeach
                                     </select>
                                     <label for="kiosk">kiosko</label>
+                                </div>
+                                <div class="form-floating form-floating-outline">
+                                    <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date_filter">
+                                    <label for="flatpickr-disabled-range">Fecha conteo</label>
                                 </div>
                             </div>
                         </div>
@@ -65,9 +71,11 @@
 @endsection
 
 @section('styles')
+    <link rel="stylesheet" href="{{ asset('vendor/libs/flatpickr/flatpickr.css') }}">
 @endsection
 
 @section('scripts')
+    <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
 
     <script src="{{ asset('js/pages/sales_recipes.js') }}"></script>
 
