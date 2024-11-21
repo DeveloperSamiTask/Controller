@@ -357,8 +357,8 @@ class ReportController extends Controller
                             })
                             ->sum('quantity');
 
-                        $venta = Schema::hasTable('recipe_'.strtolower($module->name)) ?
-                            DB::table('recipe_'.strtolower($module->name))
+                        $venta = Schema::hasTable($module->table_recipe) ?
+                            DB::table($module->table_recipe)
                         ->where('product_id', $product->id)
                         ->where('kiosk_id', $kiosk->id)
                         ->whereDate('record', $date)
@@ -424,8 +424,8 @@ class ReportController extends Controller
                     })
                     ->sum('quantity');
 
-                $venta = Schema::hasTable('recipe_'.strtolower($module->name)) ?
-                            DB::table('recipe_'.strtolower($module->name))
+                $venta = Schema::hasTable($module->table_recipe) ?
+                            DB::table($module->table_recipe)
                                 ->where('product_id', $product->id)
                                 ->where('kiosk_id', $kiosk->id)
                                 ->whereDate('record', $date)
