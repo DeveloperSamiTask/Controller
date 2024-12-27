@@ -61,7 +61,7 @@ class Kiosk extends Model
         $allowedKiosks = explode(',', Auth::user()->kiosks_allowed);
 
         // Construir la consulta
-        $query = self::select('kiosks.id', 'kiosks.name', 'kiosks.module_id', 'modules.table')
+        $query = self::select('kiosks.id', 'kiosks.name', 'kiosks.module_id', 'modules.table', 'modules.table_controller_count', 'modules.name as module_name')
             ->join('modules', 'modules.id', '=', 'kiosks.module_id')
             ->whereIn('kiosks.id', $allowedKiosks); // Filtrar por kioskos permitidos
 

@@ -48,7 +48,7 @@
                                 <div class="form-floating form-floating-outline mb-4">
                                     <input type="text" class="form-control" id="sku_starsoft" name="sku_starsoft"
                                         placeholder="0102001015">
-                                    <label for="sku_starsoft">SKU Parafait</label>
+                                    <label for="sku_starsoft">SKU Starsoft</label>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-sm-12">

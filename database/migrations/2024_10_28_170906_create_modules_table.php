@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable(); // Descripción del módulo
             $table->string('table');
             $table->string('table_recipe');
+            $table->string('table_controller_count');
             $table->timestamps();
         });
     }

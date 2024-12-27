@@ -29,10 +29,11 @@ class Kardex extends Model
     public static function show($date_init, $date_finish, $module, $kiosk, $product)
     {
         $kardex = self::where('module_id', $module)
-                        ->where('kiosk_id', $kiosk)
-                        ->where('product_id', $product)
-                        ->whereBetween('date', [$date_init, $date_finish])
-                        ->get();
+            ->where('kiosk_id', $kiosk)
+            ->where('product_id', $product)
+            ->whereBetween('date', [$date_init, $date_finish])
+            ->orderBy('date', 'desc')
+            ->get();
         $data = [];
 
         foreach ($kardex as $row) {
@@ -55,5 +56,4 @@ class Kardex extends Model
 
         return $data;
     }
-
 }

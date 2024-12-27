@@ -35,6 +35,15 @@
             </li>
         @endif
 
+        @if (Auth::user()->rol == 'Administrador' || Auth::user()->rol == 'Controller')
+            <li class="menu-item {{ setActive('count.indexController') }}">
+                <a href="{{ route('count.indexController') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-counter"></i>
+                    <div data-i18n="Count controller">Controller conteo</div>
+                </a>
+            </li>
+        @endif
+
         @if (Auth::user()->rol == 'Administrador')
             <!-- Pedidos -->
             <li class="menu-item {{ setOpen(['order.index', 'details.index'], 'open') }}">
@@ -55,7 +64,9 @@
                     </li>
                 </ul>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Productos -->
             <li class="menu-item {{ setOpen(['products.index', 'productGroups.index'], 'open') }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -75,7 +86,9 @@
                     </li>
                 </ul>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Distribución -->
             <li class="menu-item {{ setActive('distribution.index') }}">
                 <a href="{{ route('distribution.index') }}" class="menu-link">
@@ -83,7 +96,8 @@
                     <div data-i18n="Distribution">Distribución</div>
                 </a>
             </li>
-
+        @endif
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Traslados -->
             <li class="menu-item {{ setOpen(['transfer.index', 'transferDetails.create'], 'open') }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -103,16 +117,18 @@
                     </li>
                 </ul>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Inventario -->
             <li
                 class="menu-item {{ setOpen(['modules.index', 'kiosks.index', 'categories.index', 'families.index', 'lines.index', 'groups.index', 'measures.index'], 'open') }}">
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
-                        <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
-                        <div>Inventario</div>
-                    </a>
-                    <ul class="menu-sub">
-                        <li class="menu-item {{ setActive('modules.index') }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons mdi mdi-cart-outline"></i>
+                    <div>Inventario</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item {{ setActive('modules.index') }}">
                         <a href="{{ route('modules.index') }}" class="menu-link">
                             <div data-i18n="Modules">Modulos</div>
                         </a>
@@ -149,7 +165,9 @@
                     </li>
                 </ul>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Recetas -->
             <li class="menu-item {{ setOpen(['recipes.index', 'recipes.formula', 'recipes.sales'], 'open') }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -174,7 +192,9 @@
                     </li>
                 </ul>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Usuarios -->
             <li class="menu-item {{ setActive('users.index') }}">
                 <a href="{{ route('users.index') }}" class="menu-link">
@@ -182,7 +202,9 @@
                     <div data-i18n="Users">Usuarios</div>
                 </a>
             </li>
+        @endif
 
+        @if (Auth::user()->rol == 'Administrador')
             <!-- Reportes -->
             <li class="menu-header fw-medium mt-4">
                 <span class="menu-header-text" data-i18n="Reports">Reportes</span>
@@ -213,13 +235,14 @@
             </li>
         @endif
 
-        <!-- Reporte Conteo Diario -->
-        <li class="menu-item {{ setActive('reports.count') }}">
-            <a href="{{ route('reports.count') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-counter"></i>
-                <div data-i18n="Daily count report">Reporte Conteo Diario</div>
-            </a>
-        </li>
+        @if (Auth::user()->rol == 'Administrador' || Auth::user()->rol == 'Controller' || Auth::user()->rol == 'Cajero')
+            <li class="menu-item {{ setActive('reports.count') }}">
+                <a href="{{ route('reports.count') }}" class="menu-link">
+                    <i class="menu-icon tf-icons mdi mdi-counter"></i>
+                    <div data-i18n="Daily count report">Reporte Conteo Diario</div>
+                </a>
+            </li>
+        @endif
     </ul>
 
 </aside>
