@@ -69,13 +69,14 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            return (`
-                                @if(Auth::user()->rol == 'Administrador')
-                                    <div class="d-flex align-items-sm-center justify-content-sm-center">
-                                        <button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>
-                                        <button class="btn btn-sm btn-icon datatable_delete"><i class="mdi mdi-trash-can-outline"></i></button>
-                                    </div>
-                                @endif`);
+                            const buttons = '';
+                            if(!dataOrder){
+                                buttons = `<div class="d-flex align-items-sm-center justify-content-sm-center">
+                                    <button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>
+                                    <button class="btn btn-sm btn-icon datatable_delete"><i class="mdi mdi-trash-can-outline"></i></button>
+                                </div>`;
+                            }
+                            return buttons;
                         },
                     },
                 ],
