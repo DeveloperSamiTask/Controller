@@ -211,4 +211,12 @@ class CountController extends Controller
         // Retornar los datos en formato JSON
         return response()->json(['data' => $data]);
     }
+
+    public function indexController()
+    {
+        $title = 'Conteo';
+        $kiosks = Kiosk::countKiosk();
+
+        return view('count.indexController', compact('title', 'kiosks'));
+    }
 }

@@ -15,18 +15,18 @@ $(function () {
     var t = $(".datatables-products"),
         m = $(".select2"),
         placeholders = {
-            category: 'categoria',
-            family: 'familia',
-            line: 'linea',
-            group: 'grupo',
-            measure: 'unidad de medida',
-            product_group: 'grupo del producto',
+            category: "categoria",
+            family: "familia",
+            line: "linea",
+            group: "grupo",
+            measure: "unidad de medida",
+            product_group: "grupo del producto",
         };
 
     m.length &&
         m.each(function () {
             var sm = $(this);
-                select2Focus(sm),
+            select2Focus(sm),
                 sm.wrap('<div class="position-relative"></div>').select2({
                     dropdownParent: sm.parent(),
                     placeholder: `Seleccionar ${placeholders[sm[0].id]}`,
@@ -64,7 +64,7 @@ $(function () {
                             return (
                                 '<div class="d-flex align-items-sm-center justify-content-sm-center">' +
                                 '<button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>' +
-                                '<a href="app-invoice-preview.html" data-bs-toggle="tooltip" class="text-body" data-bs-placement="top" aria-label="Preview Invoice" data-bs-original-title="Preview Invoice"><i class="mdi mdi-eye-outline mdi-20px mx-1"></i></a><a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_delete" data-bs-placement="top" aria-label="Eliminar producto" data-bs-original-title="Delete Invoice"><i class="mdi mdi-delete-outline mdi-20px mx-1"></i></a></div>'
+                                '<a href="javascript:;" data-bs-toggle="tooltip" class="text-body datatable_delete" data-bs-placement="top" aria-label="Eliminar producto" data-bs-original-title="Delete Invoice"><i class="mdi mdi-delete-outline mdi-20px mx-1"></i></a></div>'
                             );
                         },
                     },
@@ -368,8 +368,8 @@ $(function () {
             showCancelButton: true,
             confirmButtonText: "Si, eliminar",
             customClass: {
-              confirmButton: "btn btn-primary me-3 waves-effect waves-light",
-              cancelButton: "btn btn-outline-secondary waves-effect",
+                confirmButton: "btn btn-primary me-3 waves-effect waves-light",
+                cancelButton: "btn btn-outline-secondary waves-effect",
             },
             buttonsStyling: false,
         }).then((willDelete) => {
@@ -402,7 +402,6 @@ $(function () {
                 Swal.close();
             }
         });
-
     });
 
     const f = document.getElementById("productForm"),
@@ -498,11 +497,13 @@ $(function () {
     $("#offcanvasProduct").on("hidden.bs.offcanvas", function () {
         f.reset();
         fv.resetForm(true);
-        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
+        $("#category, #family, #line, #group, #measure, #product_group")
+            .val(null)
+            .trigger("change");
     });
 
     function selectFamily(family, code) {
-        if(family){
+        if (family) {
             blockUI();
             $.ajax({
                 url: "selectFamily",
@@ -544,12 +545,11 @@ $(function () {
                 .always(() => {
                     $.unblockUI();
                 });
-
         }
     }
 
     function selectLine(line, code) {
-        if(line){
+        if (line) {
             blockUI();
             $.ajax({
                 url: "selectLine",
@@ -582,14 +582,15 @@ $(function () {
                 .always(() => {
                     $.unblockUI();
                 });
-
         }
     }
 
     function resetForm() {
         f.reset();
         fv.resetForm(true);
-        $("#category, #family, #line, #group, #measure, #product_group").val(null).trigger("change");;
+        $("#category, #family, #line, #group, #measure, #product_group")
+            .val(null)
+            .trigger("change");
     }
 
     function blockUI() {

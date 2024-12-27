@@ -24,9 +24,9 @@
                                     <select id="module" name="module" class="select2 form-select">
                                         <option value="">Seleccionar kiosko</option>
                                         @foreach ($kiosks as $kiosk)
-                                            <option data-table="{{ $kiosk['table'] }}" data-module={{ $kiosk['module_id'] }}
-                                                value="{{ $kiosk['id'] }}">
-                                                {{ $kiosk['name'] }}</option>
+                                            <option data-table="{{ $kiosk->table }}" data-module={{ $kiosk->module_id }}
+                                                value="{{ $kiosk->id }}">
+                                                {{ $kiosk->name }} - {{ $kiosk->module_name }}</option>
                                         @endforeach
                                     </select>
                                     <label for="module">Kiosko</label>

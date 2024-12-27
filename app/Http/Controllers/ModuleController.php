@@ -27,12 +27,14 @@ class ModuleController extends Controller
         $normalizedName = strtolower(preg_replace('/[^a-zA-Z0-9]/', '_', $request->name));
         $tableName = 'conteo_' . $normalizedName;
         $tableNameRecipe = 'recipe_' . $normalizedName;
+        $tableNameController = 'controller_' . $normalizedName;
+
         if (!Schema::hasTable($tableName)) {
             Schema::create($tableName, function (Blueprint $table) {
                 $table->id();
                 $table->unsignedBigInteger('module_id');
                 $table->unsignedBigInteger('kiosk_id');
-                $table->unsignedBigInteger('product_id'); // Ejemplo de columna
+                $table->unsignedBigInteger('product_id');
                 $table->decimal('quantity', 8, 2);
                 $table->date('record');
                 $table->integer('user')->nullable();
@@ -58,10 +60,28 @@ class ModuleController extends Controller
             });
         }
 
+        if (!Schema::hasTable($tableNameController)) {
+            Schema::create($tableNameController, function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('module_id');
+                $table->unsignedBigInteger('kiosk_id');
+                $table->unsignedBigInteger('recipe_id');
+                $table->unsignedBigInteger('product_id');
+                $table->decimal('quantity', 8, 2);
+                $table->decimal('sale', 8, 2);
+                $table->decimal('total', 8, 2);
+                $table->date('record');
+                $table->integer('user')->nullable();
+                $table->text('observation');
+                $table->timestamps();
+            });
+        }
+
         $module = new Module;
         $module->name = $request->name;
         $module->table = $tableName;
         $module->table_recipe = $tableNameRecipe;
+        $module->table_controller_count = $tableNameController;
 
         // Guardar el módulo para obtener el ID
         $module->save();
@@ -87,6 +107,7 @@ class ModuleController extends Controller
 
         $normalizedName = strtolower(preg_replace('/[^a-zA-Z0-9]/', '_', $request->name));
         $tableNameRecipe = 'recipe_' . $normalizedName;
+        $tableNameController = 'controller_' . $normalizedName;
         if (!Schema::hasTable($tableNameRecipe)) {
             Schema::create($tableNameRecipe, function (Blueprint $table) {
                 $table->id();
@@ -103,6 +124,27 @@ class ModuleController extends Controller
                 $table->timestamps();
             });
         }
+
+        if (!Schema::hasTable($tableNameController)) {
+            Schema::create($tableNameController, function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('module_id');
+                $table->unsignedBigInteger('kiosk_id');
+                $table->unsignedBigInteger('recipe_id');
+                $table->unsignedBigInteger('product_id');
+                $table->decimal('quantity', 8, 2);
+                $table->decimal('sale', 8, 2);
+                $table->decimal('total', 8, 2);
+                $table->date('record');
+                $table->integer('user')->nullable();
+                $table->text('observation');
+                $table->timestamps();
+            });
+        }
+
+        $module->table_controller_count = $tableNameController;
+        $module->save();
+
 
         return response()->json([
             'success' => true,

@@ -62,6 +62,7 @@
                                 <option value="Administrador">Administrador</option>
                                 <option value="Supervisor">Supervisor</option>
                                 <option value="Controller">Controller</option>
+                                <option value="Almacen">Almacen</option>
                                 <option value="Cajero">Cajero</option>
                             </select>
                         </div>
