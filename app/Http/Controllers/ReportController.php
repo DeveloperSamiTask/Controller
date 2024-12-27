@@ -119,7 +119,8 @@ class ReportController extends Controller
 
         if($module){
             $kiosks =  Kiosk::where('module_id', $module->id)->get();
-            $groupedProducts = Product::get()
+            $groupedProducts = Product::whereIn('id', $kiosks->pluck('products.id'))
+            ->get()
             ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosks) {
                 $groupedKiosks = $kiosks->mapWithKeys(function (Kiosk $kiosk) use ($module, $product, $date, $dateSubDays) {
                         $stockInicial = DB::table($module->table)
