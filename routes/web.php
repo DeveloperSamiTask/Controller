@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KioskController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\MovementController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderDetailsController;
 use App\Http\Controllers\ProductController;
@@ -195,6 +196,14 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('Palapa-Cetico', [ReportController::class, 'palapaCetico'])->name('palapa-cetico');
         Route::get('showPalapaCetico', [ReportController::class, 'showPalapaCetico'])->name('palapa-cetico.show');
         Route::post('downloadPalapaCetico', [ReportController::class, 'downloadPalapaCetico'])->name('palapa-cetico.download');
+    });
+
+    Route::controller(MovementController::class)->group(function () {
+        Route::get('Movimientos', 'index')->name('movements.index');
+        Route::get('table_movements', 'show');
+        Route::get('Nuevo_Movimiento', 'new');
+        Route::post('updateMovement', 'update');
+        Route::post('deleteMovement/{movement}', 'destroy');
     });
 });
 

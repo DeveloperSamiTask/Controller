@@ -18,9 +18,10 @@
     "Container": "Container",
     "Blank": "Blank",
     "Apps": "Apps",
+    "Orders": "Pedidos",
     "ID rectification": "Rectificación de DNI",
     "Email": "Email",
-    "Reports": "Reportes",
+    "Reports": "REPORTES",
     "Validations": "Validaciones",
     "Booking": "Reserva",
     "Validate Reservation": "Validar Reserva",
@@ -52,6 +53,8 @@
     "Add Combo": "Agregar Combo",
     "Combo Prices": "Multi Precios",
     "Order": "Order",
+    "Recipes": "Recetas",
+    "Transfers": "Transferencias",
     "Order List": "Order List",
     "Order Details": "Order Details",
     "Customer": "Customer",
@@ -71,7 +74,7 @@
     "Roles": "Roles",
     "Permission": "Permission",
     "Users": "Usuarios",
-    "List": "List",
+    "List": "Lista",
     "View": "View",
     "Edit": "Edit",
     "Logistics": "Logistics",
@@ -235,5 +238,7 @@
     "Daily count report": "Reporte Conteo Diario",
     "Report palapa-cetico": "Reporte palapa-cetico",
     "Report comercial": "Reporte comercial",
-    "Count controller": "Controller conteo"
+    "Count controller": "Controller conteo",
+    "Modules management": "Gestion Modulos",
+    "Movements": "Movimientos"
 }
