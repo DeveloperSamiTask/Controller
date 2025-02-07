@@ -347,5 +347,5 @@
     @section('scripts')
         <script src="{{ asset('vendor/libs/autosize/autosize.js') }}"></script>
         <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
-        <script src="{{ asset('js/pages/movements.js') }}"></script>
+        <script src="{{ asset('js/pages/new-movements.js') }}"></script>
     @endsection
