@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Count controller',
             ],
             [
-                'roles' => ['Administrador'],
+                'roles' => ['Administrador', 'Controller'],
                 'icon' => 'mdi mdi-basket-plus-outline',
                 'text' => 'Pedidos',
                 'dataI18n' => 'Orders',

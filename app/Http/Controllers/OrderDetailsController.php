@@ -37,7 +37,7 @@ class OrderDetailsController extends Controller
         $orderDetails->quantity = $request->quantity;
         $orderDetails->save();
 
-        
+
         return response()->json([
             'success' => true,
             'icon' => 'success',
@@ -50,6 +50,44 @@ class OrderDetailsController extends Controller
 
     public function destroy(OrderDetails $orderDetails)
     {
-        $orderDetails->delete();
+        try {
+            $orderDetails->delete();
+            return response()->json([
+                'success' => true,
+                'icon' => 'success',
+                'message' => 'Producto eliminado exitosamente',
+            ]);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'error',
+                'message' => 'Error al eliminar el producto',
+            ]);
+        }
+    }
+
+
+    public function quantity(Request $request)
+    {
+        // Buscar el producto en la orden
+        $orderDetails = OrderDetails::find($request->product_modal);
+
+        if (!$orderDetails) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'error',
+                'message' => 'Producto no encontrado',
+            ]);
+        }
+
+        // Actualizar la cantidad
+        $orderDetails->quantity = $request->quantity_modal;
+        $orderDetails->save();
+
+        return response()->json([
+            'success' => true,
+            'icon' => 'success',
+            'message' => 'Producto actualizado exitosamente',
+        ]);
     }
 }

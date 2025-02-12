@@ -11,6 +11,18 @@
         <div class="card mb-4">
             <div class="card-header border-bottom">
                 <h5 class="card-title">Lista de pedidos</h5>
+                <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
+                    <div class="col-md-3">
+                        <div class="form-floating form-floating-outline">
+                            <input type="text" class="form-control" placeholder="YYYY-MM-DD to YYYY-MM-DD"
+                                id="flatpickr-range">
+                            <label for="flatpickr-range">Rango de Fechas</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mov_module"></div>
+                    <div class="col-md-3 mov_kiosk"></div>
+                    <div class="col-md-3 mov_status"></div>
+                </div>
             </div>
             <div class="card-datatable table-responsive">
                 <table class="datatables-orders table">
@@ -27,31 +39,6 @@
                     </thead>
                 </table>
             </div>
-
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasOrder"
-                aria-labelledby="offcanvasAddOrderLabel">
-                <div class="offcanvas-header">
-                    <h5 id="offcanvasTitle" class="offcanvas-title"></h5>
-                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body mx-0 flex-grow-0 h-100">
-                    <form class="add-new-order pt-0" id="addNewOrderForm" onsubmit="return false">
-                        <input type="hidden" id="orderId" name="orderId">
-                        <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" id="name" placeholder="PEDIDO KIOSKO" name="name">
-                            <label for="name">Nombre</label>
-                        </div>
-                        <div class="form-floating form-floating-outline mb-4">
-                            <input type="text" class="form-control" id="date" placeholder="DD-MM-YYYY" name="date">
-                            <label for="name">Fecha</label>
-                        </div>
-                        <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
-                        <button type="reset" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Cancel</button>
-                    </form>
-                </div>
-            </div>
-
         </div>
     </div>
 @endsection

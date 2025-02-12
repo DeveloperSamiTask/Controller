@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', 'admin.dashboard');
 
+
 Route::group(['middleware' => ['auth:sanctum']], function () {
 
     Route::controller(HomeController::class)->group(function () {
@@ -64,6 +65,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('insertDetalle', 'store')->name('details.store');
         Route::post('updateDetalle', 'update')->name('details.update');
         Route::post('deleteDetalle/{orderDetails}', 'destroy')->name('details.destroy');
+        Route::post('quantityOrder', 'quantity')->name('details.quantity');
     });
 
     Route::controller(KioskController::class)->group(function () {

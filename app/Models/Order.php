@@ -30,9 +30,9 @@ class Order extends Model
         return $this->hasMany(OrderDetails::class);
     }
 
-    public static function show()
+    public static function show($startDate, $endDate)
     {
-        $orders = self::all();
+        $orders = self::whereBetween('created_at', [$startDate, $endDate])->get();
 
         $data = [];
 
@@ -44,12 +44,11 @@ class Order extends Model
                 'module_id' => $row->module_id,
                 'kiosk' => optional($row->kiosk)->name,
                 'kiosk_id' => $row->kiosk_id,
-                'date' => Carbon::parse($row->date)->format('d-M-Y'),
+                'date' => Carbon::parse($row->created_at)->format('d-M-Y'),
                 'status' => $row->status,
             ];
         }
 
         return $data;
     }
-
 }

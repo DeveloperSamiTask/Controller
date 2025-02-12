@@ -11,8 +11,7 @@ $(function () {
               (a = config.colors.bodyBg),
               config.colors)
     ).headingColor;
-    var today = new Date();
-    $("#date").flatpickr();
+
     var e,
         s = $(".datatables-orders"),
         i = $(".select2"),
@@ -27,6 +26,99 @@ $(function () {
             },
         };
 
+    var today = new Date();
+    var oneMonthAgo = new Date();
+    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
+    // Formatear las fechas en formato ISO
+    var startDate = formatDate(oneMonthAgo);
+    var endDate = formatDate(today);
+
+    $("#flatpickr-range").flatpickr({
+        mode: "range",
+        dateFormat: "Y-m-d",
+        defaultDate: [startDate, endDate],
+        locale: {
+            firstDayOfWeek: 1,
+            rangeSeparator: " Hasta ",
+            weekdays: {
+                shorthand: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
+                longhand: [
+                    "Domingo",
+                    "Lunes",
+                    "Martes",
+                    "Miércoles",
+                    "Jueves",
+                    "Viernes",
+                    "Sábado",
+                ],
+            },
+            months: {
+                shorthand: [
+                    "Ene",
+                    "Feb",
+                    "Mar",
+                    "Abr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Ago",
+                    "Sep",
+                    "Оct",
+                    "Nov",
+                    "Dic",
+                ],
+                longhand: [
+                    "Enero",
+                    "Febrero",
+                    "Marzo",
+                    "Abril",
+                    "Mayo",
+                    "Junio",
+                    "Julio",
+                    "Agosto",
+                    "Septiembre",
+                    "Octubre",
+                    "Noviembre",
+                    "Diciembre",
+                ],
+            },
+        },
+        onChange: function (selectedDates, dateStr, instance) {
+            if (selectedDates && selectedDates.length === 2) {
+                $.blockUI({
+                    message:
+                        '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+                    css: { backgroundColor: "transparent", border: "0" },
+                    overlayCSS: { opacity: 0.5 },
+                });
+
+                var startDate = selectedDates[0].toLocaleDateString("fr-CA"); // YYYY-MM-DD
+                    var endDate = selectedDates[1].toLocaleDateString("fr-CA"); // YYYY-MM-D
+
+                $.ajax({
+                    url: "showOrders",
+                    type: "GET",
+                    data: {
+                        startDate: startDate,
+                        endDate: endDate,
+                    },
+                })
+                    .done((response) => {
+                        const arr = response.data;
+
+                        e.clear().rows.add(arr).draw();
+                    })
+                    .fail(function (error) {
+                        console.error("error:", error.responseText);
+                    })
+                    .always(function (response) {
+                        $.unblockUI();
+                    });
+            }
+        },
+    });
+
     i.length &&
         i.length &&
         i.each(function () {
@@ -39,7 +131,19 @@ $(function () {
         }),
         s.length &&
             (e = s.DataTable({
-                ajax: "showOrders",
+                ajax: {
+                    url: "showOrders",
+                    data: function (d) {
+                        var selectedDates = $("#flatpickr-range").val(); // Obtén las fechas seleccionadas
+
+                        if (selectedDates) {
+                            var dates = selectedDates.split(" Hasta "); // Separa las fechas
+                            d.startDate = dates[0]; // Asigna la fecha de inicio
+                            d.endDate = dates[1] ?? dates[0]; // Asigna la fecha de fin (puede ser la misma si no se seleccionó un rango)
+                        }
+                    },
+                },
+
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -64,7 +168,6 @@ $(function () {
                     {
                         targets: 1,
                         render: function (e, t, a, n) {
-
                             return `<a href="PedidoDetalle/${a.id}"><span>#${e}</span></a>`;
                         },
                     },
@@ -87,16 +190,18 @@ $(function () {
                         targets: 5,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
-                            return (
-
-                                `<div class="btn-group">
-                                    <button type="button" class="btn ${status[t].class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${status[t].title}</button>
+                            return `<div class="btn-group">
+                                    <button type="button" class="btn ${
+                                        status[t].class
+                                    } dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${
+                                status[t].title
+                            }</button>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${status[!t ? 1 : 0].title}</a></li>
+                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${
+                                            status[!t ? 1 : 0].title
+                                        }</a></li>
                                     </ul>
-                                </div>`
-
-                            );
+                                </div>`;
                         },
                     },
                     {
@@ -106,9 +211,9 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            return (`<div class="d-flex align-items-sm-center justify-content-sm-center">
+                            return `<div class="d-flex align-items-sm-center justify-content-sm-center">
                                         <a href="PedidoDetalle/${n.id}" class="btn btn-sm btn-icon datatable_details"><i class="mdi mdi-magnify-plus-outline"></i></a>
-                                    </div>`);
+                                    </div>`;
                         },
                     },
                 ],
@@ -175,7 +280,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-document-outline me-1" ></i>Csv',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -207,7 +315,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-excel-outline me-1"></i>Excel',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -239,7 +350,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-pdf-box me-1"></i>Pdf',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -271,7 +385,10 @@ $(function () {
                                 text: '<i class="mdi mdi-content-copy me-1"></i>Copy',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -300,15 +417,13 @@ $(function () {
                             },
                         ],
                     },
-                    // {
-                    //     text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Agregar</span>',
-                    //     className:
-                    //         "add-new btn btn-primary ms-n1 waves-effect waves-light",
-                    //     attr: {
-                    //         "data-bs-toggle": "offcanvas",
-                    //         "data-bs-target": "#offcanvasOrder",
-                    //     },
-                    // },
+                    {
+                        text: '<i class="ri-add-line ri-16px me-0 me-sm-2 align-baseline"></i><span class="d-none d-sm-inline-block">Nuevo Pedido</span>',
+                        className: "btn btn-primary waves-effect waves-light",
+                        action: function () {
+                            location.href = "PedidoDetalle";
+                        },
+                    },
                 ],
                 responsive: {
                     details: {
@@ -339,6 +454,103 @@ $(function () {
                         },
                     },
                 },
+                initComplete: function () {
+                    this.api()
+                        .columns(2)
+                        .every(function () {
+                            var t = this,
+                                a = $(
+                                    '<select id="UserRole" class="select2 form-select text-capitalize"><option value=""> Seleccionar Modulo </option></select>'
+                                )
+                                    .appendTo(".mov_module")
+                                    .on("change", function () {
+                                        var e = $.fn.dataTable.util.escapeRegex(
+                                            $(this).val()
+                                        );
+                                        t.search(
+                                            e ? "^" + e + "$" : "",
+                                            !0,
+                                            !1
+                                        ).draw();
+                                    });
+                            t.data()
+                                .unique()
+                                .sort()
+                                .each(function (e, t) {
+                                    a.append(
+                                        '<option value="' +
+                                            e +
+                                            '">' +
+                                            e +
+                                            "</option>"
+                                    );
+                                });
+                        }),
+                        this.api()
+                            .columns(3)
+                            .every(function () {
+                                var t = this,
+                                    a = $(
+                                        '<select id="UserPlan" class="select2 form-select text-capitalize"><option value=""> Seleccionar Kiosko</option></select>'
+                                    )
+                                        .appendTo(".mov_kiosk")
+                                        .on("change", function () {
+                                            var e =
+                                                $.fn.dataTable.util.escapeRegex(
+                                                    $(this).val()
+                                                );
+                                            t.search(
+                                                e ? "^" + e + "$" : "",
+                                                !0,
+                                                !1
+                                            ).draw();
+                                        });
+                                t.data()
+                                    .unique()
+                                    .sort()
+                                    .each(function (e, t) {
+                                        a.append(
+                                            '<option value="' +
+                                                e +
+                                                '">' +
+                                                e +
+                                                "</option>"
+                                        );
+                                    });
+                            }),
+                        this.api()
+                            .columns(5)
+                            .every(function () {
+                                var t = this,
+                                    a = $(
+                                        '<select id="FilterTransaction" class="select2 form-select text-capitalize"><option value=""> Seleccionar Estado </option></select>'
+                                    )
+                                        .appendTo(".mov_status")
+                                        .on("change", function () {
+                                            var e =
+                                                $.fn.dataTable.util.escapeRegex(
+                                                    $(this).val()
+                                                );
+                                            t.search(
+                                                e ? "^" + e + "$" : "",
+                                                !0,
+                                                !1
+                                            ).draw();
+                                        });
+                                t.data()
+                                    .unique()
+                                    .sort()
+                                    .each(function (e, t) {
+                                        a.append(
+                                            '<option value="' +
+                                                status[t].title +
+                                                '" class="text-capitalize">' +
+                                                status[t].title +
+                                                "</option>"
+                                        );
+                                    });
+                            });
+                },
             })),
         setTimeout(() => {
             $(".dataTables_filter .form-control").removeClass(
@@ -348,15 +560,6 @@ $(function () {
                     "form-select-sm"
                 );
         }, 300);
-
-    $(".add-new").on("click", function () {
-        $("#offcanvasTitle").text("Agregar Pedido");
-        $(".data-submit").text("Agregar");
-        $("#date").flatpickr({
-            dateFormat: "d-m-Y",
-            defaultDate: today,
-        });
-    });
 
     e.on("click", ".updateStatus", function () {
         let row = $(this).closest("tr");
@@ -403,16 +606,14 @@ $(function () {
             name: {
                 validators: {
                     notEmpty: {
-                        message:
-                            "Obligatorio ingresar el nombre del pedido",
+                        message: "Obligatorio ingresar el nombre del pedido",
                     },
                 },
             },
             date: {
                 validators: {
                     notEmpty: {
-                        message:
-                            "Obligatorio seleccionar la fecha del pedido",
+                        message: "Obligatorio seleccionar la fecha del pedido",
                     },
                 },
             },
@@ -491,12 +692,30 @@ $(function () {
         };
     }
 
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0"); // Meses comienzan desde 0
+        const day = String(date.getDate()).padStart(2, "0");
+        const hours = String(date.getHours()).padStart(2, "0");
+        const minutes = String(date.getMinutes()).padStart(2, "0");
+        const seconds = String(date.getSeconds()).padStart(2, "0");
+
+        // Retornar en formato deseado
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.000`;
+    }
+
     function blockUI() {
         $.blockUI({
             message:
                 '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
-            css: { backgroundColor: "transparent", border: "0" },
-            overlayCSS: { opacity: 0.5 },
+            timeout: 1000,
+            css: {
+                backgroundColor: "transparent",
+                border: "0",
+            },
+            overlayCSS: {
+                opacity: 0.5,
+            },
         });
     }
 
@@ -511,6 +730,5 @@ $(function () {
             toast.onmouseleave = Swal.resumeTimer;
         },
     });
-
 }),
     (function () {})();
