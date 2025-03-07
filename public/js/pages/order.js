@@ -17,14 +17,43 @@ $(function () {
         i = $(".select2"),
         status = {
             0: {
-                title: "Pendiente",
-                class: "rounded-pill bg-label-danger",
+                title: "En Revision",
+                class: "rounded-pill bg-label-info",
             },
             1: {
+                title: "Pendiente",
+                class: "rounded-pill bg-label-warning",
+            },
+            2: {
                 title: "Atendido",
                 class: "rounded-pill bg-label-success",
             },
-        };
+            3: {
+                title: "Cancelado",
+                class: "rounded-pill bg-label-danger",
+            },
+        },
+        ps = document.getElementById("vertical-scrollbar");
+
+    const eventIcons = {
+        order_created: "mdi-cart-plus", // Pedido creado
+        order_received: "mdi-package-variant", // Pedido recibido
+        order_authorized: "mdi-check-circle", // Pedido autorizado
+        order_canceled: "mdi-cancel", // Pedido cancelado
+        product_increased: "mdi-plus-box", // Producto aumentado
+        product_decreased: "mdi-minus-box", // Producto disminuido
+    };
+
+    const eventColors = {
+        order_created: "timeline-indicator-primary", // Azul
+        order_received: "timeline-indicator-info", // Celeste
+        order_authorized: "timeline-indicator-success", // Verde
+        order_canceled: "timeline-indicator-danger", // Rojo
+        product_increased: "timeline-indicator-success", // Amarillo
+        product_decreased: "timeline-indicator-danger", // Negro/Gris
+    };
+
+    ps && new PerfectScrollbar(ps, { wheelPropagation: !1 });
 
     var today = new Date();
     var oneMonthAgo = new Date();
@@ -94,7 +123,7 @@ $(function () {
                 });
 
                 var startDate = selectedDates[0].toLocaleDateString("fr-CA"); // YYYY-MM-DD
-                    var endDate = selectedDates[1].toLocaleDateString("fr-CA"); // YYYY-MM-D
+                var endDate = selectedDates[1].toLocaleDateString("fr-CA"); // YYYY-MM-D
 
                 $.ajax({
                     url: "showOrders",
@@ -191,16 +220,7 @@ $(function () {
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
                             return `<div class="btn-group">
-                                    <button type="button" class="btn ${
-                                        status[t].class
-                                    } dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${
-                                status[t].title
-                            }</button>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${
-                                            status[!t ? 1 : 0].title
-                                        }</a></li>
-                                    </ul>
+                                    <span type="button" class="btn ${status[t].class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${status[t].title}</span>
                                 </div>`;
                         },
                     },
@@ -212,7 +232,8 @@ $(function () {
                         className: "text-center",
                         render: function (t, e, n, s) {
                             return `<div class="d-flex align-items-sm-center justify-content-sm-center">
-                                        <a href="PedidoDetalle/${n.id}" class="btn btn-sm btn-icon datatable_details"><i class="mdi mdi-magnify-plus-outline"></i></a>
+                                        <a href="PedidoDetalle/${n.id}" class="btn btn-sm btn-icon datatable_detail me-2"><i class="mdi mdi-magnify-plus-outline fs-2"></i></a>
+                                        <a href="javascript:void(0);" class="btn btn-sm btn-icon btnTimeLine"><i class="mdi mdi-timeline-text-outline fs-2"></i></a>
                                     </div>`;
                         },
                     },
@@ -590,65 +611,12 @@ $(function () {
             });
     });
 
-    $("#offcanvasOrder").on("hidden.bs.offcanvas", function () {
-        f.reset();
-        fv.resetForm(true);
-    });
+    e.on("click", ".btnTimeLine", function () {
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
 
-    const f = document.getElementById("addNewOrderForm"),
-        urlMap = {
-            "Agregar Pedido": "insertOrder",
-            "Editar Pedido": "updateOrder",
-        };
-
-    const fv = FormValidation.formValidation(f, {
-        fields: {
-            name: {
-                validators: {
-                    notEmpty: {
-                        message: "Obligatorio ingresar el nombre del pedido",
-                    },
-                },
-            },
-            date: {
-                validators: {
-                    notEmpty: {
-                        message: "Obligatorio seleccionar la fecha del pedido",
-                    },
-                },
-            },
-        },
-        plugins: {
-            trigger: new FormValidation.plugins.Trigger(),
-            bootstrap5: new FormValidation.plugins.Bootstrap5({
-                eleValidClass: "is-valid",
-                rowSelector: function (t, e) {
-                    return ".mb-4";
-                },
-            }),
-            submitButton: new FormValidation.plugins.SubmitButton(),
-            autoFocus: new FormValidation.plugins.AutoFocus(),
-        },
-    });
-
-    fv.on("core.form.valid", function () {
-        const method = $("#offcanvasTitle").text();
-        sendDataServe(urlMap[method]);
-    });
-
-    function sendDataServe(url) {
-        const submitBtn = document.querySelector(".data-submit");
-
-        // Cambiar el estilo del botón y obtener la función de restablecimiento
-        const resetBtn = setLoadingState(submitBtn);
-
-        const formData = new FormData(f);
-
-        formData.append("_token", $('meta[name="csrf-token"]').attr("content"));
-
-        fetch(url, {
-            method: "POST",
-            body: formData,
+        fetch(`${urlHistory}?order_id=${rowData.id}`, {
+            method: "GET",
         })
             .then((response) => {
                 if (!response.ok) {
@@ -659,38 +627,65 @@ $(function () {
                 return response.json();
             })
             .then((data) => {
-                s.DataTable().ajax.reload();
-                Toast.fire({
-                    icon: data.icon,
-                    title: data.message,
+                $("#timeline").empty();
+
+                data.forEach((event, index) => {
+                    const productInfo = event.product
+                        ? `<p>Producto: ${event.product.description}</p>`
+                        : "";
+
+                    const direction =
+                        index % 2 === 0 ? "fade-left" : "fade-right"; // Alterna entre izquierda y derecha
+                    const iconClass =
+                        eventIcons[event.event_type] || "mdi-alert-circle"; // Usa un icono por defecto si no se encuentra
+                    const indicatorColor =
+                        eventColors[event.event_type] ||
+                        "timeline-indicator-secondary"; // Color por defecto
+
+                    const listItem = document.createElement("li");
+                    listItem.classList.add("timeline-item");
+                    listItem.setAttribute("data-aos", direction);
+
+                    listItem.innerHTML = `
+                        <span class="timeline-indicator ${indicatorColor}" data-aos="zoom-in" data-aos-delay="200">
+                            <i class="mdi ${iconClass}"></i>
+                        </span>
+                        <div class="timeline-event card p-0">
+                            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                                <h6 class="card-title mb-0">${event.event_text
+                                    .replace("_", " ")
+                                    .toUpperCase()}</h6>
+                                <div class="meta">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                             ${productInfo}
+                                <p>${event.reason}</p>
+                                <p>Fecha: ${new Date(
+                                    event.created_at
+                                ).toLocaleDateString()}</p>
+                            </div>
+                            <div class="timeline-event-time">${new Date(
+                                event.created_at
+                            ).toLocaleDateString()}</div>
+                        </div>
+                    `;
+
+                    timeline.appendChild(listItem);
                 });
-                $("#offcanvasOrder").offcanvas("hide");
             })
             .catch((error) => {
                 console.error("Error:", error.message);
             })
-            .finally(() => {
-                resetBtn();
-            });
-    }
+            .finally(() => {});
 
-    // Función para cambiar el estilo del botón durante la carga y deshabilitarlo
-    function setLoadingState(btnElement) {
-        // Guardar el estado original del botón
-        const originalContent = btnElement.innerHTML;
-        const originalDisabled = btnElement.disabled;
+        $("#timeLineModal").modal("show");
+    });
 
-        // Cambiar el contenido del botón a un spinner y "Loading..."
-        btnElement.innerHTML =
-            '<span class="spinner-border me-1" role="status" aria-hidden="true"></span>Cargando ...';
-        btnElement.disabled = true;
-
-        // Devolver la función para restaurar el contenido original del botón y habilitarlo nuevamente
-        return function resetBtn() {
-            btnElement.innerHTML = originalContent;
-            btnElement.disabled = originalDisabled;
-        };
-    }
+    $("#offcanvasOrder").on("hidden.bs.offcanvas", function () {
+        f.reset();
+        fv.resetForm(true);
+    });
 
     function formatDate(date) {
         const year = date.getFullYear();

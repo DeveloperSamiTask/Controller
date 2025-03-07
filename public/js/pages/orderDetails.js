@@ -13,8 +13,7 @@ $(function () {
     ).headingColor;
 
     var t = $(".datatables-order-details"),
-        m = $(".select2"),
-        userInput = document.getElementById("userId");
+        m = $(".select2");
 
     var oneMonthAgo = new Date();
 
@@ -212,15 +211,16 @@ $(function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
-        if (userId != rowData.user_id) {
+        if (userId != rowData.user) {
             Toast.fire({
-                icon: 'warning',
-                title: 'No tienes permisos para editar este registro',
+                icon: "warning",
+                title: "No tienes permisos para editar este registro",
             });
             return false;
         }
-        
+
         $("#product_modal").val(rowData.id);
+        $("#measure_modal").val(rowData.measure);
         $("#quantity_modal").val(rowData.quantity);
 
         $("#modalQuantity").modal("show");
@@ -246,7 +246,14 @@ $(function () {
     d.on("click", ".datatable_delete", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
-        console.log(rowData);
+
+        if (userId != rowData.user) {
+            Toast.fire({
+                icon: "warning",
+                title: "No tienes permisos para editar este registro",
+            });
+            return false;
+        }
 
         Swal.fire({
             title: "¿Estás seguro?",
@@ -407,7 +414,10 @@ $(function () {
                 $("#modalQuantity").modal("hide");
             })
             .catch((error) => {
-                console.error("Error:", error.message);
+                Toast.fire({
+                    icon: error.icon,
+                    title: error.message,
+                });
             })
             .finally(() => {
                 $.unblockUI();

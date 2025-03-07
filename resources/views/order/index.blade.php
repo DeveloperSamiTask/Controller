@@ -41,6 +41,24 @@
             </div>
         </div>
     </div>
+
+
+    <!-- Add New Address Modal -->
+    <div class="modal fade" id="timeLineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-simple">
+            <div class="modal-content p-3 p-md-5" style="height: 800px;">
+                <div class="modal-body overflow-hidden" id="vertical-scrollbar">
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="timeline timeline-center mt-5" id="timeline">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/ Add New Address Modal -->
 @endsection
 
 @section('styles')
@@ -51,4 +69,7 @@
 @section('scripts')
     <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
     <script src="{{ asset('js/pages/order.js') }}"></script>
+    <script>
+        const urlHistory = "{{ route('order.history') }}";
+    </script>
 @endsection

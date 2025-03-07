@@ -21,44 +21,60 @@
                         <div class="col-8 d-flex flex-column">
                             <input type="hidden" id="orderId" value="{{ $order ? $order->id : null }}">
                             <input type="hidden" id="userId" value="{{ $order ? $order->user_id : null }}">
-
                             @if ($order && $order->id)
-                                <div class="mt-4 mb-2">
-                                    <h5 class="d-inline">Codigo del pedido: </h5>
-                                    <p class="d-inline">{{ $order->code }}</p>
-                                </div>
-                                <div class="mt-4 mb-2">
-                                    <h5 class="d-inline">Modulo - Kiosko: </h5>
-                                    <p class="d-inline">{{ $order->module->name }} - {{ $order->kiosk->name }}</p>
-                                </div>
-                                <div class="mt-4 mb-4">
-                                    <h5 class="d-inline">Fecha: </h5>
-                                    <p class="d-inline">{{ \Carbon\Carbon::parse($order->date)->translatedFormat('j F Y') }}
-                                    </p>
+                                <div class="card-body">
+                                    <div class="mt-3 mb-2">
+                                        <h5 class="d-inline">Código del Pedido:</h5>
+                                        <p class="d-inline">{{ $order->code }}</p>
+                                    </div>
+
+                                    <div class="mt-3 mb-2">
+                                        <h5 class="d-inline">Módulo - Kiosko:</h5>
+                                        <p class="d-inline">{{ $order->module->name }} - {{ $order->kiosk->name }}</p>
+                                    </div>
+
+                                    <div class="mt-3 mb-3">
+                                        <h5 class="d-inline">Fecha:</h5>
+                                        <p class="d-inline">
+                                            {{ \Carbon\Carbon::parse($order->date)->translatedFormat('j F Y') }}
+                                        </p>
+                                    </div>
+
+                                    <!-- Botón dinámico según estado -->
+                                    <div class="position-absolute bottom-0 end-0 m-3" id="statusButtonContainer">
+                                        <!-- El botón se insertará aquí dinámicamente -->
+                                    </div>
                                 </div>
                             @else
-                                <div class="card-body  ps-sm-0">
+                                <div class="card-body">
+                                    <!-- Código de Pedido (Oculto por defecto) -->
                                     <div class="divOrderCode form-floating form-floating-outline mt-3 mb-4"
                                         style="display: none">
                                         <input type="text" class="form-control" id="orderCode" disabled>
-                                        <label for="orderCode">Codigo del pedido</label>
+                                        <label for="orderCode">Código del Pedido</label>
                                     </div>
+
+                                    <!-- Selección de Módulo -->
                                     <div class="form-floating form-floating-outline mb-4">
                                         <select id="module" name="module" class="select2 form-select">
-                                            <option value="">Seleccionar modulo</option>
+                                            <option value="">Seleccionar módulo</option>
                                             @foreach ($modules as $module)
                                                 <option value="{{ $module->id }}">{{ $module->name }}</option>
                                             @endforeach
                                         </select>
-                                        <label for="module">Modulo</label>
+                                        <label for="module">Módulo</label>
                                     </div>
+
                                     <div class="row">
+                                        <!-- Selección de Kiosko -->
                                         <div class="col-8">
                                             <div class="form-floating form-floating-outline mb-4">
                                                 <select id="kiosk" name="kiosk" class="select2 form-select"></select>
                                                 <label for="kiosk">Kiosko</label>
                                             </div>
                                         </div>
+
+                                        <!-- Fecha de Orden -->
                                         <div class="col-4">
                                             <div class="form-floating form-floating-outline">
                                                 <input type="text" class="form-control" placeholder="YYYY-MM-DD"
@@ -136,6 +152,7 @@
 
                         <form id="formQuantity" class="row g-3">
                             <input type="hidden" id="product_modal" name="product_modal">
+                            <input type="hidden" id="measure_modal" name="measure_modal">
                             <div class="form-floating form-floating-outline mb-4">
                                 <div class="input-group input-group-merge">
                                     <span class="input-group-text"><i class="mdi mdi-counter fs-3"></i></span>
@@ -174,10 +191,94 @@
     <script>
         const urlOrderDetails = "{{ route('details.show') }}";
         const urlQuantity = "{{ route('details.quantity') }}";
+        const urlStatus = "{{ route('details.status') }}";
         const urlDelete = "{{ route('details.destroy', ':id') }}";
         const dataOrder = @json($order ?? null);
         const role = @json(auth()->user()->rol);
         const userId = @json(auth()->user()->id);
+
+        let status = parseInt(@json($order->status ?? 0));
+
+        let buttonContainer = document.getElementById("statusButtonContainer");
+
+        let buttons = {
+            0: [{
+                    text: "Aprobar Pedido",
+                    class: "btn btn-primary",
+                    icon: "mdi mdi-clipboard-check",
+                    action: 1
+                },
+                {
+                    text: "Cancelar Pedido",
+                    class: "btn btn-danger",
+                    icon: "mdi mdi-close-circle",
+                    action: 3
+                }
+            ],
+            1: [{
+                    text: "Pedido Entregado",
+                    class: "btn btn-success",
+                    icon: "mdi mdi-check-circle",
+                    action: 2
+                },
+                {
+                    text: "Cancelar Pedido",
+                    class: "btn btn-warning",
+                    icon: "mdi mdi-close-circle",
+                    action: 3
+                }
+            ],
+            2: [],
+            3: []
+        };
+
+        if (buttons[status].length > 0) {
+            buttons[status].forEach(btn => {
+                let button =
+                    `<button class="${btn.class} ms-2" onclick="changeStatus(${btn.action})"><i class="${btn.icon}"></i>&nbsp; ${btn.text}</button>`;
+                buttonContainer.innerHTML += button;
+            });
+        }
+
+        function changeStatus(newStatus) {
+            let orderId = document.getElementById("orderId").value;
+            fetch(urlStatus, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        orderId: orderId,
+                        status: newStatus
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    Toast.fire({
+                        icon: data.icon,
+                        title: data.message,
+                    });
+                })
+                .catch(error => {
+                    Toast.fire({
+                        icon: data.icon,
+                        title: data.message,
+                    });
+                });
+        }
+
+        const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            },
+        });
     </script>
 
     <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
