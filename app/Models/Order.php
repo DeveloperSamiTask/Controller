@@ -30,26 +30,39 @@ class Order extends Model
         return $this->hasMany(OrderDetails::class);
     }
 
-    public static function show()
+    public static function show($startDate, $endDate)
     {
-        $orders = self::all();
+        $role = auth()->user()->rol;
 
-        $data = [];
+        // Definir filtros por rol
+        $statusFilters = [
+            'Administrador' => null,  // Puede ver todo
+            'Supervisor'    => null,  // Puede ver todo
+            'Controller'    => null,  // No está definido qué ve, así que lo dejamos igual
+            'Almacen'       => ['!=', 0]  // Solo ve Pendientes,  Atendidos y cancelados
+        ];
 
-        foreach ($orders as $row) {
-            $data[] = [
-                'id' => $row->id,
-                'code' => $row->code,
-                'module' => optional($row->module)->name,
-                'module_id' => $row->module_id,
-                'kiosk' => optional($row->kiosk)->name,
-                'kiosk_id' => $row->kiosk_id,
-                'date' => Carbon::parse($row->date)->format('d-M-Y'),
-                'status' => $row->status,
-            ];
+        // Base query
+        $query = self::whereBetween('created_at', [$startDate, $endDate]);
+
+        // Aplicar filtro de estado si corresponde
+        if (isset($statusFilters[$role]) && is_array($statusFilters[$role])) {
+            [$operator, $value] = $statusFilters[$role];
+            $query->where('status', $operator ,$value);
         }
 
-        return $data;
+        // Obtener y formatear los datos
+        return $query->get()->map(fn($row) => [
+            'id'        => $row->id,
+            'code'      => $row->code,
+            'module'    => optional($row->module)->name,
+            'module_id' => $row->module_id,
+            'kiosk'     => optional($row->kiosk)->name,
+            'kiosk_id'  => $row->kiosk_id,
+            'date'      => $row->created_at->format('d-M-Y'),
+            'status'    => $row->status,
+        ]);
     }
 
+    
 }

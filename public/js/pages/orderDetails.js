@@ -14,6 +14,62 @@ $(function () {
 
     var t = $(".datatables-order-details"),
         m = $(".select2");
+
+    var oneMonthAgo = new Date();
+
+    var startDate = formatDate(oneMonthAgo);
+
+    $("#flatpickr-date").flatpickr({
+        dateFormat: "Y-m-d",
+        defaultDate: [startDate],
+        locale: {
+            firstDayOfWeek: 1,
+            rangeSeparator: " Hasta ",
+            weekdays: {
+                shorthand: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
+                longhand: [
+                    "Domingo",
+                    "Lunes",
+                    "Martes",
+                    "Miércoles",
+                    "Jueves",
+                    "Viernes",
+                    "Sábado",
+                ],
+            },
+            months: {
+                shorthand: [
+                    "Ene",
+                    "Feb",
+                    "Mar",
+                    "Abr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Ago",
+                    "Sep",
+                    "Оct",
+                    "Nov",
+                    "Dic",
+                ],
+                longhand: [
+                    "Enero",
+                    "Febrero",
+                    "Marzo",
+                    "Abril",
+                    "Mayo",
+                    "Junio",
+                    "Julio",
+                    "Agosto",
+                    "Septiembre",
+                    "Octubre",
+                    "Noviembre",
+                    "Diciembre",
+                ],
+            },
+        },
+    });
+
     m.length &&
         m.each(function () {
             var sm = $(this);
@@ -41,6 +97,7 @@ $(function () {
                     { data: "id" },
                     { data: "product" },
                     { data: "quantity" },
+                    { data: "measure" },
                     { data: "" },
                 ],
                 columnDefs: [
@@ -59,7 +116,7 @@ $(function () {
                         targets: 2,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
-                            return `<span class="h6 ps-0">${t}</span>`;
+                            return `<a href="javascript:void(0)" class="datatable_quantity"><span class="text-bold">${t}</span></a>`;
                         },
                     },
                     {
@@ -69,13 +126,10 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            const buttons = '';
-                            if(!dataOrder){
-                                buttons = `<div class="d-flex align-items-sm-center justify-content-sm-center">
-                                    <button class="btn btn-sm btn-icon datatable_edit"><i class="mdi mdi-pencil-outline"></i></button>
+                            let buttons = "";
+                            buttons = `<div class="d-flex align-items-sm-center justify-content-sm-center">
                                     <button class="btn btn-sm btn-icon datatable_delete"><i class="mdi mdi-trash-can-outline"></i></button>
                                 </div>`;
-                            }
                             return buttons;
                         },
                     },
@@ -153,6 +207,28 @@ $(function () {
         $(".data-submit").text("Agregar");
     });
 
+    d.on("click", ".datatable_quantity", function () {
+        let row = $(this).closest("tr");
+        let rowData = $(this).closest("table").DataTable().row(row).data();
+
+        if (userId != rowData.user) {
+            Toast.fire({
+                icon: "warning",
+                title: "No tienes permisos para editar este registro",
+            });
+            return false;
+        }
+
+        $("#product_modal").val(rowData.id);
+        $("#measure_modal").val(rowData.measure);
+        $("#quantity_modal").val(rowData.quantity);
+
+        $("#modalQuantity").modal("show");
+
+        setTimeout(() => {
+            $("#quantity_modal").focus();
+        }, 500);
+    });
     d.on("click", ".datatable_edit", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
@@ -170,7 +246,14 @@ $(function () {
     d.on("click", ".datatable_delete", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
-        console.log(rowData );
+
+        if (userId != rowData.user) {
+            Toast.fire({
+                icon: "warning",
+                title: "No tienes permisos para editar este registro",
+            });
+            return false;
+        }
 
         Swal.fire({
             title: "¿Estás seguro?",
@@ -178,9 +261,10 @@ $(function () {
             icon: "warning",
             showCancelButton: true,
             confirmButtonText: "Si, eliminar",
+            cancelButtonText: "No, cancelar",
             customClass: {
-              confirmButton: "btn btn-primary me-3 waves-effect waves-light",
-              cancelButton: "btn btn-outline-secondary waves-effect",
+                confirmButton: "btn btn-primary me-3 waves-effect waves-light",
+                cancelButton: "btn btn-outline-secondary waves-effect",
             },
             buttonsStyling: false,
         }).then((willDelete) => {
@@ -188,8 +272,10 @@ $(function () {
                 // `isConfirmed` es la propiedad correcta para verificar la confirmación
                 blockUI();
 
+                let deleteUrl = urlDelete.replace(":id", rowData.id);
+
                 $.ajax({
-                    url: "deleteDetalle/" + rowData.id,
+                    url: deleteUrl,
                     type: "POST",
                     headers: {
                         "X-CSRF-TOKEN": csrfToken,
@@ -212,7 +298,6 @@ $(function () {
                 Swal.close();
             }
         });
-
     });
 
     $("#orderId").change(function () {
@@ -227,7 +312,7 @@ $(function () {
     $("#kiosk").change(function () {
         var kiosk = $(this).val();
         selectKiosk(kiosk);
-        $('.add-new').removeClass('disabled').prop('disabled', false);
+        $(".add-new").removeClass("disabled").prop("disabled", false);
     });
 
     $("#offcanvasOrderDetails").on("hidden.bs.offcanvas", function () {
@@ -238,8 +323,8 @@ $(function () {
 
     const f = document.getElementById("addNewOrderDetailsForm"),
         urlMap = {
-            "Agregar Producto": 'insertOrder',
-            "Editar Producto": 'updateDetalle',
+            "Agregar Producto": "insertOrder",
+            "Editar Producto": "updateDetalle",
         };
 
     const fv = FormValidation.formValidation(f, {
@@ -277,6 +362,68 @@ $(function () {
         sendDataServe(urlMap[method]);
     });
 
+    const fq = document.getElementById("formQuantity");
+
+    const fvq = FormValidation.formValidation(fq, {
+        fields: {
+            quantity_modal: {
+                validators: {
+                    notEmpty: {
+                        message: "Obligatorio ingresar la cantidad a pedir",
+                    },
+                },
+            },
+        },
+        plugins: {
+            trigger: new FormValidation.plugins.Trigger(),
+            bootstrap5: new FormValidation.plugins.Bootstrap5({
+                eleValidClass: "is-valid",
+                rowSelector: function (t, e) {
+                    return ".mb-4";
+                },
+            }),
+            submitButton: new FormValidation.plugins.SubmitButton(),
+            autoFocus: new FormValidation.plugins.AutoFocus(),
+        },
+    });
+
+    fvq.on("core.form.valid", function () {
+        blockUI();
+
+        const formQ = new FormData(fq);
+        formQ.append("_token", $('meta[name="csrf-token"]').attr("content"));
+
+        fetch(urlQuantity, {
+            method: "POST",
+            body: formQ,
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(
+                        "Hubo un problema al procesar el formulario."
+                    );
+                }
+                return response.json();
+            })
+            .then((data) => {
+                t.DataTable().ajax.reload();
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+                $("#modalQuantity").modal("hide");
+            })
+            .catch((error) => {
+                Toast.fire({
+                    icon: error.icon,
+                    title: error.message,
+                });
+            })
+            .finally(() => {
+                $.unblockUI();
+            });
+    });
+
     function sendDataServe(url) {
         const submitBtn = document.querySelector(".data-submit");
 
@@ -286,11 +433,11 @@ $(function () {
         const formData = new FormData(f);
 
         formData.append("_token", $('meta[name="csrf-token"]').attr("content"));
-        formData.append('order_id', $("#orderId").val() || null);
-        formData.append('order_details_id', $("#orderDetailsId").val() || null);
-        formData.append('module_id', $('#module').val());
-        formData.append('kiosk_id', $('#kiosk').val());
-
+        formData.append("order_id", $("#orderId").val() || null);
+        formData.append("order_details_id", $("#orderDetailsId").val() || null);
+        formData.append("module_id", $("#module").val());
+        formData.append("kiosk_id", $("#kiosk").val());
+        formData.append("date", $("#flatpickr-date").val());
 
         fetch(url, {
             method: "POST",
@@ -305,15 +452,15 @@ $(function () {
                 return response.json();
             })
             .then((data) => {
-                if($("#offcanvasTitle").text() != 'Editar Producto'){
+                if ($("#offcanvasTitle").text() != "Editar Producto") {
                     resetForm();
                 }
-                $('#orderId').val(data.orderId);
-                $('#orderCode').val(data.orderCode);
-                $('.divOrderCode').show();
-                $('#module').addClass('disabled').prop('disabled', true);
-                $('#kiosk').addClass('disabled').prop('disabled', true);
-                $('.add-new').removeClass('disabled').prop('disabled', false);
+                $("#orderId").val(data.orderId);
+                $("#orderCode").val(data.orderCode);
+                $(".divOrderCode").show();
+                $("#module").addClass("disabled").prop("disabled", true);
+                $("#kiosk").addClass("disabled").prop("disabled", true);
+                $(".add-new").removeClass("disabled").prop("disabled", false);
                 t.DataTable().ajax.reload();
                 Toast.fire({
                     icon: data.icon,
@@ -421,7 +568,7 @@ $(function () {
     function resetForm() {
         f.reset();
         fv.resetForm(true);
-        $("#product_id").val(null).trigger("change");;
+        $("#product_id").val(null).trigger("change");
     }
 
     function blockUI() {
@@ -431,6 +578,18 @@ $(function () {
             css: { backgroundColor: "transparent", border: "0" },
             overlayCSS: { opacity: 0.5 },
         });
+    }
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0"); // Meses comienzan desde 0
+        const day = String(date.getDate()).padStart(2, "0");
+        const hours = String(date.getHours()).padStart(2, "0");
+        const minutes = String(date.getMinutes()).padStart(2, "0");
+        const seconds = String(date.getSeconds()).padStart(2, "0");
+
+        // Retornar en formato deseado
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.000`;
     }
 
     const Toast = Swal.mixin({

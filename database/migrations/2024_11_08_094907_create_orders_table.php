@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('code')->nullable()->unique();
             $table->foreignId('module_id');
             $table->foreignId('kiosk_id');
+            $table->foreignId('user_id');
             $table->date('date')->nullable();
             $table->boolean('status');
             $table->timestamps();

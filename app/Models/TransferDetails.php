@@ -37,5 +37,4 @@ class TransferDetails extends Model
 
         return $data;
     }
-
 }

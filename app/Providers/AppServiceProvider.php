@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Count controller',
             ],
             [
-                'roles' => ['Administrador'],
+                'roles' => ['Administrador', 'Controller', 'Supervisor', 'Almacen'],
                 'icon' => 'mdi mdi-basket-plus-outline',
                 'text' => 'Pedidos',
                 'dataI18n' => 'Orders',
@@ -193,7 +193,7 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Kardex',
             ],
             [
-                'roles' => ['Administrador'],
+                'roles' => ['Administrador', 'Supervisor', 'Controller'],
                 'route' => 'reports.kiosks',
                 'icon' => 'mdi mdi-chart-bar-stacked',
                 'text' => 'Reporte general',

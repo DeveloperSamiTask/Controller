@@ -34,6 +34,8 @@ class OrderDetails extends Model
                 'product' => optional($row->product)->description,
                 'product_id' => $row->product_id,
                 'quantity' => $row->quantity,
+                'measure' => optional($row->product->measure)->name,
+                'user' => $row->user_id,
             ];
         }
 
