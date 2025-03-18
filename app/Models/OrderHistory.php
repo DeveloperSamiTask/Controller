@@ -54,7 +54,7 @@ class OrderHistory extends Model
 
     public static function show($id)
     {
-        return self::where('order_id', $id)
+        return self::with('supervisor')->where('order_id', $id)
             ->with('product')
             ->orderByDesc('id')
             ->get();

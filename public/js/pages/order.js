@@ -49,7 +49,7 @@ $(function () {
         order_received: "timeline-indicator-info", // Celeste
         order_authorized: "timeline-indicator-success", // Verde
         order_canceled: "timeline-indicator-danger", // Rojo
-        product_increased: "timeline-indicator-success", // Amarillo
+        product_increased: "timeline-indicator-warning", // Amarillo
         product_decreased: "timeline-indicator-danger", // Negro/Gris
     };
 
@@ -628,6 +628,7 @@ $(function () {
             })
             .then((data) => {
                 $("#timeline").empty();
+                console.log(data);
 
                 data.forEach((event, index) => {
                     const productInfo = event.product
@@ -664,6 +665,7 @@ $(function () {
                                 <p>Fecha: ${new Date(
                                     event.created_at
                                 ).toLocaleDateString()}</p>
+                                <p>Usuario: ${event.supervisor.name}</p>
                             </div>
                             <div class="timeline-event-time">${new Date(
                                 event.created_at
