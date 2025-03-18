@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Report palapa-cetico',
             ],
             [
-                'roles' => ['Administrador', 'Controller', 'Cajero'],
+                'roles' => ['Administrador', 'Supervisor', 'Controller','Cajero'],
                 'route' => 'reports.count',
                 'icon' => 'mdi mdi-counter',
                 'text' => 'Reporte Conteo Diario',

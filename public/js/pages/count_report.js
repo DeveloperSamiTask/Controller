@@ -66,6 +66,26 @@ $(function () {
                     .done((response) => {
                         const arr = response.data;
                         e.clear().rows.add(arr).draw();
+                        console.log(arr);
+
+                        // ACTUALIZAR EL SELECT DE FILTRO
+                        let selectFilter = $("#UserRole");
+                        selectFilter
+                            .empty()
+                            .append(
+                                '<option value=""> Seleccionar Kiosko </option>'
+                            );
+
+                        let uniqueValues = [
+                            ...new Set(arr.map((item) => item.kiosk)),
+                        ]; // Extrae valores únicos de la columna 4
+                        uniqueValues.sort().forEach((value) => {
+                            selectFilter.append(
+                                `<option value="${value}">${value}</option>`
+                            );
+                        });
+
+                        selectFilter.trigger("change"); // Forzar la actualización si hay un filtro activo
                     })
                     .fail(function (error) {
                         console.error("error:", error.responseText);
@@ -337,6 +357,44 @@ $(function () {
                         },
                     },
                 },
+                initComplete: function () {
+                    this.api()
+                        .columns(4)
+                        .every(function () {
+                            var t = this;
+
+                            var selectContainer = $(
+                                '<div class="form-floating form-floating-outline"></div>'
+                            );
+                            var selectElement = $(
+                                '<select id="UserRole" class="select2 form-select text-capitalize"><option value="">Seleccionar Kiosko</option></select>'
+                            );
+
+                            selectContainer
+                                .append(selectElement)
+                                .appendTo(".module_kiosk");
+
+                            selectElement.on("change", function () {
+                                var e = $.fn.dataTable.util.escapeRegex(
+                                    $(this).val()
+                                );
+                                t.search(e ? "^" + e + "$" : "", !0, !1).draw();
+                            });
+
+                            t.data()
+                                .unique()
+                                .sort()
+                                .each(function (e, t) {
+                                    selectElement.append(
+                                        '<option value="' +
+                                            e +
+                                            '">' +
+                                            e +
+                                            "</option>"
+                                    );
+                                });
+                        });
+                },
             })),
         setTimeout(() => {
             $(".dataTables_filter .form-control").removeClass(
@@ -368,7 +426,7 @@ $(function () {
         var startDate = flatpickr.selectedDates[0];
         var endDate = flatpickr.selectedDates[1];
 
-        startDate = startDate.toISOString(); // Convierte la fecha a formato ISO
+        startDate = startDate.toISOString();
         endDate = endDate.toISOString();
 
         $.ajax({
@@ -383,6 +441,20 @@ $(function () {
             .done((response) => {
                 const arr = response.data;
                 e.clear().rows.add(arr).draw();
+
+                let selectFilter = $("#UserRole");
+                selectFilter
+                    .empty()
+                    .append('<option value=""> Seleccionar Kiosko </option>');
+
+                let uniqueValues = [...new Set(arr.map((item) => item.kiosk))];
+                uniqueValues.sort().forEach((value) => {
+                    selectFilter.append(
+                        `<option value="${value}">${value}</option>`
+                    );
+                });
+
+                selectFilter.trigger("change");
             })
             .fail(function (error) {
                 console.error("error:", error.responseText);

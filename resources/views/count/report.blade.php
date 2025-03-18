@@ -18,9 +18,10 @@
                                         {{ $kiosk['name'] }}</option>
                                 @endforeach
                             </select>
-                            <label for="module"> Kiosko</label>
+                            <label for="module"> Modulo</label>
                         </div>
                     </div>
+                    <div class="col-md-3 module_kiosk"></div>
                     <div class="col-md-3">
                         <div class="form-floating form-floating-outline">
                             <div class="form-floating form-floating-outline">
