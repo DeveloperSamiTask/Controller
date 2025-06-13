@@ -116,6 +116,9 @@ $(function () {
                         targets: 2,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
+                            if (n.status == 2) {
+                                return `<span class="r text-bold">${t}</span>`;
+                            }
                             return `<a href="javascript:void(0)" class="datatable_quantity"><span class="text-bold">${t}</span></a>`;
                         },
                     },
@@ -211,7 +214,14 @@ $(function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
-        if (userId != rowData.user) {
+        // Verificamos si el usuario tiene un rol con permisos TOTALES (Supervisor/Administrador)
+        const hasFullAccess = role === "Supervisor" || role === "Administrador";
+
+        // Verificamos si el usuario tiene acceso al kiosko específico (si no tiene permisos totales)
+        const hasKioskAccess = kiosksAllowed.includes(kiosk.toString());
+
+        // Si NO tiene permisos totales Y NO tiene acceso al kiosko → BLOQUEAR
+        if (!hasFullAccess && !hasKioskAccess) {
             Toast.fire({
                 icon: "warning",
                 title: "No tienes permisos para editar este registro",
@@ -229,6 +239,7 @@ $(function () {
             $("#quantity_modal").focus();
         }, 500);
     });
+
     d.on("click", ".datatable_edit", function () {
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();

@@ -18,10 +18,10 @@ class CreateKardex
             $kiosk  = Kiosk::find($kiosk);
 
             $lastKardex = Kardex::where('kiosk_id', $kiosk->id)
-            ->where('product_id', $product)
-            ->where('module_id', $kiosk->module_id)
-            ->latest()  // Obtenemos el último registro
-            ->first();  // Solo el primero, es decir, el más reciente
+                ->where('product_id', $product)
+                ->where('module_id', $kiosk->module_id)
+                ->latest()  // Obtenemos el último registro
+                ->first();  // Solo el primero, es decir, el más reciente
 
             // Si no existe un registro anterior, asignamos 0 como cantidad anterior
             $ant_unit = $lastKardex ? $lastKardex->current_quantity : 0;
@@ -30,7 +30,9 @@ class CreateKardex
                 'CONTEO' => fn($quantity) => $quantity,
                 'INGRESO - ALMACEN' => fn($quantity) => $ant_unit + $quantity,
                 'INGRESO - TRASLADO' => fn($quantity) => $ant_unit + $quantity,
+                'INGRESO DIRECTO' => fn($quantity) => $ant_unit + $quantity,
                 'SALIDA - TRASLADO' => fn($quantity) => $ant_unit - $quantity,
+                'SALIDA DIRECTA' => fn($quantity) => $ant_unit - $quantity,
             ];
 
 

@@ -35,7 +35,8 @@
                                 <label for="origin_kiosk_id">Kiosko</label>
                             </div>
                             <div class="col-lg-4 col-md-6 col-sm-12 form-floating form-floating-outline">
-                                <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date" name="date">
+                                <input type="text" class="form-control" placeholder="DD-MM-YYYY" id="date"
+                                    name="date">
                                 <label for="date">Fecha conteo</label>
                             </div>
                         </div>
@@ -81,7 +82,8 @@
                         <div class="row h-100">
 
                             <div class="col-lg-4 col-md-4 col-sm-12 form-floating form-floating-outline mb-4">
-                                <select id="destination_module_id" name="destination_module_id" class="select2 form-select disabled">
+                                <select id="destination_module_id" name="destination_module_id"
+                                    class="select2 form-select disabled">
                                     <option value="">Seleccionar modulo</option>
                                     @foreach ($modules as $module)
                                         <option value="{{ $module->id }}">{{ $module->name }}</option>
@@ -90,11 +92,13 @@
                                 <label for="destination_module_id">Modulo</label>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 form-floating form-floating-outline mb-4">
-                                <select id="destination_kiosk_id" name="destination_kiosk_id" class="select2 form-select disabled"></select>
+                                <select id="destination_kiosk_id" name="destination_kiosk_id"
+                                    class="select2 form-select disabled"></select>
                                 <label for="destination_kiosk_id">Kiosko</label>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12">
-                                <button type="button" class="form-control btn btn-primary disabled data-transfer">Trasladar</button>
+                                <button type="button"
+                                    class="form-control btn btn-primary disabled data-transfer">Trasladar</button>
                             </div>
                         </div>
 
@@ -133,7 +137,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('vendor/libs/flatpickr/flatpickr.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/libs/flatpickr/flatpickr.css') }}">
 @endsection
 
 @section('scripts')

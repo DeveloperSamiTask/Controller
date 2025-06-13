@@ -25,9 +25,11 @@ class TransferDetailsController extends Controller
         return view('transferDetails.create', compact('title', 'modules'));
     }
 
-    public function store(Request $request)
+    public function formTransfer(Request $request)
     {
-        //
+        $title = 'Formulario de Transferencia';
+        $modules = Module::get(['id', 'name']);
+        return view('transferDetails.form', compact('title','modules'));
     }
 
     public function show(Request $request)

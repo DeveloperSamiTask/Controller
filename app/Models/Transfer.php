@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Transfer extends Model
 {
     use HasFactory;
-    protected $fillable = ['code', 'user_id', 'origin_module_id', 'origin_kiosk_id', 'destination_module_id', 'destination_kiosk_id', 'date', 'status'];
+    protected $fillable = ['code', 'user_id', 'origin_module_id', 'origin_kiosk_id', 'destination_module_id', 'destination_kiosk_id', 'date', 'status', 'type_movement'];
 
     protected $casts = [
         'date' => 'date',
@@ -72,5 +72,4 @@ class Transfer extends Model
 
         return $data;
     }
-
 }

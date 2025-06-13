@@ -160,6 +160,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('TrasladoDetalle/{transfer}', 'index')->name('transferDetails.index');
         Route::get('showTransferDetails', 'show')->name('transferDetails.show');
         Route::get('TrasladoNuevo', 'create')->name('transferDetails.create');
+        Route::get('FormularioTraslado', 'formTransfer');
         // Route::post('insertTransferDetails', 'store');
     });
 
@@ -212,3 +213,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 });
 
 require __DIR__ . '/auth.php';
+
+Route::get('/ver-session', function () {
+    return response()->json([
+        'session' => auth()->user(),
+        'session_data' => session()->all(),
+        'session_id'   => session()->getId(),
+        'cookie'       => request()->cookie('laravel_session'), // Nombre de la cookie de sesión
+    ]);
+});

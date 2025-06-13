@@ -12,13 +12,13 @@
             <div class="col-xl-12 col-lg-12 col-md-6">
                 <div class="card h-100">
                     <div class="row h-100">
-                        <div class="col-4">
+                        <div class="col-4 d-none d-md-block">
                             <div class="d-flex align-items-end h-100 justify-content-center">
                                 <img src="{{ asset('img/illustrations/misc-coming-soon-illustration.png') }}"
                                     class="img-fluid" alt="Image" width="80" />
                             </div>
                         </div>
-                        <div class="col-8 d-flex flex-column">
+                        <div class="col-12 col-md-8 d-flex flex-column">
                             <input type="hidden" id="orderId" value="{{ $order ? $order->id : null }}">
                             <input type="hidden" id="userId" value="{{ $order ? $order->user_id : null }}">
                             @if ($order && $order->id)
@@ -135,7 +135,8 @@
                         <label for="quantity">Cantidad</label>
                     </div>
                     <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
-                    <button type="reset" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Cancel</button>
+                    <button type="reset" class="btn btn-outline-secondary"
+                        data-bs-dismiss="offcanvas">Cancelar</button>
                 </form>
             </div>
         </div>
@@ -196,6 +197,10 @@
         const dataOrder = @json($order ?? null);
         const role = @json(auth()->user()->rol);
         const userId = @json(auth()->user()->id);
+        const kiosksAllowed = "{{ auth()->user()->kiosks_allowed }}".split(',');
+        console.log(kiosksAllowed);
+
+        const kiosk = @json($order->kiosk_id);
 
         let status = parseInt(@json($order->status ?? 0));
 
@@ -259,6 +264,7 @@
                         icon: data.icon,
                         title: data.message,
                     });
+                    location.reload();
                 })
                 .catch(error => {
                     Toast.fire({
