@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Transfer extends Model
 {
     use HasFactory;
-    protected $fillable = ['code', 'user_id', 'origin_module_id', 'origin_kiosk_id', 'destination_module_id', 'destination_kiosk_id', 'date', 'status', 'type_movement'];
+    protected $fillable = ['code', 'user_id', 'origin_module_id', 'origin_kiosk_id', 'destination_module_id', 'destination_kiosk_id', 'date', 'status', 'type_movement', 'movement_detail'];
 
     protected $casts = [
         'date' => 'date',
@@ -45,6 +45,15 @@ class Transfer extends Model
         return $this->hasMany(TransferDetails::class);
     }
 
+    public function movement_c()
+    {
+        return $this->belongsTo(MovementCategory::class, 'type_movement');
+    }
+
+    public function movement_t(){
+        return $this->belongsTo(MovementType::class, 'movement_detail');
+    }
+
     public static function show()
     {
         $transfers = self::all();
@@ -55,8 +64,9 @@ class Transfer extends Model
             $data[] = [
                 'id' => $row->id,
                 'code' => $row->code,
-                'user' => 1,
+                'user' => optional($row->user)->name,
                 'user_id' => $row->user_id,
+                'movement_c' => $row->movement_c->name,
                 'originModule' => optional($row->originModule)->name,
                 'origin_module_id' => $row->origin_module_id,
                 'originKiosk' => optional($row->originKiosk)->name,
@@ -66,6 +76,7 @@ class Transfer extends Model
                 'destinationKiosk' => optional($row->destinationKiosk)->name,
                 'destination_kiosk_id' => $row->destination_kiosk_id,
                 'date' => Carbon::parse($row->date)->format('d-M-Y'),
+                'created' => Carbon::parse($row->created_at)->format('d-M-Y H:i'),
                 'status' => $row->status,
             ];
         }

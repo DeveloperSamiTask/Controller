@@ -19,9 +19,11 @@
                             <th></th>
                             <th>Codigo</th>
                             <th>Usuario</th>
+                            <th>Tipo de Movimiento</th>
                             <th>Kiosko de origen</th>
                             <th>Kiosko de destino</th>
-                            <th>Fecha</th>
+                            <th>Fecha Movimiento</th>
+                            <th>Fecha Emision</th>
                             <th>Estado</th>
                             <th></th>
                         </tr>

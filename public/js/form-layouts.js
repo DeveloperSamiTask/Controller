@@ -233,9 +233,29 @@
         });
 
         $("#origin_kiosk_id").change(function () {
-            var origin_kiosk = $(this).val();
-            selectKioskOrigin(origin_kiosk);
+            const origin = $(this).val();
+            const destination = $("#destination_kiosk_id").val();
+            const type = $(
+                "input[name='customDeliveryRadioIcon']:checked"
+            ).val();
+
+            selectKioskProducts(origin, destination, type);
             $(".add-new").removeClass("disabled").prop("disabled", false);
+        });
+
+        // Cuando cambia el kiosko de destino
+        $("#destination_kiosk_id").change(function () {
+            console.log("click");
+
+            const origin = $("#origin_kiosk_id").val();
+            const destination = $(this).val();
+            const type = $(
+                "input[name='customDeliveryRadioIcon']:checked"
+            ).val();
+
+            selectKioskProducts(origin, destination, type);
+            $(".add-new").removeClass("disabled").prop("disabled", false);
+            
         });
 
         // Ejecutar al cargar
@@ -263,10 +283,10 @@
                 $("#btn-transfer").text("Realizar Traslado");
             } else if (value === "2") {
                 // Ingreso Directo
-                showElement("#content_origin");
-                hideElement("#content_destiny");
+                hideElement("#content_origin");
+                showElement("#content_destiny");
 
-                $("#title_origin").text("3. Kiosko Destino");
+                $("#title_destiny").text("3. Kiosko Destino");
                 $("#btn-transfer").text("Realizar Ingreso Directo");
             } else if (value === "3") {
                 // Salida Directo
@@ -347,10 +367,6 @@
         $("#destination_module_id").change(function () {
             var destination_module = $(this).val();
             selectModuleDestination(destination_module);
-        });
-
-        $("#destination_kiosk_id").change(function () {
-            $(".btn-transfer").removeClass("disabled").prop("disabled", false);
         });
 
         $("#product_id").change(function () {
@@ -583,32 +599,43 @@
                 });
         }
 
-        function selectKioskOrigin(kiosk, code) {
+        function selectKioskProducts(
+            originId,
+            destinationId = null,
+            movementType
+        ) {
             blockUI();
             $.ajax({
-                url: "selectKiosk",
+                url: "getKioskProducts",
                 method: "POST",
-                data: { kiosk_id: kiosk },
+                data: {
+                    origin_id: originId,
+                    destination_id: destinationId,
+                    movement_type: movementType,
+                },
             })
                 .done((data) => {
-                    $("#product_id").empty();
-                    $("#product_id").append(
-                        $("<option>", {
-                            value: "",
-                            text: "Seleccionar productos",
-                        })
-                    );
+                    $("#product_id")
+                        .empty()
+                        .append(
+                            $("<option>", {
+                                value: "",
+                                text: "Seleccionar productos",
+                            })
+                        );
 
-                    $.each(data.data, function (index, group) {
+                    $.each(data.data, function (index, product) {
                         $("#product_id").append(
                             $("<option>", {
-                                value: group.id,
-                                text: group.product,
-                                "data-name": group.product,
-                                "data-unit": group.measure,
+                                value: product.id,
+                                text: product.product,
+                                "data-name": product.product,
+                                "data-unit": product.measure,
                             })
                         );
                     });
+
+                    console.log(data);
                 })
                 .fail((error) => {
                     console.log(error.responseText);

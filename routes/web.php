@@ -77,7 +77,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('insertKiosk', 'store');
         Route::post('updateKiosk', 'update');
         Route::post('selectKiosk', 'select');
+        Route::post('selectKiosk', 'select');
         Route::post('deleteKiosk/{kiosk}', 'destroy');
+        Route::post('getKioskProducts', 'getKioskProducts');
     });
 
     Route::controller(ModuleController::class)->group(function () {
@@ -159,8 +161,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::controller(TransferDetailsController::class)->group(function () {
         Route::get('TrasladoDetalle/{transfer}', 'index')->name('transferDetails.index');
         Route::get('showTransferDetails', 'show')->name('transferDetails.show');
-        Route::get('TrasladoNuevo', 'create')->name('transferDetails.create');
-        Route::get('FormularioTraslado', 'formTransfer');
+        Route::get('TrasladoNuevo', 'create');
+        Route::get('FormularioTraslado', 'formTransfer')->name('transferDetails.create');
         // Route::post('insertTransferDetails', 'store');
     });
 

@@ -34,8 +34,8 @@ class TransferController extends Controller
             'status' => true,
             'origin_module_id' => $type !== 2 ? $request->originModule : null,
             'origin_kiosk_id' => $type !== 2 ? $request->originKiosk : null,
-            'destination_module_id' => $type !== 3 ? $request->originModule : null,
-            'destination_kiosk_id' => $type !== 3 ? $request->originKiosk : null,
+            'destination_module_id' => $type !== 3 ? $request->destinationModule : null,
+            'destination_kiosk_id' => $type !== 3 ? $request->destinationKiosk : null,
         ]);
 
         // Generar código único
