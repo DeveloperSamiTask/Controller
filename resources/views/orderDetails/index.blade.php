@@ -22,7 +22,7 @@
                             <input type="hidden" id="orderId" value="{{ $order ? $order->id : null }}">
                             <input type="hidden" id="userId" value="{{ $order ? $order->user_id : null }}">
                             @if ($order && $order->id)
-                                <div class="card-body">
+                                <div class="card-body position-relative">
                                     <div class="mt-3 mb-2">
                                         <h5 class="d-inline">Código del Pedido:</h5>
                                         <p class="d-inline">{{ $order->code }}</p>
@@ -41,7 +41,7 @@
                                     </div>
 
                                     <!-- Botón dinámico según estado -->
-                                    <div class="position-absolute bottom-0 end-0 m-3" id="statusButtonContainer">
+                                    <div class="d-flex flex-wrap justify-content-end gap-2 mt-3" id="statusButtonContainer">
                                         <!-- El botón se insertará aquí dinámicamente -->
                                     </div>
                                 </div>
@@ -67,7 +67,7 @@
 
                                     <div class="row">
                                         <!-- Selección de Kiosko -->
-                                        <div class="col-8">
+                                        <div class="col-lg-8 col-sm-6">
                                             <div class="form-floating form-floating-outline mb-4">
                                                 <select id="kiosk" name="kiosk" class="select2 form-select"></select>
                                                 <label for="kiosk">Kiosko</label>
@@ -75,7 +75,7 @@
                                         </div>
 
                                         <!-- Fecha de Orden -->
-                                        <div class="col-4">
+                                        <div class="col-lg-4 col-sm-6">
                                             <div class="form-floating form-floating-outline">
                                                 <input type="text" class="form-control" placeholder="YYYY-MM-DD"
                                                     id="flatpickr-date" name="flatpickr-date">
@@ -220,14 +220,12 @@
                     action: 3
                 }
             ],
-            1: [
-                {
-                    text: "Cancelar Pedido",
-                    class: "btn btn-warning",
-                    icon: "mdi mdi-close-circle",
-                    action: 3
-                }
-            ],
+            1: [{
+                text: "Cancelar Pedido",
+                class: "btn btn-warning",
+                icon: "mdi mdi-close-circle",
+                action: 3
+            }],
             2: [],
             3: []
         };
