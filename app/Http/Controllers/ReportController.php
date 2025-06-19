@@ -33,7 +33,7 @@ class ReportController extends Controller
         return response()->json(['data' => $kardex]);
     }
 
-    public function kiosks()
+    public function     kiosks()
     {
         $title = 'Kioskos';
         $modules = Module::get(['id', 'name']);
@@ -45,13 +45,13 @@ class ReportController extends Controller
         $module = Module::find($request->module);
         $data = [];
 
-        if($module){
+        if ($module) {
             $date = Carbon::parse($request->date)->format('Y-m-d');
             $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
             $kiosks = Kiosk::where('module_id', $module->id)
-                        ->with(['products' => function($query) {
-                            $query->wherePivot('status', 1);
-                        }])->get();
+                ->with(['products' => function ($query) {
+                    $query->wherePivot('status', 1);
+                }])->get();
 
             foreach ($kiosks as $kiosk) {
                 foreach ($kiosk->products as $product) {
@@ -64,7 +64,7 @@ class ReportController extends Controller
                         ->whereHas('order', function ($query) use ($module, $date, $kiosk) {
                             $query->where('module_id', $module->id)
                                 ->where('kiosk_id', $kiosk->id)
-                                ->where('status', true)
+                                ->where('status', 2)
                                 ->whereDate('date', $date);
                         })
                         ->sum('quantity');
@@ -72,6 +72,7 @@ class ReportController extends Controller
                         ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
                             $query->where('destination_module_id', $module->id)
                                 ->where('destination_kiosk_id', $kiosk->id)
+                                ->where('type_movement', 1) // 🔄 solo tipo Traslado
                                 ->where('status', true)
                                 ->whereDate('date', $date);
                         })
@@ -80,6 +81,25 @@ class ReportController extends Controller
                         ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
                             $query->where('origin_module_id', $module->id)
                                 ->where('origin_kiosk_id', $kiosk->id)
+                                ->where('type_movement', 1) // 🔄 solo tipo Traslado
+                                ->where('status', true)
+                                ->whereDate('date', $date);
+                        })
+                        ->sum('quantity');
+                    $ingresoDirecto = TransferDetails::where('product_id', $product->id)
+                        ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
+                            $query->where('destination_module_id', $module->id)
+                                ->where('destination_kiosk_id', $kiosk->id)
+                                ->where('type_movement', 2)
+                                ->where('status', true)
+                                ->whereDate('date', $date);
+                        })
+                        ->sum('quantity');
+                    $salidaDirecta = TransferDetails::where('product_id', $product->id)
+                        ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
+                            $query->where('origin_module_id', $module->id)
+                                ->where('origin_kiosk_id', $kiosk->id)
+                                ->where('type_movement', 3)
                                 ->where('status', true)
                                 ->whereDate('date', $date);
                         })
@@ -90,14 +110,17 @@ class ReportController extends Controller
                         ->whereDate('record', $date)
                         ->sum('quantity');
 
-                    $venta = ($stockInicial + ($ingresoAlmacen + $ingresoTraslado) - $salidaTraslado - $stockFinal);
+                    $ingresoTotal = $ingresoAlmacen + $ingresoTraslado + $ingresoDirecto;
+                    $salidaTotal = $salidaTraslado + $salidaDirecta;
+
+                    $venta = ($stockInicial + $ingresoTotal - $salidaTotal - $stockFinal);
 
                     $data[] = [
                         'kiosk_name' => $kiosk->name,
                         'product' => $product->description,
                         'stock_inicial' => floatval($stockInicial),
-                        'ingreso' => floatval($ingresoAlmacen + $ingresoTraslado),
-                        'salida' => floatval($salidaTraslado),
+                        'ingreso' => floatval($ingresoTotal),
+                        'salida' => floatval($salidaTotal),
                         'stock_final' => floatval($stockFinal),
                         'venta' => floatval($venta),
                         'date' => Carbon::parse($request->date)->format('d-M-Y'),
@@ -117,12 +140,12 @@ class ReportController extends Controller
         $groupedProducts = [];
         $kiosks = [];
 
-        if($module){
+        if ($module) {
             $kiosks =  Kiosk::where('module_id', $module->id)->get();
             $groupedProducts = Product::whereIn('id', $kiosks->pluck('products.id'))
-            ->get()
-            ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosks) {
-                $groupedKiosks = $kiosks->mapWithKeys(function (Kiosk $kiosk) use ($module, $product, $date, $dateSubDays) {
+                ->get()
+                ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosks) {
+                    $groupedKiosks = $kiosks->mapWithKeys(function (Kiosk $kiosk) use ($module, $product, $date, $dateSubDays) {
                         $stockInicial = DB::table($module->table)
                             ->where('product_id', $product->id)
                             ->where('kiosk_id', $kiosk->id)
@@ -169,13 +192,13 @@ class ReportController extends Controller
                             ]
                         ];
                     });
-                return [
-                    $product->id => [
-                        'product' => $product->description,
-                        'kiosks' => $groupedKiosks
+                    return [
+                        $product->id => [
+                            'product' => $product->description,
+                            'kiosks' => $groupedKiosks
                         ]
-                ];
-            });
+                    ];
+                });
         }
         return Excel::download(new ReportKiosks($groupedProducts, $date, $kiosks), 'kioskos.xlsx');
     }
@@ -190,11 +213,11 @@ class ReportController extends Controller
     {
         $module = Schema::hasTable('conteo_comercial') ? DB::table('conteo_comercial')->first() : null;
         $data = [];
-        if($module){
+        if ($module) {
             $kiosks = Kiosk::where('module_id', $module->id)
-            ->with(['products' => function($query) {
-                $query->wherePivot('status', 1);
-            }])->get();
+                ->with(['products' => function ($query) {
+                    $query->wherePivot('status', 1);
+                }])->get();
 
             $date = Carbon::parse($request->date)->format('Y-m-d');
             $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
@@ -260,56 +283,56 @@ class ReportController extends Controller
 
         $groupedProducts = [];
 
-        if($module){
+        if ($module) {
             $kiosk =  Kiosk::where('module_id', $module->id)->first();
             $groupedProducts = Product::get()
-            ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosk) {
-                $stockInicial = DB::table('conteo_comercial')
-                    ->where('product_id', $product->id)
-                    ->where('kiosk_id', $kiosk->id)
-                    ->whereDate('record', $dateSubDays)
-                    ->sum('quantity');
-                $ingresoAlmacen = OrderDetails::where('product_id', $product->id)
-                    ->whereHas('order', function ($query) use ($module, $date, $kiosk) {
-                        $query->where('module_id', $module->id)
-                            ->where('kiosk_id', $kiosk->id)
-                            ->where('status', true)
-                            ->whereDate('date', $date);
-                    })
-                    ->sum('quantity');
-                // $ingresoTraslado = TransferDetails::where('product_id', $product->id)
-                //     ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
-                //         $query->where('destination_module_id', $module->id)
-                //             ->where('destination_kiosk_id', $kiosk->id)
-                //             ->where('status', true)
-                //             ->whereDate('date', $date);
-                //     })
-                //     ->sum('quantity');
-                // $salidaTraslado = TransferDetails::where('product_id', $product->id)
-                //     ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
-                //         $query->where('origin_module_id', $module->id)
-                //             ->where('origin_kiosk_id', $kiosk->id)
-                //             ->where('status', true)
-                //             ->whereDate('date', $date);
-                //     })
-                //     ->sum('quantity');
-                $stockFinal = DB::table('conteo_comercial')
-                    ->where('product_id', $product->id)
-                    ->where('kiosk_id', $kiosk->id)
-                    ->whereDate('record', $date)
-                    ->sum('quantity');
+                ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosk) {
+                    $stockInicial = DB::table('conteo_comercial')
+                        ->where('product_id', $product->id)
+                        ->where('kiosk_id', $kiosk->id)
+                        ->whereDate('record', $dateSubDays)
+                        ->sum('quantity');
+                    $ingresoAlmacen = OrderDetails::where('product_id', $product->id)
+                        ->whereHas('order', function ($query) use ($module, $date, $kiosk) {
+                            $query->where('module_id', $module->id)
+                                ->where('kiosk_id', $kiosk->id)
+                                ->where('status', true)
+                                ->whereDate('date', $date);
+                        })
+                        ->sum('quantity');
+                    // $ingresoTraslado = TransferDetails::where('product_id', $product->id)
+                    //     ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
+                    //         $query->where('destination_module_id', $module->id)
+                    //             ->where('destination_kiosk_id', $kiosk->id)
+                    //             ->where('status', true)
+                    //             ->whereDate('date', $date);
+                    //     })
+                    //     ->sum('quantity');
+                    // $salidaTraslado = TransferDetails::where('product_id', $product->id)
+                    //     ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
+                    //         $query->where('origin_module_id', $module->id)
+                    //             ->where('origin_kiosk_id', $kiosk->id)
+                    //             ->where('status', true)
+                    //             ->whereDate('date', $date);
+                    //     })
+                    //     ->sum('quantity');
+                    $stockFinal = DB::table('conteo_comercial')
+                        ->where('product_id', $product->id)
+                        ->where('kiosk_id', $kiosk->id)
+                        ->whereDate('record', $date)
+                        ->sum('quantity');
 
-                return [
-                    $product->id => [
-                        'product' => $product->description,
-                        'stockInicial' => floatval($stockInicial),
-                        'ingreso' => floatval($ingresoAlmacen),
-                        // 'salida' => floatval($salidaTraslado),
-                        'stockFinal' => floatval($stockFinal),
-                        'venta' => ($stockInicial + ($ingresoAlmacen) - $stockFinal),
-                    ]
-                ];
-            });
+                    return [
+                        $product->id => [
+                            'product' => $product->description,
+                            'stockInicial' => floatval($stockInicial),
+                            'ingreso' => floatval($ingresoAlmacen),
+                            // 'salida' => floatval($salidaTraslado),
+                            'stockFinal' => floatval($stockFinal),
+                            'venta' => ($stockInicial + ($ingresoAlmacen) - $stockFinal),
+                        ]
+                    ];
+                });
         }
         return Excel::download(new ReportComercial($groupedProducts, $date), 'comercial.xlsx');
     }
@@ -318,7 +341,7 @@ class ReportController extends Controller
     {
         $title = 'Palapa-Cetico';
         $modules = Module::where('name', 'PALAPA')
-                        ->orWhere('name', 'CETICO')->get();
+            ->orWhere('name', 'CETICO')->get();
         return view('reports.palapa-cetico', compact('title', 'modules'));
     }
 
@@ -326,14 +349,14 @@ class ReportController extends Controller
     {
         $module = Module::find($request->module);
         $data = [];
-        if($module){
+        if ($module) {
 
             $tableModule = Schema::hasTable($module->table) ? DB::table($module->table)->first() : null;
-            if($tableModule){
+            if ($tableModule) {
                 $kiosks = Kiosk::where('module_id', $module->id)
-                ->with(['products' => function($query) {
-                    $query->wherePivot('status', 1);
-                }])->get();
+                    ->with(['products' => function ($query) {
+                        $query->wherePivot('status', 1);
+                    }])->get();
                 $date = Carbon::parse($request->date)->format('Y-m-d');
                 $dateSubDays = Carbon::parse($request->date)->subDay()->format('Y-m-d');
 
@@ -368,10 +391,10 @@ class ReportController extends Controller
 
                         $venta = Schema::hasTable($module->table_recipe) ?
                             DB::table($module->table_recipe)
-                        ->where('product_id', $product->id)
-                        ->where('kiosk_id', $kiosk->id)
-                        ->whereDate('record', $date)
-                        ->sum('total') : 0;
+                            ->where('product_id', $product->id)
+                            ->where('kiosk_id', $kiosk->id)
+                            ->whereDate('record', $date)
+                            ->sum('total') : 0;
 
                         $data[] = [
                             'product' => $product->description,
@@ -387,7 +410,6 @@ class ReportController extends Controller
                 }
             }
             return response()->json(['data' => $data]);
-
         }
         return response()->json(['data' => $data]);
     }
@@ -402,55 +424,55 @@ class ReportController extends Controller
 
         $groupedProducts = [];
 
-        if($tableModule){
+        if ($tableModule) {
             $kiosk =  Kiosk::where('module_id', $module->id)->first();
             $groupedProducts = Product::get()
-            ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosk) {
-                $stockInicial = DB::table($module->table)
-                    ->where('product_id', $product->id)
-                    ->where('kiosk_id', $kiosk->id)
-                    ->whereDate('record', $dateSubDays)
-                    ->sum('quantity');
-                $ingresoAlmacen = OrderDetails::where('product_id', $product->id)
-                    ->whereHas('order', function ($query) use ($module, $date, $kiosk) {
-                        $query->where('module_id', $module->id)
-                            ->where('kiosk_id', $kiosk->id)
-                            ->where('status', true)
-                            ->whereDate('date', $date);
-                    })
-                    ->sum('quantity');
-                $stockFinal = DB::table($module->table)
-                    ->where('product_id', $product->id)
-                    ->where('kiosk_id', $kiosk->id)
-                    ->whereDate('record', $date)
-                    ->sum('quantity');
-                $salidaTraslado = TransferDetails::where('product_id', $product->id)
-                    ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
-                        $query->where('origin_module_id', $module->id)
-                            ->where('origin_kiosk_id', $kiosk->id)
-                            ->where('status', true)
-                            ->whereDate('date', $date);
-                    })
-                    ->sum('quantity');
-
-                $venta = Schema::hasTable($module->table_recipe) ?
-                            DB::table($module->table_recipe)
-                                ->where('product_id', $product->id)
+                ->mapWithKeys(function (Product $product) use ($module, $date, $dateSubDays, $kiosk) {
+                    $stockInicial = DB::table($module->table)
+                        ->where('product_id', $product->id)
+                        ->where('kiosk_id', $kiosk->id)
+                        ->whereDate('record', $dateSubDays)
+                        ->sum('quantity');
+                    $ingresoAlmacen = OrderDetails::where('product_id', $product->id)
+                        ->whereHas('order', function ($query) use ($module, $date, $kiosk) {
+                            $query->where('module_id', $module->id)
                                 ->where('kiosk_id', $kiosk->id)
-                                ->whereDate('record', $date)
-                                ->sum('total') : 0;
+                                ->where('status', true)
+                                ->whereDate('date', $date);
+                        })
+                        ->sum('quantity');
+                    $stockFinal = DB::table($module->table)
+                        ->where('product_id', $product->id)
+                        ->where('kiosk_id', $kiosk->id)
+                        ->whereDate('record', $date)
+                        ->sum('quantity');
+                    $salidaTraslado = TransferDetails::where('product_id', $product->id)
+                        ->whereHas('transfer', function ($query) use ($module, $date, $kiosk) {
+                            $query->where('origin_module_id', $module->id)
+                                ->where('origin_kiosk_id', $kiosk->id)
+                                ->where('status', true)
+                                ->whereDate('date', $date);
+                        })
+                        ->sum('quantity');
 
-                return [
-                    $product->id => [
-                        'product' => $product->description,
-                        'stockInicial' => floatval($stockInicial),
-                        'ingreso' => floatval($ingresoAlmacen),
-                        'stockFinal' => floatval($stockFinal),
-                        'salida' => floatval($salidaTraslado),
-                        'venta' => floatval($venta),
-                    ]
-                ];
-            });
+                    $venta = Schema::hasTable($module->table_recipe) ?
+                        DB::table($module->table_recipe)
+                        ->where('product_id', $product->id)
+                        ->where('kiosk_id', $kiosk->id)
+                        ->whereDate('record', $date)
+                        ->sum('total') : 0;
+
+                    return [
+                        $product->id => [
+                            'product' => $product->description,
+                            'stockInicial' => floatval($stockInicial),
+                            'ingreso' => floatval($ingresoAlmacen),
+                            'stockFinal' => floatval($stockFinal),
+                            'salida' => floatval($salidaTraslado),
+                            'venta' => floatval($venta),
+                        ]
+                    ];
+                });
         }
         return Excel::download(new ReportPalapaCetico($groupedProducts, $date, $nameModule), 'palapa-cetico.xlsx');
     }

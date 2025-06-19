@@ -1,10 +1,10 @@
 @extends('layouts/app')
 @section('title', $title)
 @section('content')
-
+    <input type="hidden" id="transferId" value="{{ $transfer->id }}">
     <div class="container-xxl flex-grow-1 container-p-y">
         <h4 class="py-3 mb-4">
-            <span class="text-muted fw-light">Traslado /</span> Detalle
+            <span class="text-muted fw-light">{{ $transfer->movement_c->name }} /</span> Detalle
         </h4>
 
         <div class="row g-4">
@@ -18,24 +18,36 @@
                             </div>
                         </div>
                         <div class="col-8 d-flex flex-column">
-                            <input type="hidden" id="transferId" value="{{$transfer->id}}">
-                            <div class="mt-4 mb-4">
-                                <h4 class="d-inline">Codigo del traslado: </h4>
-                                <p class="d-inline">{{ $transfer->code }}</p>
+                            <div class="mb-4 mt-3">
+                                <h5 class="d-inline">{{ $transfer->movement_c->name }}</h5>
                             </div>
                             <div class="mb-4">
-                                <h4 class="d-inline">Kiosko de origen: </h4>
-                                <p class="d-inline">{{ $transfer->originKiosk->name }}</p>
+                                <span class="fw-bold">{{$transfer->movement_t->name}}</span>
                             </div>
+
                             <div class="mb-4">
-                                <h4 class="d-inline">Kiosko de destino: </h4>
-                                <p class="d-inline">{{ $transfer->destinationKiosk->name }}</p>
+                                <span class="fw-bold">Código del movimiento:</span>
+                                <span>{{ $transfer->code }}</span>
                             </div>
+
+                            @foreach ([
+                                        'Kiosko de origen' => $transfer->originKiosk?->name,
+                                        'Kiosko de destino' => $transfer->destinationKiosk?->name,
+                                    ] as $label => $value)
+                                @if ($value)
+                                    <div class="mb-4">
+                                        <span class="fw-bold">{{ $label }}:</span>
+                                        <span>{{ $value }}</span>
+                                    </div>
+                                @endif
+                            @endforeach
+
                             <div class="mb-4">
-                                <h4 class="d-inline">Fecha de traslado: </h4>
-                                <p class="d-inline">{{ $date }}</p>
+                                <span class="fw-bold">Fecha de traslado:</span>
+                                <span>{{ $date }}</span>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>

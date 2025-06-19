@@ -16,10 +16,11 @@ return new class extends Migration
         Schema::create('transfers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
-            $table->foreignId('origin_module_id');
-            $table->foreignId('origin_kiosk_id');
-            $table->foreignId('destination_module_id');
-            $table->foreignId('destination_kiosk_id');
+            $table->foreignId('origin_module_id')->nullable();
+            $table->foreignId('origin_kiosk_id')->nullable();
+            $table->foreignId('destination_module_id')->nullable();
+            $table->foreignId('destination_kiosk_id')->nullable();
+            $table->integer('type_movement')->default(1); // 1: Transferencia, 2: Ingreso Directo, 3: Salida Directa
             $table->string('code')->nullable();
             $table->date('date');
             $table->boolean('status');

@@ -36,10 +36,10 @@ class OrderDetails extends Model
                 'quantity' => $row->quantity,
                 'measure' => optional($row->product->measure)->name,
                 'user' => $row->user_id,
+                'status' => $row->order->status,
             ];
         }
 
         return $data;
     }
-
 }

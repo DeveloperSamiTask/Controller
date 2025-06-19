@@ -214,14 +214,36 @@ $(function () {
                             return `<span class="h6 ps-0">${t}</span>`;
                         },
                     },
-
                     {
                         targets: 5,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
-                            return `<div class="btn-group">
-                                    <span type="button" class="btn ${status[t].class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${status[t].title}</span>
-                                </div>`;
+                            const info = status[t];
+
+                            // Lista de roles con permiso
+                            const rolesPermitidos = [
+                                "Administrador",
+                                "Almacén",
+                            ];
+
+                            // Solo para estado PENDIENTE
+                            if (parseInt(t) === 1) {
+                                if (rolesPermitidos.includes(currentUserRole)) {
+                                    return `
+                                            <form class="upload-signature-form d-inline" data-id="${n.id}">
+                                                <input type="file" name="signature" accept="image/*" style="display:none;" class="input-signature" />
+                                                <button type="button" class="btn ${info.class} btn-upload-signature">
+                                                    ${info.title}
+                                                </button>
+                                            </form>
+                                        `;
+                                } else {
+                                    return `<span class="btn ${info.class}">${info.title}</span>`;
+                                }
+                            }
+
+                            // Para otros estados, solo texto
+                            return `<span class="btn ${info.class}">${info.title}</span>`;
                         },
                     },
                     {
@@ -682,6 +704,46 @@ $(function () {
             .finally(() => {});
 
         $("#timeLineModal").modal("show");
+    });
+
+    e.on("click", ".btn-upload-signature", function () {
+        $(this).closest("form").find(".input-signature").click();
+    });
+
+    e.on("change", ".input-signature", function () {
+        const form = $(this).closest("form");
+        const id = form.data("id");
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("record_id", id);
+        formData.append("signature", file);
+
+        $.ajax({
+            url: "/upload-signature",
+            method: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            headers: {
+                "X-CSRF-TOKEN": csrfToken,
+            },
+        })
+            .done((data) => {
+                e.ajax.reload();
+                Toast.fire({
+                    icon: data.icon,
+                    title: data.message,
+                });
+            })
+            .fail((error) => {
+                console.log(error.responseText);
+            })
+            .always(() => {
+                $.unblockUI();
+            });
     });
 
     $("#offcanvasOrder").on("hidden.bs.offcanvas", function () {

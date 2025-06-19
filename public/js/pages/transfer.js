@@ -42,9 +42,11 @@ $(function () {
                     { data: "" },
                     { data: "code" },
                     { data: "user" },
+                    { data: "movement_c" },
                     { data: "originKiosk" },
                     { data: "destinationKiosk" },
                     { data: "date" },
+                    { data: "created" },
                     { data: "status" },
                     { data: "" },
                 ],
@@ -81,26 +83,31 @@ $(function () {
                         },
                     },
                     {
-                        targets: 4,
+                        targets: [4, 5],
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
+                            if (!t) {
+                                return `<div class="avatar"><div class="avatar-initial bg-label-danger rounded"><i class="mdi mdi-alpha-x-box-outline mdi-24px"></i></div></div>`;
+                            }
                             return `<span class="h6 ps-0">${t}</span>`;
                         },
                     },
                     {
-                        targets: 6,
+                        targets: 8,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
-                            return (
-
-                                `<div class="btn-group">
-                                    <button type="button" class="btn ${status[t].class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${status[t].title}</button>
+                            return `<div class="btn-group">
+                                    <button type="button" class="btn ${
+                                        status[t].class
+                                    } dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${
+                                status[t].title
+                            }</button>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${status[!t ? 1 : 0].title}</a></li>
+                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${
+                                            status[!t ? 1 : 0].title
+                                        }</a></li>
                                     </ul>
-                                </div>`
-
-                            );
+                                </div>`;
                         },
                     },
                     {
@@ -110,9 +117,9 @@ $(function () {
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            return (`<div class="d-flex align-items-sm-center justify-content-sm-center">
+                            return `<div class="d-flex align-items-sm-center justify-content-sm-center">
                                         <a href="TrasladoDetalle/${n.id}" class="btn btn-sm btn-icon datatable_details"><i class="mdi mdi-magnify-plus-outline"></i></a>
-                                    </div>`);
+                                    </div>`;
                         },
                     },
                 ],
@@ -179,7 +186,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-document-outline me-1" ></i>Csv',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -211,7 +221,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-excel-outline me-1"></i>Excel',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -243,7 +256,10 @@ $(function () {
                                 text: '<i class="mdi mdi-file-pdf-box me-1"></i>Pdf',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -275,7 +291,10 @@ $(function () {
                                 text: '<i class="mdi mdi-content-copy me-1"></i>Copy',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,14],
+                                    columns: [
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        13, 14,
+                                    ],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -502,6 +521,5 @@ $(function () {
             toast.onmouseleave = Swal.resumeTimer;
         },
     });
-
 }),
     (function () {})();

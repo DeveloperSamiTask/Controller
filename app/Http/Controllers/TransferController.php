@@ -24,33 +24,34 @@ class TransferController extends Controller
 
     public function store(Request $request)
     {
+        $type = (int) $request->type_movement;
 
-        $transfer = new Transfer();
-        $transfer->user_id = 1;
-        $transfer->origin_module_id = $request->originModule;
-        $transfer->origin_kiosk_id = $request->originKiosk;
-        $transfer->destination_module_id = $request->destinationModule;
-        $transfer->destination_kiosk_id = $request->destinationKiosk;
-        $transfer->date = $request->date;
-        $transfer->status = true;
+        $transfer = Transfer::create([
+            'user_id' => auth()->id() ?? 1,
+            'type_movement' => $type,
+            'movement_detail' => $request->movementDetail,
+            'date' => $request->date,
+            'status' => true,
+            'origin_module_id' => $type !== 2 ? $request->originModule : null,
+            'origin_kiosk_id' => $type !== 2 ? $request->originKiosk : null,
+            'destination_module_id' => $type !== 3 ? $request->destinationModule : null,
+            'destination_kiosk_id' => $type !== 3 ? $request->destinationKiosk : null,
+        ]);
+
+        // Generar código único
+        $transfer->code = $this->generateTransferCode($transfer);
         $transfer->save();
-        $transfer->code = now()->format('Ymd') . $transfer->id . $transfer->origin_kiosk_id . $transfer->destination_kiosk_id;
-        $transfer->save();
 
-        foreach($request->productList as $product){
-            $transfer->details()->create([
-                'product_id' => $product[0],
-                'quantity' => $product[2],
-            ]);
-
-            (new CreateKardex)->create($transfer->origin_kiosk_id, $product[0], $product[0], 'SALIDA - TRASLADO', $transfer->code);
-            (new CreateKardex)->create($transfer->destination_kiosk_id, $product[0], $product[0], 'INGRESO - TRASLADO', $transfer->code);
+        // Guardar productos y generar kardex
+        foreach ($request->productList as $product) {
+            $this->storeTransferDetail($transfer, $product);
+            $this->registerKardex($transfer, $product);
         }
 
         return response()->json([
             'success' => true,
             'icon' => 'success',
-            'message' => 'Traslado agregado exitosamente',
+            'message' => $this->getMovementName($type) . ' agregado exitosamente',
         ]);
     }
 
@@ -60,18 +61,71 @@ class TransferController extends Controller
         return response()->json(['data' => $transfers]);
     }
 
-    public function edit(Transfer $transfer)
+    private function generateTransferCode(Transfer $transfer): string
     {
-        //
+        return now()->format('Ymd') .
+            $transfer->id .
+            ($transfer->origin_kiosk_id ?? '') .
+            ($transfer->destination_kiosk_id ?? '');
     }
 
-    public function update(Request $request, Transfer $transfer)
+    private function storeTransferDetail(Transfer $transfer, array $product): void
     {
-        //
+        $transfer->details()->create([
+            'product_id' => $product[0],
+            'quantity' => $product[2],
+        ]);
     }
 
-    public function destroy(Transfer $transfer)
+    private function registerKardex(Transfer $transfer, array $product): void
     {
-        //
+        $productId = $product[0];
+        $code = $transfer->code;
+
+        match ($transfer->type_movement) {
+            1 => $this->createTransferKardex($transfer, $productId, $code), // Traslado
+            2 => (new CreateKardex)->create(
+                $transfer->destination_kiosk_id,
+                $productId,
+                $productId,
+                'INGRESO DIRECTO',
+                $code
+            ),
+            3 => (new CreateKardex)->create(
+                $transfer->origin_kiosk_id,
+                $productId,
+                $productId,
+                'SALIDA DIRECTA',
+                $code
+            ),
+        };
+    }
+
+    private function createTransferKardex(Transfer $transfer, int $productId, string $code): void
+    {
+        (new CreateKardex)->create(
+            $transfer->origin_kiosk_id,
+            $productId,
+            $productId,
+            'SALIDA - TRASLADO',
+            $code
+        );
+
+        (new CreateKardex)->create(
+            $transfer->destination_kiosk_id,
+            $productId,
+            $productId,
+            'INGRESO - TRASLADO',
+            $code
+        );
+    }
+
+    private function getMovementName(int $type): string
+    {
+        return [
+            1 => 'Traslado',
+            2 => 'Ingreso Directo',
+            3 => 'Salida Directa',
+        ][$type] ?? 'Movimiento';
     }
 }

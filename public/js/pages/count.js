@@ -22,7 +22,6 @@ $(function () {
         l.flatpickr({
             dateFormat: "d-m-Y",
             defaultDate: today,
-            minDate: today,
         });
     o.length &&
         o.each(function () {

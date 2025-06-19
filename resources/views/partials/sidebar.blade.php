@@ -27,38 +27,39 @@
             <span class="menu-header-text" data-i18n="Cont">Conteo</span>
         </li>
 
-        @foreach ($menus as $menu)
-            {{-- Si es un header, mostrarlo como un encabezado --}}
-            @if (isset($menu['header']) && $menu['header'] === true)
-                <li class="menu-header">
-                    <span class="menu-header-text text-uppercase"
-                        data-i18n="{{ $menu['dataI18n'] ?? '' }}">{{ $menu['text'] }}</span>
-                </li>
-            @else
-                {{-- Si no es un header, procesarlo como un elemento de menú regular --}}
-                @if (array_intersect($menu['roles'], [Auth::user()->rol]))
-                    <li
-                        class="menu-item {{ isset($menu['submenu']) ? setOpen(array_column($menu['submenu'], 'route'), 'open') : setActive($menu['route']) }}">
-                        <a href="{{ isset($menu['submenu']) ? 'javascript:void(0);' : route($menu['route']) }}"
-                            class="menu-link {{ isset($menu['submenu']) ? 'menu-toggle' : '' }}">
-                            <i class="menu-icon tf-icons {{ $menu['icon'] ?? '' }}"></i>
-                            <div data-i18n="{{ $menu['dataI18n'] ?? '' }}">{{ $menu['text'] }}</div>
-                        </a>
-                        @if (isset($menu['submenu']))
-                            <ul class="menu-sub">
-                                @foreach ($menu['submenu'] as $submenu)
-                                    <li class="menu-item {{ setActive($submenu['route']) }}">
-                                        <a href="{{ route($submenu['route']) }}" class="menu-link">
-                                            <div data-i18n="{{ $submenu['dataI18n'] }}">{{ $submenu['text'] }}</div>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </li>
+@foreach ($menus as $menu)
+    {{-- Validar roles para todos los tipos de ítems --}}
+    @if (array_intersect($menu['roles'], [Auth::user()->rol]))
+        {{-- Si es un header, mostrarlo como encabezado --}}
+        @if (isset($menu['header']) && $menu['header'] === true)
+            <li class="menu-header">
+                <span class="menu-header-text text-uppercase"
+                    data-i18n="{{ $menu['dataI18n'] ?? '' }}">{{ $menu['text'] }}</span>
+            </li>
+        @else
+            {{-- Elemento normal de menú --}}
+            <li class="menu-item {{ isset($menu['submenu']) ? setOpen(array_column($menu['submenu'], 'route'), 'open') : setActive($menu['route']) }}">
+                <a href="{{ isset($menu['submenu']) ? 'javascript:void(0);' : route($menu['route']) }}"
+                    class="menu-link {{ isset($menu['submenu']) ? 'menu-toggle' : '' }}">
+                    <i class="menu-icon tf-icons {{ $menu['icon'] ?? '' }}"></i>
+                    <div data-i18n="{{ $menu['dataI18n'] ?? '' }}">{{ $menu['text'] }}</div>
+                </a>
+                @if (isset($menu['submenu']))
+                    <ul class="menu-sub">
+                        @foreach ($menu['submenu'] as $submenu)
+                            <li class="menu-item {{ setActive($submenu['route']) }}">
+                                <a href="{{ route($submenu['route']) }}" class="menu-link">
+                                    <div data-i18n="{{ $submenu['dataI18n'] }}">{{ $submenu['text'] }}</div>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
                 @endif
-            @endif
-        @endforeach
+            </li>
+        @endif
+    @endif
+@endforeach
+
     </ul>
 
 </aside>

@@ -58,6 +58,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('updateOrder', 'update')->name('order.update');
         Route::post('selectOrder', 'select')->name('order.select');
         Route::get('historyOrder', 'timeLineOrder')->name('order.history');
+        Route::post('upload-signature', 'signature');
     });
 
     Route::controller(OrderDetailsController::class)->group(function () {
@@ -77,7 +78,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('insertKiosk', 'store');
         Route::post('updateKiosk', 'update');
         Route::post('selectKiosk', 'select');
+        Route::post('selectKiosk', 'select');
         Route::post('deleteKiosk/{kiosk}', 'destroy');
+        Route::post('getKioskProducts', 'getKioskProducts');
     });
 
     Route::controller(ModuleController::class)->group(function () {
@@ -159,7 +162,8 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::controller(TransferDetailsController::class)->group(function () {
         Route::get('TrasladoDetalle/{transfer}', 'index')->name('transferDetails.index');
         Route::get('showTransferDetails', 'show')->name('transferDetails.show');
-        Route::get('TrasladoNuevo', 'create')->name('transferDetails.create');
+        Route::get('TrasladoNuevo', 'create');
+        Route::get('FormularioTraslado', 'formTransfer')->name('transferDetails.create');
         // Route::post('insertTransferDetails', 'store');
     });
 
@@ -212,3 +216,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 });
 
 require __DIR__ . '/auth.php';
+
+Route::get('/ver-session', function () {
+    return response()->json([
+        'session' => auth()->user(),
+        'session_data' => session()->all(),
+        'session_id'   => session()->getId(),
+        'cookie'       => request()->cookie('laravel_session'), // Nombre de la cookie de sesión
+    ]);
+});
