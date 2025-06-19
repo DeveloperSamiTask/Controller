@@ -64,13 +64,13 @@ $(function () {
 
                     {
                         targets: 1,
+                        responsivePriority: 1,
                         render: function (e, t, a, n) {
                             return `<a href="TrasladoDetalle/${a.id}"><span>#${e}</span></a>`;
                         },
                     },
                     {
                         targets: 2,
-                        responsivePriority: 2,
                         render: function (t, e, n, s) {
                             return `<span class="h6 ps-0">${t}</span>`;
                         },
@@ -84,7 +84,6 @@ $(function () {
                     },
                     {
                         targets: [4, 5],
-                        responsivePriority: 2,
                         render: function (t, e, n, s) {
                             if (!t) {
                                 return `<div class="avatar"><div class="avatar-initial bg-label-danger rounded"><i class="mdi mdi-alpha-x-box-outline mdi-24px"></i></div></div>`;

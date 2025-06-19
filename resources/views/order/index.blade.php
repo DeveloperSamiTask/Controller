@@ -24,7 +24,7 @@
                     <div class="col-md-3 mov_status"></div>
                 </div>
             </div>
-            <div class="card-datatable table-responsive">
+            <div class="card-datatable text-nowrap">
                 <table class="datatables-orders table">
                     <thead class="table-light">
                         <tr>

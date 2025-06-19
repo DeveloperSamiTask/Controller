@@ -461,42 +461,15 @@ $(function () {
                         ],
                     },
                     {
-                        text: '<i class="ri-add-line ri-16px me-0 me-sm-2 align-baseline"></i><span class="d-none d-sm-inline-block">Nuevo Pedido</span>',
+                        text: '<i class="mdi mdi-plus me-0 me-sm-1"></i><span class="d-none d-sm-inline-block">Nuevo Pedido</span>',
                         className: "btn btn-primary waves-effect waves-light",
                         action: function () {
                             location.href = "PedidoDetalle";
                         },
                     },
                 ],
-                responsive: {
-                    details: {
-                        display: $.fn.dataTable.Responsive.display.modal({
-                            header: function (e) {
-                                return "Details of " + e.data().orders;
-                            },
-                        }),
-                        type: "column",
-                        renderer: function (e, t, a) {
-                            a = $.map(a, function (e, t) {
-                                return "" !== e.title
-                                    ? '<tr data-dt-row="' +
-                                          e.rowIndex +
-                                          '" data-dt-column="' +
-                                          e.columnIndex +
-                                          '"><td>' +
-                                          e.title +
-                                          ":</td> <td>" +
-                                          e.data +
-                                          "</td></tr>"
-                                    : "";
-                            }).join("");
-                            return (
-                                !!a &&
-                                $('<table class="table"/><tbody />').append(a)
-                            );
-                        },
-                    },
-                },
+    responsive: false, // asegúrate que esto esté en false
+    scrollX: true,
                 initComplete: function () {
                     this.api()
                         .columns(2)
