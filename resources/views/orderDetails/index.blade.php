@@ -220,12 +220,7 @@
                     action: 3
                 }
             ],
-            1: [{
-                    text: "Pedido Entregado",
-                    class: "btn btn-success",
-                    icon: "mdi mdi-check-circle",
-                    action: 2
-                },
+            1: [
                 {
                     text: "Cancelar Pedido",
                     class: "btn btn-warning",

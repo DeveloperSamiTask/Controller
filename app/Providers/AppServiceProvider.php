@@ -96,7 +96,7 @@ class AppServiceProvider extends ServiceProvider
                 ],
             ],
             [
-                'roles' => ['Administrador', 'Supervisor', 'Controller'],
+                'roles' => ['Administrador', 'Supervisor', 'Controller', 'Almacen'],
                 'icon' => 'mdi mdi-axis-x-rotate-clockwise',
                 'text' => 'Traslados',
                 'dataI18n' => 'Transfers',
@@ -180,7 +180,7 @@ class AppServiceProvider extends ServiceProvider
                 ],
             ],
             [
-                'roles' => ['Administrador'],
+                'roles' => ['Administrador', 'Controller', 'Supervisor'],
                 'header' => true,
                 'text' => 'Reportes',
                 'dataI18n' => 'Reports',
@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Report palapa-cetico',
             ],
             [
-                'roles' => ['Administrador', 'Supervisor', 'Controller','Cajero'],
+                'roles' => ['Administrador', 'Supervisor', 'Controller', 'Cajero'],
                 'route' => 'reports.count',
                 'icon' => 'mdi mdi-counter',
                 'text' => 'Reporte Conteo Diario',

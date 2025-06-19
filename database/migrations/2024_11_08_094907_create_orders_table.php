@@ -11,6 +11,7 @@ return new class extends Migration
      *
      * @return void
      */
+
     public function up()
     {
         Schema::create('orders', function (Blueprint $table) {
@@ -21,6 +22,7 @@ return new class extends Migration
             $table->foreignId('user_id');
             $table->date('date')->nullable();
             $table->boolean('status');
+            $table->string('img_authorization')->nullable();
             $table->timestamps();
         });
     }

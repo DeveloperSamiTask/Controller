@@ -59,6 +59,29 @@
         </div>
     </div>
     <!--/ Add New Address Modal -->
+
+    <div class="modal fade" id="uploadSignatureModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form id="signatureForm" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Subir Firma Aceptada</h5>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="record_id" id="record_id">
+                        <div class="mb-3">
+                            <label for="signature" class="form-label">Archivo de firma</label>
+                            <input class="form-control" type="file" name="signature" id="signature" required
+                                accept="image/*">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Subir</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 @endsection
 
 @section('styles')
@@ -71,5 +94,7 @@
     <script src="{{ asset('js/pages/order.js') }}"></script>
     <script>
         const urlHistory = "{{ route('order.history') }}";
+        const currentUserRole = "{{ Auth::user()->rol }}";
+
     </script>
 @endsection

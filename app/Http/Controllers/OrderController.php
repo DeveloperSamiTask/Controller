@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\OrderHistoryService;
+use Illuminate\Support\Facades\Storage;
 
 class OrderController extends Controller
 {
@@ -108,6 +109,43 @@ class OrderController extends Controller
         $orderHistory = OrderHistory::show($orderId);
 
         return response()->json($orderHistory);
+    }
+
+    public function signature(Request $request)
+    {
+        try {
+            $request->validate([
+                'record_id' => 'required|numeric',
+                'signature' => 'required|image|max:2048',
+            ]);
+
+            $recordId = $request->input('record_id');
+            $file = $request->file('signature');
+            $extension = $file->getClientOriginalExtension();
+            $fileName = $recordId . '.' . $extension;
+
+            // Guarda la imagen en storage/app/public/orders
+            $path = $file->storeAs('public/orders', $fileName);
+
+            // Busca y actualiza la orden
+            $order = Order::findOrFail($recordId);
+            $order->img_authorization = $fileName;
+            $order->status = 2;
+            $order->save();
+
+            $this->historyService->log($recordId, null, 'order_received', null, null, 'Pedido Finalizado');
+
+
+            return response()->json([
+                'icon' => 'success',
+                'message' => 'Firma subida correctamente',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'icon' => 'error',
+                'message' => 'Error al subir la firma: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function destroy($id)

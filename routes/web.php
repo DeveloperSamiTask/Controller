@@ -58,6 +58,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::post('updateOrder', 'update')->name('order.update');
         Route::post('selectOrder', 'select')->name('order.select');
         Route::get('historyOrder', 'timeLineOrder')->name('order.history');
+        Route::post('upload-signature', 'signature');
     });
 
     Route::controller(OrderDetailsController::class)->group(function () {
