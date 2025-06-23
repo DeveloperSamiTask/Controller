@@ -8,21 +8,24 @@ use App\Models\Order;
 use App\Models\OrderDetails;
 use App\Models\Product;
 use App\Services\OrderHistoryService;
+use App\Services\AllowedModuleService;
 use Illuminate\Http\Request;
 
 class OrderDetailsController extends Controller
 {
     protected $historyService;
+    protected $moduleService;
 
-    public function __construct(OrderHistoryService $historyService)
+    public function __construct(OrderHistoryService $historyService, AllowedModuleService $moduleService)
     {
         $this->historyService = $historyService;
+        $this->moduleService = $moduleService;
     }
 
     public function index(Order $order)
     {
         $title = "Detalle del Pedido";
-        $modules = Module::get(['id', 'name']);
+        $modules = $this->moduleService->getModules();
         $order->load(['module', 'kiosk', 'details']);
         return view("orderDetails.index", compact('order', 'title', 'modules'));
     }

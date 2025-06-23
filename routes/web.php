@@ -217,7 +217,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
 require __DIR__ . '/auth.php';
 
-Route::get('/ver-session', function () {
+Route::get('/sesiones', function () {
     return response()->json([
         'session' => auth()->user(),
         'session_data' => session()->all(),

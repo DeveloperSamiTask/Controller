@@ -161,7 +161,10 @@ class ModuleController extends Controller
     public function select(Request $request)
     {
         $moduleId = $request->input('module_id');
-        $kiosks = Kiosk::slctKiosk($moduleId);
+        $allowedKiosks = explode(',', auth()->user()->kiosks_allowed);
+
+        $kiosks = Kiosk::slctKiosk($moduleId, $allowedKiosks);
+
         return response()->json($kiosks);
     }
 }

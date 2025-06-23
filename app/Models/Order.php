@@ -33,25 +33,24 @@ class Order extends Model
     public static function show($startDate, $endDate)
     {
         $role = auth()->user()->rol;
+        $allowedKiosks = explode(',', auth()->user()->kiosks_allowed);
 
-        // Definir filtros por rol
+        // Filtros por rol
         $statusFilters = [
-            'Administrador' => null,  // Puede ver todo
-            'Supervisor'    => null,  // Puede ver todo
-            'Controller'    => null,  // No está definido qué ve, así que lo dejamos igual
-            'Almacen'       => ['!=', 0]  // Solo ve Pendientes,  Atendidos y cancelados
+            'Administrador' => null,
+            'Supervisor'    => null,
+            'Controller'    => null,
+            'Almacen'       => ['!=', 0],
         ];
 
-        // Base query
-        $query = self::whereBetween('created_at', [$startDate, $endDate]);
+        $query = self::whereBetween('created_at', [$startDate, $endDate])
+            ->whereIn('kiosk_id', $allowedKiosks); // 🔐 Solo kioskos permitidos
 
-        // Aplicar filtro de estado si corresponde
         if (isset($statusFilters[$role]) && is_array($statusFilters[$role])) {
             [$operator, $value] = $statusFilters[$role];
-            $query->where('status', $operator ,$value);
+            $query->where('status', $operator, $value);
         }
 
-        // Obtener y formatear los datos
         return $query->get()->map(fn($row) => [
             'id'        => $row->id,
             'code'      => $row->code,
@@ -63,6 +62,4 @@ class Order extends Model
             'status'    => $row->status,
         ]);
     }
-
-    
 }

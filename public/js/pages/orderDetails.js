@@ -215,7 +215,7 @@ $(function () {
         let rowData = $(this).closest("table").DataTable().row(row).data();
 
         // Verificamos si el usuario tiene un rol con permisos TOTALES (Supervisor/Administrador)
-        const hasFullAccess = role === "Supervisor" || role === "Administrador";
+        const hasFullAccess = role == "Supervisor" || role == "Administrador";
 
         // Verificamos si el usuario tiene acceso al kiosko específico (si no tiene permisos totales)
         const hasKioskAccess = kiosksAllowed.includes(kiosk.toString());
