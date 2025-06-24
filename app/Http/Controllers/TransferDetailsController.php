@@ -5,11 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Module;
 use App\Models\Transfer;
 use App\Models\TransferDetails;
+use App\Services\AllowedModuleService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class TransferDetailsController extends Controller
 {
+    protected $moduleService;
+
+    public function __construct(AllowedModuleService $moduleService)
+    {
+        $this->moduleService = $moduleService;
+    }
+
     public function index(Transfer $transfer)
     {
         $title = 'Transferencia';
@@ -28,8 +36,8 @@ class TransferDetailsController extends Controller
     public function formTransfer(Request $request)
     {
         $title = 'Formulario de Transferencia';
-        $modules = Module::get(['id', 'name']);
-        return view('transferDetails.form', compact('title','modules'));
+        $modules = $this->moduleService->getModules();
+        return view('transferDetails.form', compact('title', 'modules'));
     }
 
     public function show(Request $request)

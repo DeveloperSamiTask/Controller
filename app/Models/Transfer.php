@@ -50,37 +50,47 @@ class Transfer extends Model
         return $this->belongsTo(MovementCategory::class, 'type_movement');
     }
 
-    public function movement_t(){
+    public function movement_t()
+    {
         return $this->belongsTo(MovementType::class, 'movement_detail');
     }
 
-    public static function show()
+    public static function show($startDate, $endDate)
     {
-        $transfers = self::all();
+        $allowedKiosks = explode(',', auth()->user()->kiosks_allowed);
 
-        $data = [];
+        $transfers = self::with([
+            'user',
+            'movement_c',
+            'originModule',
+            'originKiosk',
+            'destinationModule',
+            'destinationKiosk',
+        ])
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->where(function ($query) use ($allowedKiosks) {
+                $query->whereIn('origin_kiosk_id', $allowedKiosks)
+                    ->orWhereIn('destination_kiosk_id', $allowedKiosks);
+            })
+            ->get();
 
-        foreach ($transfers as $row) {
-            $data[] = [
-                'id' => $row->id,
-                'code' => $row->code,
-                'user' => optional($row->user)->name,
-                'user_id' => $row->user_id,
-                'movement_c' => $row->movement_c->name,
-                'originModule' => optional($row->originModule)->name,
-                'origin_module_id' => $row->origin_module_id,
-                'originKiosk' => optional($row->originKiosk)->name,
-                'origin_kiosk_id' => $row->origin_kiosk_id,
-                'destinationModule' => optional($row->destinationModule)->name,
-                'destination_module_id' => $row->destination_module_id,
-                'destinationKiosk' => optional($row->destinationKiosk)->name,
-                'destination_kiosk_id' => $row->destination_kiosk_id,
-                'date' => Carbon::parse($row->date)->format('d-M-Y'),
-                'created' => Carbon::parse($row->created_at)->format('d-M-Y H:i'),
-                'status' => $row->status,
-            ];
-        }
-
-        return $data;
+        return $transfers->map(fn($row) => [
+            'id' => $row->id,
+            'code' => $row->code,
+            'user' => optional($row->user)->name,
+            'user_id' => $row->user_id,
+            'movement_c' => optional($row->movement_c)->name,
+            'originModule' => optional($row->originModule)->name,
+            'origin_module_id' => $row->origin_module_id,
+            'originKiosk' => optional($row->originKiosk)->name,
+            'origin_kiosk_id' => $row->origin_kiosk_id,
+            'destinationModule' => optional($row->destinationModule)->name,
+            'destination_module_id' => $row->destination_module_id,
+            'destinationKiosk' => optional($row->destinationKiosk)->name,
+            'destination_kiosk_id' => $row->destination_kiosk_id,
+            'date' => Carbon::parse($row->date)->format('d-M-Y'),
+            'created' => Carbon::parse($row->created_at)->format('d-M-Y H:i'),
+            'status' => $row->status,
+        ]);
     }
 }

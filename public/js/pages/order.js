@@ -172,7 +172,7 @@ $(function () {
                         }
                     },
                 },
-
+                serverSide: true,
                 columns: [
                     { data: "" },
                     { data: "code" },

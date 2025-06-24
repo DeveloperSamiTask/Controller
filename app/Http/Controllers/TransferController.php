@@ -6,6 +6,7 @@ use App\Actions\Kardex\CreateKardex;
 use App\Models\Module;
 use App\Models\Transfer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 
 class TransferController extends Controller
@@ -15,11 +16,6 @@ class TransferController extends Controller
         $title = 'Transferencia';
         $modules = Module::get(['id', 'name']);
         return view('transfer.index', compact('title', 'modules'));
-    }
-
-    public function create()
-    {
-        //
     }
 
     public function store(Request $request)
@@ -55,9 +51,17 @@ class TransferController extends Controller
         ]);
     }
 
-    public function show()
+    public function show(Request $request)
     {
-        $transfers = Transfer::show();
+
+        $startDate = $request->get('startDate', '2025-01-01');
+        $endDate = $request->get('endDate', '2025-01-01');
+
+        $startDate = Carbon::createFromFormat('Y-m-d', $startDate)->startOfDay();
+        $endDate = Carbon::createFromFormat('Y-m-d', $endDate)->endOfDay();
+
+
+        $transfers = Transfer::show($startDate, $endDate);
         return response()->json(['data' => $transfers]);
     }
 

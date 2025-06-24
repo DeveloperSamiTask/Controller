@@ -24,6 +24,102 @@ $(function () {
                 class: "rounded-pill bg-label-success",
             },
         };
+    var today = new Date();
+    var oneMonthAgo = new Date();
+    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
+    // Formatear las fechas en formato ISO
+    var startDate = formatDate(oneMonthAgo);
+    var endDate = formatDate(today);
+
+    $("#flatpickr-range").flatpickr({
+        mode: "range",
+        dateFormat: "Y-m-d",
+        defaultDate: [startDate, endDate],
+        locale: {
+            firstDayOfWeek: 1,
+            rangeSeparator: " Hasta ",
+            weekdays: {
+                shorthand: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
+                longhand: [
+                    "Domingo",
+                    "Lunes",
+                    "Martes",
+                    "Miércoles",
+                    "Jueves",
+                    "Viernes",
+                    "Sábado",
+                ],
+            },
+            months: {
+                shorthand: [
+                    "Ene",
+                    "Feb",
+                    "Mar",
+                    "Abr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Ago",
+                    "Sep",
+                    "Оct",
+                    "Nov",
+                    "Dic",
+                ],
+                longhand: [
+                    "Enero",
+                    "Febrero",
+                    "Marzo",
+                    "Abril",
+                    "Mayo",
+                    "Junio",
+                    "Julio",
+                    "Agosto",
+                    "Septiembre",
+                    "Octubre",
+                    "Noviembre",
+                    "Diciembre",
+                ],
+            },
+        },
+        onChange: function (selectedDates, dateStr, instance) {
+            if (selectedDates && selectedDates.length === 2) {
+                $.blockUI({
+                    message:
+                        '<div class="sk-wave mx-auto"><div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div> <div class="sk-rect sk-wave-rect"></div></div>',
+                    css: { backgroundColor: "transparent", border: "0" },
+                    overlayCSS: { opacity: 0.5 },
+                });
+
+                var startDate = selectedDates[0].toLocaleDateString("fr-CA"); // YYYY-MM-DD
+                var endDate = selectedDates[1].toLocaleDateString("fr-CA"); // YYYY-MM-D
+
+                $.ajax({
+                    url: "showOrders",
+                    type: "GET",
+                    data: {
+                        startDate: startDate,
+                        endDate: endDate,
+                    },
+                })
+                    .done((response) => {
+                        const arr = response.data;
+
+
+                        console.log("response:", response);
+
+
+                        e.clear().rows.add(arr).draw();
+                    })
+                    .fail(function (error) {
+                        console.error("error:", error.responseText);
+                    })
+                    .always(function (response) {
+                        $.unblockUI();
+                    });
+            }
+        },
+    });
 
     i.length &&
         i.length &&
@@ -37,7 +133,22 @@ $(function () {
         }),
         s.length &&
             (e = s.DataTable({
-                ajax: "showTransfer",
+                ajax: {
+                    url: "showTransfer",
+                    data: function (d) {
+                        var selectedDates = $("#flatpickr-range").val(); // Obtén las fechas seleccionadas
+
+                        if (selectedDates) {
+                            var dates = selectedDates.split(" Hasta "); // Separa las fechas
+                            d.startDate = dates[0]; // Asigna la fecha de inicio
+                            d.endDate = dates[1] ?? dates[0]; // Asigna la fecha de fin (puede ser la misma si no se seleccionó un rango)
+                        }
+
+                        console.log(dates[0], dates[1]);
+
+                    },
+                },
+                serverSide: true,
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -95,18 +206,24 @@ $(function () {
                         targets: 8,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
+                            const currentStatus = status[t];
+
+                            if (!currentStatus) {
+                                return '<span class="text-muted">Unknown</span>'; // Evita error si t no está definido en status
+                            }
+
+                            const alternateStatus = status[!t ? 1 : 0];
+
                             return `<div class="btn-group">
-                                    <button type="button" class="btn ${
-                                        status[t].class
-                                    } dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">${
-                                status[t].title
-                            }</button>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item updateStatus" href="javascript:void(0);">${
-                                            status[!t ? 1 : 0].title
-                                        }</a></li>
-                                    </ul>
-                                </div>`;
+                                <button type="button" class="btn ${currentStatus.class} dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
+                                    ${currentStatus.title}
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item updateStatus" href="javascript:void(0);">${alternateStatus.title}</a>
+                                    </li>
+                                </ul>
+                            </div>`;
                         },
                     },
                     {
@@ -498,6 +615,18 @@ $(function () {
             btnElement.innerHTML = originalContent;
             btnElement.disabled = originalDisabled;
         };
+    }
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0"); // Meses comienzan desde 0
+        const day = String(date.getDate()).padStart(2, "0");
+        const hours = String(date.getHours()).padStart(2, "0");
+        const minutes = String(date.getMinutes()).padStart(2, "0");
+        const seconds = String(date.getSeconds()).padStart(2, "0");
+
+        // Retornar en formato deseado
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.000`;
     }
 
     function blockUI() {

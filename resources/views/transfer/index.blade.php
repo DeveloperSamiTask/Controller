@@ -11,6 +11,15 @@
         <div class="card mb-4">
             <div class="card-header border-bottom">
                 <h5 class="card-title">Lista de traslados</h5>
+                <div class="d-flex justify-content-between align-items-center row py-3 gap-3 gap-md-0">
+                    <div class="col-md-3">
+                        <div class="form-floating form-floating-outline">
+                            <input type="text" class="form-control" placeholder="YYYY-MM-DD to YYYY-MM-DD"
+                                id="flatpickr-range">
+                            <label for="flatpickr-range">Rango de Fechas</label>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="card-datatable table-responsive">
                 <table class="datatables-transfer table">
@@ -34,8 +43,12 @@
         </div>
     </div>
 @endsection
-
+@section('styles')
+    <link rel="stylesheet" href="{{ asset('vendor/libs/flatpickr/flatpickr.css') }}">
+@endsection
 
 @section('scripts')
     <script src="{{ asset('js/pages/transfer.js') }}"></script>
+    <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
+
 @endsection
