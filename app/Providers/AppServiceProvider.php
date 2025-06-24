@@ -78,7 +78,7 @@ class AppServiceProvider extends ServiceProvider
             ],
 
             [
-                'roles' => ['Administrador', 'Supervisor', 'Controller'],
+                'roles' => ['Administrador', 'Controller'],
                 'icon' => 'mdi mdi-cached',
                 'text' => 'Movimientos',
                 'dataI18n' => 'Movements',

@@ -48,12 +48,14 @@ class Kiosk extends Model
     }
 
 
-    public static function slctKiosk($moduleId)
+    public static function slctKiosk($moduleId, $allowedKioskIds = [])
     {
         return self::where('module_id', $moduleId)
+            ->whereIn('id', $allowedKioskIds)
             ->get(['id', 'name'])
             ->toArray();
     }
+
 
     public static function countKiosk($moduleId = null)
     {

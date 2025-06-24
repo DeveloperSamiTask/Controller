@@ -172,7 +172,7 @@ $(function () {
                         }
                     },
                 },
-
+                serverSide: true,
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -223,7 +223,7 @@ $(function () {
                             // Lista de roles con permiso
                             const rolesPermitidos = [
                                 "Administrador",
-                                "Almacén",
+                                "Almacen",
                             ];
 
                             // Solo para estado PENDIENTE
