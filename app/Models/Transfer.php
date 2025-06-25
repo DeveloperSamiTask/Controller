@@ -5,6 +5,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class Transfer extends Model
 {
@@ -73,6 +74,8 @@ class Transfer extends Model
                     ->orWhereIn('destination_kiosk_id', $allowedKiosks);
             })
             ->get();
+
+        Log::info("Kiosks permitidos", $allowedKiosks);
 
         return $transfers->map(fn($row) => [
             'id' => $row->id,

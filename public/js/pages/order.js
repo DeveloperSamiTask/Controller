@@ -172,7 +172,6 @@ $(function () {
                         }
                     },
                 },
-                serverSide: true,
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -468,8 +467,8 @@ $(function () {
                         },
                     },
                 ],
-    responsive: false, // asegúrate que esto esté en false
-    scrollX: true,
+                responsive: false, // asegúrate que esto esté en false
+                scrollX: true,
                 initComplete: function () {
                     this.api()
                         .columns(2)

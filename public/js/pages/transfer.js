@@ -95,7 +95,7 @@ $(function () {
                 var endDate = selectedDates[1].toLocaleDateString("fr-CA"); // YYYY-MM-D
 
                 $.ajax({
-                    url: "showOrders",
+                    url: "showTransfer",
                     type: "GET",
                     data: {
                         startDate: startDate,
@@ -104,10 +104,6 @@ $(function () {
                 })
                     .done((response) => {
                         const arr = response.data;
-
-
-                        console.log("response:", response);
-
 
                         e.clear().rows.add(arr).draw();
                     })
@@ -145,10 +141,8 @@ $(function () {
                         }
 
                         console.log(dates[0], dates[1]);
-
                     },
                 },
-                serverSide: true,
                 columns: [
                     { data: "" },
                     { data: "code" },
@@ -444,7 +438,7 @@ $(function () {
                     details: {
                         display: $.fn.dataTable.Responsive.display.modal({
                             header: function (e) {
-                                return "Details of " + e.data().transfers;
+                                return "Detalles " + e.data().transfers;
                             },
                         }),
                         type: "column",
