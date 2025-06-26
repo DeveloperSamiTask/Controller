@@ -60,6 +60,11 @@ class TransferController extends Controller
         $startDate = Carbon::createFromFormat('Y-m-d', $startDate)->startOfDay();
         $endDate = Carbon::createFromFormat('Y-m-d', $endDate)->endOfDay();
 
+        Log::info("Transfer show", [
+            'start' => $startDate->toDateTimeString(),
+            'end' => $endDate->toDateTimeString(),
+        ]);
+
 
         $transfers = Transfer::show($startDate, $endDate);
         return response()->json(['data' => $transfers]);

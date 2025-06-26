@@ -30,9 +30,11 @@
                         <tr>
                             <th></th>
                             <th>Codigo</th>
+                            <th>Usuario</th>
                             <th>Modulo</th>
                             <th>Kiosko</th>
-                            <th>Fecha</th>
+                            <th>Fecha Entrega</th>
+                            <th>Fecha Emision</th>
                             <th>Estado</th>
                             <th></th>
                         </tr>
