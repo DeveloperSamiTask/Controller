@@ -15,61 +15,6 @@ $(function () {
     var t = $(".datatables-order-details"),
         m = $(".select2");
 
-    var oneMonthAgo = new Date();
-
-    var startDate = formatDate(oneMonthAgo);
-
-    $("#flatpickr-date").flatpickr({
-        dateFormat: "Y-m-d",
-        defaultDate: [startDate],
-        locale: {
-            firstDayOfWeek: 1,
-            rangeSeparator: " Hasta ",
-            weekdays: {
-                shorthand: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
-                longhand: [
-                    "Domingo",
-                    "Lunes",
-                    "Martes",
-                    "Miércoles",
-                    "Jueves",
-                    "Viernes",
-                    "Sábado",
-                ],
-            },
-            months: {
-                shorthand: [
-                    "Ene",
-                    "Feb",
-                    "Mar",
-                    "Abr",
-                    "May",
-                    "Jun",
-                    "Jul",
-                    "Ago",
-                    "Sep",
-                    "Оct",
-                    "Nov",
-                    "Dic",
-                ],
-                longhand: [
-                    "Enero",
-                    "Febrero",
-                    "Marzo",
-                    "Abril",
-                    "Mayo",
-                    "Junio",
-                    "Julio",
-                    "Agosto",
-                    "Septiembre",
-                    "Octubre",
-                    "Noviembre",
-                    "Diciembre",
-                ],
-            },
-        },
-    });
-
     m.length &&
         m.each(function () {
             var sm = $(this);
@@ -448,7 +393,6 @@ $(function () {
         formData.append("order_details_id", $("#orderDetailsId").val() || null);
         formData.append("module_id", $("#module").val());
         formData.append("kiosk_id", $("#kiosk").val());
-        formData.append("date", $("#flatpickr-date").val());
 
         fetch(url, {
             method: "POST",

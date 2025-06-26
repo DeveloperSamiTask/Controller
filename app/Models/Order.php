@@ -64,7 +64,7 @@ class Order extends Model
             'module_id' => $row->module_id,
             'kiosk'     => optional($row->kiosk)->name,
             'kiosk_id'  => $row->kiosk_id,
-            'date'      => $row->date->locale('es')->translatedFormat('d M Y'),
+            'date' => $row->date?->locale('es')->translatedFormat('d M Y'),
             'issue_date' => $row->created_at->locale('es')->translatedFormat('d M Y h:i A'),
             'status'    => $row->status,
         ]);
