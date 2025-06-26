@@ -67,7 +67,7 @@ class Order extends Model
             'date' => $row->date?->locale('es')->translatedFormat('d M Y h:i A'),
             'issue_date' => $row->created_at->locale('es')->translatedFormat('d M Y h:i A'),
             'status'    => $row->status,
-            'img'    => $row->img_authorization ? asset('orders/' . $row->img_authorization) : null,
+            'img' => $row->img_authorization ? asset('storage/orders/' . $row->img_authorization) : null,
         ]);
     }
 }
