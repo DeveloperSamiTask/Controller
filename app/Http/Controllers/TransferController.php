@@ -25,7 +25,7 @@ class TransferController extends Controller
         $transfer = Transfer::create([
             'user_id' => auth()->id() ?? 1,
             'type_movement' => $type,
-            'movement_detail' => $request->movementDetail,
+            'movement_detail' => $request->movement_detail,
             'date' => $request->date,
             'status' => true,
             'origin_module_id' => $type !== 2 ? $request->originModule : null,
