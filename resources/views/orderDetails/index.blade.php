@@ -67,21 +67,13 @@
 
                                     <div class="row">
                                         <!-- Selección de Kiosko -->
-                                        <div class="col-lg-8 col-sm-6">
+                                        <div class="col-lg-12 col-sm-6">
                                             <div class="form-floating form-floating-outline mb-4">
                                                 <select id="kiosk" name="kiosk" class="select2 form-select"></select>
                                                 <label for="kiosk">Kiosko</label>
                                             </div>
                                         </div>
 
-                                        <!-- Fecha de Orden -->
-                                        <div class="col-lg-4 col-sm-6">
-                                            <div class="form-floating form-floating-outline">
-                                                <input type="text" class="form-control" placeholder="YYYY-MM-DD"
-                                                    id="flatpickr-date" name="flatpickr-date">
-                                                <label for="flatpickr-date">Fecha de Orden</label>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             @endif

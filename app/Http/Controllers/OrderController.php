@@ -52,7 +52,6 @@ class OrderController extends Controller
             $order->module_id = $request->module_id;
             $order->kiosk_id = $request->kiosk_id;
             $order->status = false;
-            $order->date = $request->date;
             $order->user_id = Auth::id();
             $order->save();
             $order->code = $request->kiosk_id . now()->format('Ymd') . $order->id;
@@ -132,6 +131,7 @@ class OrderController extends Controller
             $order = Order::findOrFail($recordId);
             $order->img_authorization = $fileName;
             $order->status = 2;
+            $order->date = now(); // Actualiza la fecha al momento de recibir el pedido
             $order->save();
 
             // REGISTRO EN KARDEX POR CADA PRODUCTO
