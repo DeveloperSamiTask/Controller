@@ -32,7 +32,7 @@ class Kardex extends Model
             ->where('kiosk_id', $kiosk)
             ->where('product_id', $product)
             ->whereBetween('date', [$date_init, $date_finish])
-            ->orderBy('date', 'desc')
+            ->orderBy('created_at', 'desc')
             ->get();
         $data = [];
 
@@ -41,7 +41,7 @@ class Kardex extends Model
                 'id' => $row->id,
                 'code' => $row->code,
                 'concept' => $row->concept,
-                'date' => $row->date,
+                'date' => $row->created_at->format('d/m/Y H:i'),
                 'module_id' => $row->module_id,
                 'module' => optional($row->module)->name,
                 'kiosk_id' => $row->kiosk_id,

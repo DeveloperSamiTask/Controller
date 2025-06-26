@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Kardex\CreateKardex;
 use App\Models\Order;
+use App\Models\OrderDetails;
 use App\Models\OrderHistory;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -111,7 +112,7 @@ class OrderController extends Controller
         return response()->json($orderHistory);
     }
 
-    public function signature(Request $request)
+    public function signature(Request $request, CreateKardex $kardexService)
     {
         try {
             $request->validate([
@@ -132,6 +133,18 @@ class OrderController extends Controller
             $order->img_authorization = $fileName;
             $order->status = 2;
             $order->save();
+
+            // REGISTRO EN KARDEX POR CADA PRODUCTO
+            $orderDetails = OrderDetails::where('order_id', $order->id)->get();
+            foreach ($orderDetails as $detail) {
+                $kioskId = $order->kiosk_id;
+                $productId = $detail->product_id;
+                $quantity = $detail->quantity;
+                $concept = 'INGRESO - ALMACEN';
+                $code = $order->code;
+
+                $kardexService->create($kioskId, $productId, $quantity, $concept, $code);
+            }
 
             $this->historyService->log($recordId, null, 'order_received', null, null, 'Pedido Finalizado');
 

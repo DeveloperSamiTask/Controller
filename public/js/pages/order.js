@@ -175,9 +175,11 @@ $(function () {
                 columns: [
                     { data: "" },
                     { data: "code" },
+                    { data: "user" },
                     { data: "module" },
                     { data: "kiosk" },
                     { data: "date" },
+                    { data: "issue_date" },
                     { data: "status" },
                     { data: "" },
                 ],
@@ -200,13 +202,6 @@ $(function () {
                         },
                     },
                     {
-                        targets: 2,
-                        responsivePriority: 2,
-                        render: function (t, e, n, s) {
-                            return `<span class="h6 ps-0">${t}</span>`;
-                        },
-                    },
-                    {
                         targets: 3,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
@@ -214,7 +209,14 @@ $(function () {
                         },
                     },
                     {
-                        targets: 5,
+                        targets: 4,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
+                    {
+                        targets: 7,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
                             const info = status[t];
@@ -259,7 +261,7 @@ $(function () {
                         },
                     },
                 ],
-                order: [[4, "desc"]],
+                order: [[5, "desc"]],
                 dom: '<"row mx-2"<"col-md-2"<"me-3"l>><"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-3 mb-md-0 gap-3"fB>>>t<"row mx-2"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
                 language: {
                     sLengthMenu: "Mostrar _MENU_",
