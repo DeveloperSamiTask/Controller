@@ -228,7 +228,7 @@ $(function () {
                             ];
 
                             // Solo para estado PENDIENTE
-                            if (parseInt(t) === 1) {
+                            if (parseInt(t) == 1) {
                                 if (rolesPermitidos.includes(currentUserRole)) {
                                     return `
                                             <form class="upload-signature-form d-inline" data-id="${n.id}">
@@ -240,6 +240,20 @@ $(function () {
                                         `;
                                 } else {
                                     return `<span class="btn ${info.class}">${info.title}</span>`;
+                                }
+                            }
+
+                            // Atendido = 2 → Mostrar botón que abre modal
+                            if (parseInt(t) === 2) {
+                                if (n.img) {
+                                    return `
+                                        <button type="button" class="btn ${info.class} btn-view-signature"
+                                            data-signature="${n.img}">
+                                            ${info.title}
+                                        </button>
+                                    `;
+                                } else {
+                                    return `<span class="badge bg-secondary">Sin firma</span>`;
                                 }
                             }
 
@@ -718,6 +732,12 @@ $(function () {
             .always(() => {
                 $.unblockUI();
             });
+    });
+
+    e.on("click", ".btn-view-signature", function () {
+        const imgSrc = $(this).data("signature");
+        $("#modalSignatureImage").attr("src", imgSrc);
+        $("#signatureModal").modal("show");
     });
 
     $("#offcanvasOrder").on("hidden.bs.offcanvas", function () {
