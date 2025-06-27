@@ -49,7 +49,7 @@ class Order extends Model
         ];
 
         $query = self::whereBetween('created_at', [$startDate, $endDate])
-            ->whereIn('kiosk_id', $allowedKiosks); // 🔐 Solo kioskos permitidos
+            ->whereIn('kiosk_id', $allowedKiosks)->orderBy('created_at', 'desc'); // 🔐 Solo kioskos permitidos
 
         if (isset($statusFilters[$role]) && is_array($statusFilters[$role])) {
             [$operator, $value] = $statusFilters[$role];
