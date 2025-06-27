@@ -117,7 +117,7 @@ $(function () {
                         },
                     },
                 ],
-                order: [2, "desc"],
+                order: [3, "desc"],
                 dom: '<"card-header d-flex rounded-0 flex-wrap py-md-0"<"me-5 ms-n2"f><"d-flex justify-content-start justify-content-md-end align-items-baseline"<"dt-action-buttons d-flex align-items-start align-items-md-center justify-content-sm-center mb-3 mb-sm-0 gap-3"lB>>>t<"row mx-1"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
                 lengthMenu: [7, 10, 20, 50, 70, 100],
                 language: {
@@ -137,7 +137,7 @@ $(function () {
                                 text: '<i class="mdi mdi-printer-outline me-1" ></i>Print',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2],
+                                    columns: [1, 2,, 3, 4, 5, 6, 7, 8, 9],
                                     format: {
                                         body: function (t, e, n) {
                                             var s;
@@ -181,7 +181,7 @@ $(function () {
                                 text: '<i class="mdi mdi-file-document-outline me-1" ></i>Csv',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2],
+                                    columns: [1, 2,, 3, 4, 5, 6, 7, 8, 9],
                                     format: {
                                         body: function (t, e, n) {
                                             var s;
@@ -213,7 +213,7 @@ $(function () {
                                 text: '<i class="mdi mdi-file-excel-outline me-1"></i>Excel',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2],
+                                    columns: [1, 2,, 3, 4, 5, 6, 7, 8, 9],
                                     format: {
                                         body: function (t, e, n) {
                                             var s;
@@ -245,7 +245,7 @@ $(function () {
                                 text: '<i class="mdi mdi-file-pdf-box me-1"></i>Pdf',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2],
+                                    columns: [1, 2,, 3, 4, 5, 6, 7, 8, 9],
                                     format: {
                                         body: function (t, e, n) {
                                             var s;
@@ -277,7 +277,7 @@ $(function () {
                                 text: '<i class="mdi mdi-content-copy me-1"></i>Copy',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2],
+                                    columns: [1, 2,, 3, 4, 5, 6, 7, 8, 9],
                                     format: {
                                         body: function (t, e, n) {
                                             var s;

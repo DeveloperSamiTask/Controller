@@ -186,11 +186,9 @@
         const urlQuantity = "{{ route('details.quantity') }}";
         const urlStatus = "{{ route('details.status') }}";
         const urlDelete = "{{ route('details.destroy', ':id') }}";
-        const dataOrder = @json($order ?? null);
         const role = @json(auth()->user()->rol);
         const userId = @json(auth()->user()->id);
         const kiosksAllowed = "{{ auth()->user()->kiosks_allowed }}".split(',');
-        console.log(kiosksAllowed);
 
         const kiosk = @json($order->kiosk_id);
 
