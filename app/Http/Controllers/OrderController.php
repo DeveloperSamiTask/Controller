@@ -68,7 +68,7 @@ class OrderController extends Controller
             $order->details()->create([
                 'product_id' => $request->product_id,
                 'quantity' => $request->quantity,
-                'user_id' => 1,  // auth()->id(),
+                'user_id' => Auth::id(),  // auth()->id(),
             ]);
         }
 

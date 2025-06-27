@@ -42,7 +42,7 @@ $(function () {
                     { data: "id" },
                     { data: "product" },
                     { data: "quantity" },
-                    { data: "measure" },
+                    { data: "user" },
                     { data: "" },
                 ],
                 columnDefs: [

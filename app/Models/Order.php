@@ -12,7 +12,7 @@ class Order extends Model
     protected $fillable = ['code', 'user_id', 'module_id', 'kiosk_id', 'date', 'status'];
 
     protected $casts = [
-        'date' => 'date',
+        'date' => 'datetime',
     ];
 
     public function module()

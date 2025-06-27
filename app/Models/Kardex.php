@@ -34,6 +34,7 @@ class Kardex extends Model
             ->whereBetween('date', [$date_init, $date_finish])
             ->orderBy('created_at', 'desc')
             ->get();
+            
         $data = [];
 
         foreach ($kardex as $row) {

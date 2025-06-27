@@ -17,19 +17,19 @@ $(function () {
         i = $(".select2"),
         status = {
             0: {
-                title: "En Revision",
+                title: "EN REVISION",
                 class: "rounded-pill bg-label-info",
             },
             1: {
-                title: "Pendiente",
+                title: "PENDIENTE",
                 class: "rounded-pill bg-label-warning",
             },
             2: {
-                title: "Atendido",
+                title: "ATENDIDO",
                 class: "rounded-pill bg-label-success",
             },
             3: {
-                title: "Cancelado",
+                title: "CANCELADO",
                 class: "rounded-pill bg-label-danger",
             },
         },
@@ -294,7 +294,7 @@ $(function () {
                                 text: '<i class="mdi mdi-printer-outline me-1" ></i>Print',
                                 className: "dropdown-item",
                                 exportOptions: {
-                                    columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                                    columns: [1, 2, 3, 4, 5, 6, 7],
                                     format: {
                                         body: function (e, t, a) {
                                             var n;
@@ -339,7 +339,7 @@ $(function () {
                                 className: "dropdown-item",
                                 exportOptions: {
                                     columns: [
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        1, 2, 3, 4, 5, 6, 7, 11, 12,
                                         13, 14,
                                     ],
                                     format: {
@@ -374,7 +374,7 @@ $(function () {
                                 className: "dropdown-item",
                                 exportOptions: {
                                     columns: [
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        1, 2, 3, 4, 5, 6, 7, 11, 12,
                                         13, 14,
                                     ],
                                     format: {
@@ -409,7 +409,7 @@ $(function () {
                                 className: "dropdown-item",
                                 exportOptions: {
                                     columns: [
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        1, 2, 3, 4, 5, 6, 7, 11, 12,
                                         13, 14,
                                     ],
                                     format: {
@@ -444,7 +444,7 @@ $(function () {
                                 className: "dropdown-item",
                                 exportOptions: {
                                     columns: [
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                        1, 2, 3, 4, 5, 6, 7, 11, 12,
                                         13, 14,
                                     ],
                                     format: {
@@ -487,7 +487,7 @@ $(function () {
                 scrollX: true,
                 initComplete: function () {
                     this.api()
-                        .columns(2)
+                        .columns(3)
                         .every(function () {
                             var t = this,
                                 a = $(
@@ -518,7 +518,7 @@ $(function () {
                                 });
                         }),
                         this.api()
-                            .columns(3)
+                            .columns(4)
                             .every(function () {
                                 var t = this,
                                     a = $(
@@ -550,7 +550,7 @@ $(function () {
                                     });
                             }),
                         this.api()
-                            .columns(5)
+                            .columns(7)
                             .every(function () {
                                 var t = this,
                                     a = $(
