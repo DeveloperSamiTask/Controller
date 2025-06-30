@@ -9,7 +9,22 @@ use Illuminate\Database\Eloquent\Model;
 class Kardex extends Model
 {
     use HasFactory;
-    protected $fillable = ['module_id', 'kiosk_id', 'product_id', 'concept', 'code', 'date', 'previous_quantity', 'quantity', 'current_quantity', 'user'];
+    protected $fillable = [
+        'module_id',
+        'kiosk_id',
+        'product_id',
+        'concept',
+        'code',
+        'date',
+        'previous_quantity',
+        'quantity',
+        'current_quantity',
+        'user'
+    ];
+
+    protected $casts = [
+        'date' => 'date',
+    ];
 
     public function module()
     {
@@ -34,7 +49,7 @@ class Kardex extends Model
             ->whereBetween('date', [$date_init, $date_finish])
             ->orderBy('created_at', 'desc')
             ->get();
-            
+
         $data = [];
 
         foreach ($kardex as $row) {
@@ -42,6 +57,7 @@ class Kardex extends Model
                 'id' => $row->id,
                 'code' => $row->code,
                 'concept' => $row->concept,
+                'date_emision' => $row->date->format('d/m/Y'),
                 'date' => $row->created_at->format('d/m/Y H:i'),
                 'module_id' => $row->module_id,
                 'module' => optional($row->module)->name,

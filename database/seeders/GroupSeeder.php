@@ -113,8 +113,8 @@ class GroupSeeder extends Seeder
             ['family_code' => '09', 'line_code' => '002', 'code' => '0205', 'name' => 'MAQUINARIA SIMPLE'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0206', 'name' => 'MAQUINARIA SIMPLE II'],
             ['family_code' => '09', 'line_code' => '002', 'code' => '0207', 'name' => 'TICKETS'],
-            ['family_code' => '09', 'line_code' => '002', 'code' => '0206', 'name' => 'VARIOS'],
-            
+            ['family_code' => '09', 'line_code' => '002', 'code' => '0208', 'name' => 'VARIOS'],
+
             ['family_code' => '09', 'line_code' => '001', 'code' => '0193', 'name' => 'LIMPIEZA'],
             ['family_code' => '09', 'line_code' => '001', 'code' => '0194', 'name' => 'IMPRENTA'],
             ['family_code' => '09', 'line_code' => '001', 'code' => '0195', 'name' => 'TIENDITA'],

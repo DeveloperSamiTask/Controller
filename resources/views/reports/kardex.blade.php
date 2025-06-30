@@ -58,7 +58,8 @@
                             <th></th>
                             <th>Codigo</th>
                             <th>Concepto</th>
-                            <th>Fecha</th>
+                            <th>Fecha Creación</th>
+                            <th>Fecha Emisión</th>
                             <th>Modulo</th>
                             <th>Kiosko</th>
                             <th>Producto</th>

@@ -152,7 +152,7 @@ $(function () {
     });
 
     $(document).on("change", "#statusProduct", function () {
-        var status = $(this).prop("checked");
+        var status = Number($(this).prop("checked"));
         var kiosk = $("#kiosk").val();
         let row = $(this).closest("tr");
         let rowData = $(this).closest("table").DataTable().row(row).data();

@@ -151,13 +151,11 @@ class ProductController extends Controller
         ]);
     }
 
-
-
     public function updateStatus(Request $request)
     {
         $kiosk = Kiosk::findOrFail($request->kiosk);
         $kiosk->products()->updateExistingPivot($request->product, [
-            'status' => $request->status == 'true' ? true : false,
+                'status' => $request->status ? true : false,
         ]);
 
         return response()->json([

@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Log;
 
 class CreateKardex
 {
-    public function create($kiosk, $product, $quantity, $concept, $code = null): Kardex
+    public function create($kiosk, $product, $quantity, $concept, $code = null, $date_emision): Kardex
     {
-        return DB::transaction(function () use ($kiosk, $product, $quantity, $concept, $code) {
+        return DB::transaction(function () use ($kiosk, $product, $quantity, $concept, $code, $date_emision) {
 
             $kiosk  = Kiosk::find($kiosk);
 
@@ -41,7 +41,7 @@ class CreateKardex
             $kardex->module_id = $kiosk->module_id;
             $kardex->kiosk_id = $kiosk->id;
             $kardex->product_id = $product;
-            $kardex->date = now();
+            $kardex->date = $date_emision;
             $kardex->concept = $concept;
             $kardex->code = $code;
             $kardex->previous_quantity = $ant_unit;

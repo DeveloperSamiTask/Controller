@@ -138,7 +138,7 @@ class CountController extends Controller
 
         if ($attribute == 'quantity') {
             $tableModule = DB::table($request->table)->where('id', $recordId)->first();
-            (new CreateKardex)->create($tableModule->kiosk_id, $tableModule->product_id, $newValue, 'CONTEO');
+            (new CreateKardex)->create($tableModule->kiosk_id, $tableModule->product_id, $newValue, 'CONTEO', null, $tableModule->record);
         }
 
         // Si no se actualizó ningún registro, retornar un error
