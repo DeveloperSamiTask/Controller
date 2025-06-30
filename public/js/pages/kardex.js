@@ -56,6 +56,7 @@ $(function () {
                     { data: "code" },
                     { data: "concept" },
                     { data: "date" },
+                    { data: "date_emision" },
                     { data: "module" },
                     { data: "kiosk" },
                     { data: "product" },
@@ -79,13 +80,6 @@ $(function () {
                         orderable: !1,
                         render: function (t, e, s, n) {
                             return `<a href="#"><span>${t}</span></a>`;
-                        },
-                    },
-                    {
-                        targets: 2,
-                        orderable: !1,
-                        render: function (t, e, s, n) {
-                            return `${t ?? ''}`;
                         },
                     },
                     {
@@ -116,8 +110,15 @@ $(function () {
                             return `<span class="h6 ps-0">${t}</span>`;
                         },
                     },
+                    {
+                        targets: 7,
+                        responsivePriority: 2,
+                        render: function (t, e, n, s) {
+                            return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
                 ],
-                order: [3, "desc"],
+                order: [4, "desc"],
                 dom: '<"card-header d-flex rounded-0 flex-wrap py-md-0"<"me-5 ms-n2"f><"d-flex justify-content-start justify-content-md-end align-items-baseline"<"dt-action-buttons d-flex align-items-start align-items-md-center justify-content-sm-center mb-3 mb-sm-0 gap-3"lB>>>t<"row mx-1"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
                 lengthMenu: [7, 10, 20, 50, 70, 100],
                 language: {

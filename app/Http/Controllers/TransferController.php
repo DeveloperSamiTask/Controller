@@ -93,19 +93,21 @@ class TransferController extends Controller
 
         match ($transfer->type_movement) {
             1 => $this->createTransferKardex($transfer, $productId, $code), // Traslado
-            2 => (new CreateKardex)->create(
+            2 => (new CreateKardex)->create( // Ingreso directo
                 $transfer->destination_kiosk_id,
                 $productId,
                 $productId,
                 'INGRESO DIRECTO',
-                $code
+                $code,
+                $transfer->date
             ),
-            3 => (new CreateKardex)->create(
+            3 => (new CreateKardex)->create( // Salida directa
                 $transfer->origin_kiosk_id,
                 $productId,
                 $productId,
                 'SALIDA DIRECTA',
-                $code
+                $code,
+                $transfer->date
             ),
         };
     }
@@ -117,7 +119,8 @@ class TransferController extends Controller
             $productId,
             $productId,
             'SALIDA - TRASLADO',
-            $code
+            $code,
+            $transfer->date
         );
 
         (new CreateKardex)->create(
@@ -125,7 +128,8 @@ class TransferController extends Controller
             $productId,
             $productId,
             'INGRESO - TRASLADO',
-            $code
+            $code,
+            $transfer->date
         );
     }
 

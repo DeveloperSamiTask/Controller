@@ -143,7 +143,7 @@ class OrderController extends Controller
                 $concept = 'INGRESO - ALMACEN';
                 $code = $order->code;
 
-                $kardexService->create($kioskId, $productId, $quantity, $concept, $code);
+                $kardexService->create($kioskId, $productId, $quantity, $concept, $code, null, $order->date);
             }
 
             $this->historyService->log($recordId, null, 'order_received', null, null, 'Pedido Finalizado');
