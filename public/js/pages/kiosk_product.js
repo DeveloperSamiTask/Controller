@@ -54,7 +54,7 @@ $(function () {
                         render: function (t, e, s, n) {
                             return `<label class="switch switch-success">
                                         <input type="checkbox" id="statusProduct" class="switch-input" ${
-                                            t ? "checked" : ""
+                                            Number(t) ? "checked" : ""
                                         } />
                                         <span class="switch-toggle-slider">
                                         <span class="switch-on">
