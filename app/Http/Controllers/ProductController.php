@@ -155,7 +155,7 @@ class ProductController extends Controller
     {
         $kiosk = Kiosk::findOrFail($request->kiosk);
         $kiosk->products()->updateExistingPivot($request->product, [
-                'status' => $request->status == 'active' ? 1 : 0,
+            'status' => $request->status == 'active' ? 1 : 0,
         ]);
 
         return response()->json([
