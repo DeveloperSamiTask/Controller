@@ -73,6 +73,7 @@ class Transfer extends Model
                 $query->whereIn('origin_kiosk_id', $allowedKiosks)
                     ->orWhereIn('destination_kiosk_id', $allowedKiosks);
             })
+            ->orderByDesc('id')
             ->get();
 
         Log::info("Kiosks permitidos", $allowedKiosks);
