@@ -36,7 +36,6 @@ $(function () {
             (t.DataTable({
                 ajax: {
                     url: urlKiosks,
-                    type: "GET",
                     data: function (d) {
                         d.module = $("#module").val();
                         d.date = $("#date").val();
@@ -347,6 +346,16 @@ $(function () {
 
     });
 
+    // Mostrar bloqueo antes de hacer la petición AJAX
+    t.on('preXhr.dt', function () {
+        blockUI();
+    });
+
+    // Ocultar bloqueo cuando finaliza la carga de datos
+    t.on('xhr.dt', function () {
+        $.unblockUI();
+    });
+
     $('#module').change(function () {
         resetButton();
     })
@@ -356,25 +365,7 @@ $(function () {
     })
 
     $(".data-search").on("click", function () {
-        const module = $('#module').val();
-        const date = $('#date').val();
-
-        blockUI();
-        $.ajax({
-            url: urlKiosks,
-            method: "GET",
-            data: { module: module, date: date },
-        })
-            .done((data) => {
-                t.DataTable().ajax.reload();
-            })
-            .fail((error) => {
-                console.log(error.responseText);
-            })
-            .always(() => {
-                $.unblockUI();
-            });
-
+        t.DataTable().ajax.reload();
     });
 
     $(".download").on("click", function () {
