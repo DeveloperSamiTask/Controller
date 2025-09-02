@@ -49,7 +49,7 @@ $(function () {
                             return `<a href="javascript:;" class="updatePosition" data-bs-toggle="modal" data-bs-target="#modalUpdatePosition">${t}</a>`;
                         },
                     },
-                    {
+                    {   
                         targets: 4,
                         render: function (t, e, s, n) {
                             return `<label class="switch switch-success">

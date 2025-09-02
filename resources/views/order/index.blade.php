@@ -35,6 +35,7 @@
                             <th>Kiosko</th>
                             <th>Fecha Entrega</th>
                             <th>Fecha Emision</th>
+                            <th>observacion</th>
                             <th>Estado</th>
                             <th></th>
                         </tr>

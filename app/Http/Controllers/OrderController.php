@@ -53,6 +53,7 @@ class OrderController extends Controller
             $order->kiosk_id = $request->kiosk_id;
             $order->status = false;
             $order->user_id = Auth::id();
+            $order->observation = $request->observation;
             $order->save();
             $order->code = $request->kiosk_id . now()->format('Ymd') . $order->id;
             $order->save();
