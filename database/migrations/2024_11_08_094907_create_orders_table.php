@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreignId('module_id');
             $table->foreignId('kiosk_id');
             $table->foreignId('user_id');
+            $table->text('observation')->nullable();
             $table->dateTime('date')->nullable();
             $table->boolean('status');
             $table->string('img_authorization')->nullable();

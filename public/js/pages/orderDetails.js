@@ -393,6 +393,7 @@ $(function () {
         formData.append("order_details_id", $("#orderDetailsId").val() || null);
         formData.append("module_id", $("#module").val());
         formData.append("kiosk_id", $("#kiosk").val());
+        formData.append("observation", $("#observation").val());
 
         fetch(url, {
             method: "POST",

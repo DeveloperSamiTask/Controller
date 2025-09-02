@@ -180,6 +180,7 @@ $(function () {
                     { data: "kiosk" },
                     { data: "date" },
                     { data: "issue_date" },
+                    { data: "observation" },
                     { data: "status" },
                     { data: "" },
                 ],
@@ -216,7 +217,7 @@ $(function () {
                         },
                     },
                     {
-                        targets: 7,
+                        targets: -2,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
                             const info = status[t];

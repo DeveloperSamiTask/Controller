@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     use HasFactory;
-    protected $fillable = ['code', 'user_id', 'module_id', 'kiosk_id', 'date', 'status'];
+    protected $fillable = ['code', 'user_id', 'module_id', 'kiosk_id', 'observation','date', 'status'];
 
     protected $casts = [
         'date' => 'datetime',
@@ -64,6 +64,7 @@ class Order extends Model
             'module_id' => $row->module_id,
             'kiosk'     => optional($row->kiosk)->name,
             'kiosk_id'  => $row->kiosk_id,
+            'observation'  => $row->observation,
             'date' => $row->date?->locale('es')->translatedFormat('d M Y h:i A'),
             'issue_date' => $row->created_at->locale('es')->translatedFormat('d M Y h:i A'),
             'status'    => $row->status,

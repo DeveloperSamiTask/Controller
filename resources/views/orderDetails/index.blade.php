@@ -73,7 +73,12 @@
                                                 <label for="kiosk">Kiosko</label>
                                             </div>
                                         </div>
-
+                                        <div class="col-lg-12 col-sm-6">
+                                            <div class="form-floating form-floating-outline mb-4">
+                                                <textarea class="form-control" placeholder="Observaciones" id="observation"></textarea>
+                                                <label for="observation">Observaciones</label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             @endif
@@ -127,8 +132,7 @@
                         <label for="quantity">Cantidad</label>
                     </div>
                     <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
-                    <button type="reset" class="btn btn-outline-secondary"
-                        data-bs-dismiss="offcanvas">Cancelar</button>
+                    <button type="reset" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Cancelar</button>
                 </form>
             </div>
         </div>
