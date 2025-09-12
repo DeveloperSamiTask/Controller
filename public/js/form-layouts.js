@@ -255,7 +255,7 @@
 
             selectKioskProducts(origin, destination, type);
             $(".add-new").removeClass("disabled").prop("disabled", false);
-            
+
         });
 
         // Ejecutar al cargar
@@ -353,6 +353,12 @@
                 );
                 $typeSelect.append(
                     '<option value="6">Salida a Jockey</option>'
+                );
+                $typeSelect.append(
+                    '<option value="7">No Lee lector de caja nueva</option>'
+                );
+                $typeSelect.append(
+                    '<option value="8">No Lee lector de caja traída por el visitante</option>'
                 );
             }
 
