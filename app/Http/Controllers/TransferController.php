@@ -89,6 +89,7 @@ class TransferController extends Controller
     private function registerKardex(Transfer $transfer, array $product): void
     {
         $productId = $product[0];
+        $quantity = $product[2];
         $code = $transfer->code;
 
         match ($transfer->type_movement) {
@@ -96,7 +97,7 @@ class TransferController extends Controller
             2 => (new CreateKardex)->create( // Ingreso directo
                 $transfer->destination_kiosk_id,
                 $productId,
-                $productId,
+                $quantity,
                 'INGRESO DIRECTO',
                 $code,
                 $transfer->date
@@ -104,7 +105,7 @@ class TransferController extends Controller
             3 => (new CreateKardex)->create( // Salida directa
                 $transfer->origin_kiosk_id,
                 $productId,
-                $productId,
+                $quantity,
                 'SALIDA DIRECTA',
                 $code,
                 $transfer->date
