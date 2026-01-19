@@ -14,4 +14,9 @@ class MovementType extends Model
     {
         return $this->belongsTo(MovementCategory::class, 'category_id');
     }
+
+    public function transfers()
+    {
+        return $this->hasMany(Transfer::class);
+    }
 }

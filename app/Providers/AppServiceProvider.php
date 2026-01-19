@@ -186,6 +186,13 @@ class AppServiceProvider extends ServiceProvider
                 'dataI18n' => 'Reports',
             ],
             [
+                'roles' => ['Administrador', 'Controller'],
+                'route' => 'reports.transfers',
+                'icon' => 'mdi mdi-swap-horizontal',
+                'text' => 'Reporte Traslados',
+                'dataI18n' => 'Transfers Report',
+            ],
+            [
                 'roles' => ['Administrador', 'Controller', 'Supervisor'],
                 'route' => 'reports.kardex',
                 'icon' => 'mdi mdi-chart-timeline',

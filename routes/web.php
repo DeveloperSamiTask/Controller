@@ -204,6 +204,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('Palapa-Cetico', [ReportController::class, 'palapaCetico'])->name('palapa-cetico');
         Route::get('showPalapaCetico', [ReportController::class, 'showPalapaCetico'])->name('palapa-cetico.show');
         Route::post('downloadPalapaCetico', [ReportController::class, 'downloadPalapaCetico'])->name('palapa-cetico.download');
+        Route::get('Translados', [ReportController::class, 'transfers'])->name('transfers');
+        Route::get('showTransfers', [ReportController::class, 'showTransfers'])->name('transfers.show');
+
     });
 
     Route::controller(MovementController::class)->group(function () {

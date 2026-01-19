@@ -131,7 +131,7 @@ class ReportController extends Controller
                             'date' => Carbon::parse($request->date)->format('d-M-Y'),
                         ];
                     }
-            });
+                });
         }
         return response()->json(['data' => $data]);
     }
@@ -488,5 +488,24 @@ class ReportController extends Controller
                 });
         }
         return Excel::download(new ReportPalapaCetico($groupedProducts, $date, $nameModule), 'palapa-cetico.xlsx');
+    }
+
+    public function transfers()
+    {
+        $title = 'Transferencias';
+        $modules = Module::get(['id', 'name']);
+        return view('reports.transfers', compact('title', 'modules'));
+    }
+
+    public function showTransfers(Request $request)
+    {
+        $transfers = TransferDetails::showTransferReport(
+            $request->start_date,
+            $request->end_date,
+            $request->module,
+            $request->kiosk
+        );
+
+        return response()->json(['data' => $transfers]);
     }
 }
