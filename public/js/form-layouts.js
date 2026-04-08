@@ -1,5 +1,5 @@
 "use strict";
-!(function () {})(),
+(!(function () {})(),
     $(function () {
         let csrfToken = $('meta[name="csrf-token"]').attr("content");
         let e,
@@ -15,14 +15,14 @@
                 : 0),
             t.length && t.sticky({ topSpacing: e, zIndex: 9 }),
             $(".select2"));
-        t.length &&
+        (t.length &&
             t.each(function () {
                 var e = $(this);
-                select2Focus(e),
+                (select2Focus(e),
                     e.wrap('<div class="position-relative"></div>').select2({
                         dropdownParent: e.parent(),
                         placeholder: e.data("placeholder"),
-                    });
+                    }));
             }),
             l &&
                 l.flatpickr({
@@ -48,8 +48,8 @@
                     }
 
                     $("#formTitle").text(newTitle);
-                }
-            );
+                },
+            ));
 
         $.ajaxSetup({
             headers: {
@@ -57,7 +57,7 @@
             },
         });
 
-        s.length &&
+        (s.length &&
             ((d = s.DataTable({
                 columnDefs: [
                     {
@@ -152,13 +152,13 @@
             $(".dt-action-buttons").addClass("pt-0"),
             $(".dt-buttons").addClass("d-flex flex-wrap")),
             setTimeout(() => {
-                $(".dataTables_filter .form-control").removeClass(
-                    "form-control-sm"
+                ($(".dataTables_filter .form-control").removeClass(
+                    "form-control-sm",
                 ),
                     $(".dataTables_length .form-select").removeClass(
-                        "form-select-sm"
-                    );
-            }, 300);
+                        "form-select-sm",
+                    ));
+            }, 300));
 
         $(".add-new").on("click", function () {
             $("#modal-title").text("Agregar Producto");
@@ -236,7 +236,7 @@
             const origin = $(this).val();
             const destination = $("#destination_kiosk_id").val();
             const type = $(
-                "input[name='customDeliveryRadioIcon']:checked"
+                "input[name='customDeliveryRadioIcon']:checked",
             ).val();
 
             selectKioskProducts(origin, destination, type);
@@ -250,12 +250,11 @@
             const origin = $("#origin_kiosk_id").val();
             const destination = $(this).val();
             const type = $(
-                "input[name='customDeliveryRadioIcon']:checked"
+                "input[name='customDeliveryRadioIcon']:checked",
             ).val();
 
             selectKioskProducts(origin, destination, type);
             $(".add-new").removeClass("disabled").prop("disabled", false);
-
         });
 
         // Ejecutar al cargar
@@ -309,7 +308,7 @@
 
         function handleMovementTypeChange() {
             const selectedValue = $(
-                'input[name="customDeliveryRadioIcon"]:checked'
+                'input[name="customDeliveryRadioIcon"]:checked',
             ).val();
             handleOriginDestinyVisibility(selectedValue);
             handleSalidaSelectVisibility(selectedValue);
@@ -322,7 +321,7 @@
         // Al cambiar el tipo de movimiento
         $('input[name="customDeliveryRadioIcon"]').on(
             "change",
-            handleMovementTypeChange
+            handleMovementTypeChange,
         );
 
         function updateTypeMovementOptions(type) {
@@ -332,33 +331,42 @@
             if (type === "1") {
                 // Traslado
                 $typeSelect.append(
-                    '<option value="1" selected>Traslado entre kioskos</option>'
+                    '<option value="1" selected>Traslado entre kioskos</option>',
                 );
             } else if (type === "2") {
                 // Ingreso Directo
                 $typeSelect.append(
-                    '<option value="2" selected>Ingreso Directo</option>'
+                    '<option value="2" selected>Ingreso Directo</option>',
                 );
             } else if (type === "3") {
                 // Salida Directa
                 $typeSelect.append('<option value="">Seleccionar</option>');
                 $typeSelect.append(
-                    '<option value="3">Salida por cumpleaños</option>'
+                    '<option value="3">Salida por cumpleaños</option>',
                 );
                 $typeSelect.append(
-                    '<option value="4">Salida por vencimiento</option>'
+                    '<option value="4">Salida por vencimiento</option>',
                 );
                 $typeSelect.append(
-                    '<option value="5">Salida por producto en mal estado</option>'
+                    '<option value="5">Salida por producto en mal estado</option>',
                 );
                 $typeSelect.append(
-                    '<option value="6">Salida a Jockey</option>'
+                    '<option value="6">Salida a Jockey</option>',
                 );
                 $typeSelect.append(
-                    '<option value="7">No Lee lector de caja nueva</option>'
+                    '<option value="7">No Lee lector de caja nueva</option>',
                 );
                 $typeSelect.append(
-                    '<option value="8">No Lee lector de caja traída por el visitante</option>'
+                    '<option value="8">No Lee lector de caja traída por el visitante</option>',
+                );
+                                $typeSelect.append(
+                    '<option value="9">Salida Disp. por Calidad</option>',
+                );
+                $typeSelect.append(
+                    '<option value="10">Reposición al 100% - No Lee molinete </option>',
+                );
+                $typeSelect.append(
+                    '<option value="11">Reposición al 100% - No Lee lector de juegos</option>',
                 );
             }
 
@@ -483,7 +491,7 @@
 
             const dataSend = {
                 type_movement: $(
-                    'input[name="customDeliveryRadioIcon"]:checked'
+                    'input[name="customDeliveryRadioIcon"]:checked',
                 ).val(), // Nuevo campo
                 movement_detail: $("#type_movement").val(),
                 productList: tableData,
@@ -507,7 +515,7 @@
                 .then((response) => {
                     if (!response.ok) {
                         throw new Error(
-                            "Hubo un problema al procesar el formulario."
+                            "Hubo un problema al procesar el formulario.",
                         );
                     }
                     return response.json();
@@ -554,14 +562,14 @@
                         $("<option>", {
                             value: "",
                             text: "Seleccione un kiosko",
-                        })
+                        }),
                     );
                     $.each(data, function (index, group) {
                         $("#origin_kiosk_id").append(
                             $("<option>", {
                                 value: group.id,
                                 text: group.name,
-                            })
+                            }),
                         );
                     });
                 })
@@ -586,14 +594,14 @@
                         $("<option>", {
                             value: "",
                             text: "Seleccione un kiosko",
-                        })
+                        }),
                     );
                     $.each(data, function (index, group) {
                         $("#destination_kiosk_id").append(
                             $("<option>", {
                                 value: group.id,
                                 text: group.name,
-                            })
+                            }),
                         );
                     });
                 })
@@ -608,7 +616,7 @@
         function selectKioskProducts(
             originId,
             destinationId = null,
-            movementType
+            movementType,
         ) {
             blockUI();
             $.ajax({
@@ -627,7 +635,7 @@
                             $("<option>", {
                                 value: "",
                                 text: "Seleccionar productos",
-                            })
+                            }),
                         );
 
                     $.each(data.data, function (index, product) {
@@ -637,7 +645,7 @@
                                 text: product.product,
                                 "data-name": product.product,
                                 "data-unit": product.measure,
-                            })
+                            }),
                         );
                     });
 
@@ -696,4 +704,4 @@
                 toast.onmouseleave = Swal.resumeTimer;
             },
         });
-    });
+    }));
