@@ -368,6 +368,9 @@
                 $typeSelect.append(
                     '<option value="11">Reposición al 100% - No Lee lector de juegos</option>',
                 );
+                $typeSelect.append(
+                    '<option value="12">Reportadas como perdidas</option>',
+                );
             }
 
             $typeSelect.trigger("change"); // Refresca el select si usas select2
