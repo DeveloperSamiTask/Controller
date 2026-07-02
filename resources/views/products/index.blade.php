@@ -118,7 +118,7 @@
                                     <label for="product_group">Grupo del producto</label>
                                 </div>
                             </div>
-                            {{-- <div class="col-lg-12 col-sm-12">
+                            <div class="col-lg-12 col-sm-12">
                                 <div class="form-floating form-floating-outline mb-4">
                                     <div class="select2-secondary">
                                         <select id="kiosk" name="kiosk[]" class="select2 form-select" multiple="">
@@ -129,7 +129,7 @@
                                     </div>
                                     <label for="kiosk">Asignar kioskos</label>
                                 </div>
-                            </div> --}}
+                            </div>
                             <div class="col-lg-12 col-sm-12">
                                 <div class="form-floating form-floating-outline mb-4">
                                     <input type="text" id="d_parafait" class="form-control"
