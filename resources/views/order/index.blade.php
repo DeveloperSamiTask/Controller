@@ -33,6 +33,7 @@
                             <th>Usuario</th>
                             <th>Modulo</th>
                             <th>Kiosko</th>
+                            <th>Atencion</th>
                             <th>Fecha Entrega</th>
                             <th>Fecha Emision</th>
                             <th>observacion</th>
@@ -109,7 +110,7 @@
 
 @section('scripts')
     <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
-    <script src="{{ asset('js/pages/order.js') }}"></script>
+    <script src="{{ asset('js/pages/order.js') }}?v={{ filemtime(public_path('js/pages/order.js')) }}"></script>
     <script>
         const urlHistory = "{{ route('order.history') }}";
         const currentUserRole = "{{ Auth::user()->rol }}";

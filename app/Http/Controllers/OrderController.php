@@ -47,6 +47,32 @@ class OrderController extends Controller
     {
         $order = Order::find($request->order_id);
 
+        $rules = [
+            'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|numeric|min:0.01',
+            'item_observation' => 'nullable|string|max:1000',
+        ];
+
+        if (!$order) {
+            $rules = array_merge($rules, [
+                'module_id' => 'required|exists:modules,id',
+                'kiosk_id' => 'required|exists:kiosks,id',
+                'fulfillment_type' => 'required|in:purchase,dispatch',
+                'required_date' => 'required|date',
+                'observation' => 'nullable|string|max:2000',
+            ]);
+        }
+
+        $request->validate($rules);
+
+        if ($order && (int) $order->status !== 0) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'warning',
+                'message' => 'El pedido ya no esta en revision y no puede modificarse.',
+            ], 409);
+        }
+
         if (!$order) {
             $order = new Order();
             $order->module_id = $request->module_id;
@@ -54,6 +80,8 @@ class OrderController extends Controller
             $order->status = false;
             $order->user_id = Auth::id();
             $order->observation = $request->observation;
+            $order->fulfillment_type = $request->fulfillment_type;
+            $order->required_date = $request->required_date;
             $order->save();
             $order->code = $request->kiosk_id . now()->format('Ymd') . $order->id;
             $order->save();
@@ -64,11 +92,15 @@ class OrderController extends Controller
 
         if ($orderDetail) {
             $orderDetail->quantity += $request->quantity;
+            if ($request->filled('item_observation')) {
+                $orderDetail->observation = $request->item_observation;
+            }
             $orderDetail->save();
         } else {
             $order->details()->create([
                 'product_id' => $request->product_id,
                 'quantity' => $request->quantity,
+                'observation' => $request->item_observation,
                 'user_id' => Auth::id(),  // auth()->id(),
             ]);
         }
@@ -91,6 +123,15 @@ class OrderController extends Controller
     public function update(Request $request)
     {
         $order = Order::findOrFail($request->order_id);
+
+        if ((int) $order->status !== 0) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'warning',
+                'message' => 'El pedido ya no esta en revision y no puede modificarse.',
+            ], 409);
+        }
+
         $order->status = $request->status == 'Atendido' ? true : false;
         $order->save();
 
@@ -121,6 +162,15 @@ class OrderController extends Controller
             ]);
 
             $recordId = $request->input('record_id');
+            $order = Order::findOrFail($recordId);
+
+            if ((int) $order->status !== 1) {
+                return response()->json([
+                    'icon' => 'warning',
+                    'message' => 'Solo los pedidos pendientes pueden marcarse como atendidos.',
+                ], 409);
+            }
+
             $file = $request->file('signature');
             $extension = $file->getClientOriginalExtension();
             $fileName = $recordId . '.' . $extension;
@@ -128,8 +178,7 @@ class OrderController extends Controller
             // Guarda la imagen en storage/app/public/orders
             $path = $file->storeAs('public/orders', $fileName);
 
-            // Busca y actualiza la orden
-            $order = Order::findOrFail($recordId);
+            // Actualiza la orden
             $order->img_authorization = $fileName;
             $order->status = 2;
             $order->date = now(); // Actualiza la fecha al momento de recibir el pedido

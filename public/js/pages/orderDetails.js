@@ -43,6 +43,7 @@ $(function () {
                     { data: "product" },
                     { data: "quantity" },
                     { data: "measure" },
+                    { data: "observation" },
                     { data: "" },
                 ],
                 columnDefs: [
@@ -61,24 +62,39 @@ $(function () {
                         targets: 2,
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
-                            if (n.status == 2) {
+                            if (parseInt(n.status) !== 0) {
                                 return `<span class="r text-bold">${t}</span>`;
                             }
                             return `<a href="javascript:void(0)" class="datatable_quantity"><span class="text-bold">${t}</span></a>`;
                         },
                     },
                     {
+                        targets: 4,
+                        defaultContent: "",
+                        render: function (value) {
+                            if (!value) {
+                                return '<span class="text-muted">Sin observaci\u00f3n</span>';
+                            }
+
+                            const safeValue = $("<div>").text(value).html();
+                            return `<span>${safeValue}</span>`;
+                        },
+                    },
+                    {
                         targets: -1,
                         title: "Acciones",
+                        visible: status === 0,
                         searchable: !1,
                         orderable: !1,
                         className: "text-center",
                         render: function (t, e, n, s) {
-                            let buttons = "";
-                            buttons = `<div class="d-flex align-items-sm-center justify-content-sm-center">
+                            if (parseInt(n.status) !== 0) {
+                                return "";
+                            }
+
+                            return `<div class="d-flex align-items-sm-center justify-content-sm-center">
                                     <button class="btn btn-sm btn-icon datatable_delete"><i class="mdi mdi-trash-can-outline"></i></button>
                                 </div>`;
-                            return buttons;
                         },
                     },
                 ],
@@ -194,6 +210,7 @@ $(function () {
         $("#orderDetailsId").val(rowData.id);
         $("#product_id").val(rowData.product_id).trigger("change");
         $("#quantity").val(rowData.quantity);
+        $("#item_observation").val(rowData.observation || "");
 
         $("#offcanvasOrderDetails").offcanvas("show");
         $(".data-submit").text("Editar");
@@ -268,7 +285,9 @@ $(function () {
     $("#kiosk").change(function () {
         var kiosk = $(this).val();
         selectKiosk(kiosk);
-        $(".add-new").removeClass("disabled").prop("disabled", false);
+        if (status === 0) {
+            $(".add-new").removeClass("disabled").prop("disabled", false);
+        }
     });
 
     $("#offcanvasOrderDetails").on("hidden.bs.offcanvas", function () {
@@ -353,13 +372,22 @@ $(function () {
             method: "POST",
             body: formQ,
         })
-            .then((response) => {
+            .then(async (response) => {
+                const data = await response.json().catch(() => ({}));
+
                 if (!response.ok) {
+                    const validationMessage = data.errors
+                        ? Object.values(data.errors).flat().join(" ")
+                        : null;
+
                     throw new Error(
-                        "Hubo un problema al procesar el formulario."
+                        validationMessage ||
+                            data.message ||
+                            "Hubo un problema al procesar el formulario."
                     );
                 }
-                return response.json();
+
+                return data;
             })
             .then((data) => {
                 t.DataTable().ajax.reload();
@@ -381,6 +409,22 @@ $(function () {
     });
 
     function sendDataServe(url) {
+        const isNewOrder = !$("#orderId").val();
+
+        if (
+            isNewOrder &&
+            (!$("#module").val() ||
+                !$("#kiosk").val() ||
+                !$("#fulfillment_type").val() ||
+                !$("#required_date").val())
+        ) {
+            Toast.fire({
+                icon: "warning",
+                title: "Completa m\u00f3dulo, kiosko, tipo de atenci\u00f3n y fecha de requerimiento",
+            });
+            return;
+        }
+
         const submitBtn = document.querySelector(".data-submit");
 
         // Cambiar el estilo del botón y obtener la función de restablecimiento
@@ -394,18 +438,29 @@ $(function () {
         formData.append("module_id", $("#module").val());
         formData.append("kiosk_id", $("#kiosk").val());
         formData.append("observation", $("#observation").val());
+        formData.append("fulfillment_type", $("#fulfillment_type").val());
+        formData.append("required_date", $("#required_date").val());
 
         fetch(url, {
             method: "POST",
             body: formData,
         })
-            .then((response) => {
+            .then(async (response) => {
+                const data = await response.json().catch(() => ({}));
+
                 if (!response.ok) {
+                    const validationMessage = data.errors
+                        ? Object.values(data.errors).flat().join(" ")
+                        : null;
+
                     throw new Error(
-                        "Hubo un problema al procesar el formulario."
+                        validationMessage ||
+                            data.message ||
+                            "Hubo un problema al procesar el formulario."
                     );
                 }
-                return response.json();
+
+                return data;
             })
             .then((data) => {
                 if ($("#offcanvasTitle").text() != "Editar Producto") {
@@ -416,6 +471,13 @@ $(function () {
                 $(".divOrderCode").show();
                 $("#module").addClass("disabled").prop("disabled", true);
                 $("#kiosk").addClass("disabled").prop("disabled", true);
+                $("#fulfillment_type")
+                    .addClass("disabled")
+                    .prop("disabled", true);
+                $("#required_date")
+                    .addClass("disabled")
+                    .prop("disabled", true);
+                $("#observation").prop("disabled", true);
                 $(".add-new").removeClass("disabled").prop("disabled", false);
                 t.DataTable().ajax.reload();
                 Toast.fire({
@@ -424,7 +486,10 @@ $(function () {
                 });
             })
             .catch((error) => {
-                console.error("Error:", error.message);
+                Toast.fire({
+                    icon: "error",
+                    title: error.message,
+                });
             })
             .finally(() => {
                 resetBtn();

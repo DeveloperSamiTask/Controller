@@ -38,9 +38,26 @@ class OrderDetailsController extends Controller
 
     public function update(Request $request)
     {
+        $request->validate([
+            'order_id' => 'required|exists:orders,id',
+            'order_details_id' => 'required|exists:order_details,id',
+            'quantity' => 'required|numeric|min:0.01',
+            'item_observation' => 'nullable|string|max:1000',
+        ]);
+
         $order = Order::findOrFail($request->order_id);
         $orderDetails = OrderDetails::findOrFail($request->order_details_id);
+
+        if ((int) $order->status !== 0 || $orderDetails->order_id !== $order->id) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'warning',
+                'message' => 'El pedido ya no esta en revision y no puede modificarse.',
+            ], 409);
+        }
+
         $orderDetails->quantity = $request->quantity;
+        $orderDetails->observation = $request->item_observation;
         $orderDetails->save();
 
 
@@ -56,6 +73,14 @@ class OrderDetailsController extends Controller
     public function destroy(OrderDetails $orderDetails)
     {
         try {
+            if ((int) $orderDetails->order->status !== 0) {
+                return response()->json([
+                    'success' => false,
+                    'icon' => 'warning',
+                    'message' => 'El pedido ya no esta en revision y no puede modificarse.',
+                ], 409);
+            }
+
             $orderDetails->delete();
             return response()->json([
                 'success' => true,
@@ -86,6 +111,14 @@ class OrderDetailsController extends Controller
             ], 404);
         }
 
+        if ((int) $orderDetails->order->status !== 0) {
+            return response()->json([
+                'success' => false,
+                'icon' => 'warning',
+                'message' => 'El pedido ya no esta en revision y no puede modificarse.',
+            ], 409);
+        }
+
         $quantityPrevious = (float) $orderDetails->quantity;
         $quantityNew = (float) $request->quantity_modal;
         $difference = round(abs($quantityNew - $quantityPrevious), 2);
@@ -99,7 +132,7 @@ class OrderDetailsController extends Controller
         }
 
         $eventType = $quantityNew > $quantityPrevious ? 'product_increased' : 'product_decreased';
-        $operation = $quantityNew > $quantityPrevious ? 'Aumento' : 'DisminuciÃ³n';
+        $operation = $quantityNew > $quantityPrevious ? 'Aumento' : 'Disminuci¨®n';
         $reason = "{$operation} de {$difference} {$measure} (de {$quantityPrevious} a {$quantityNew} {$measure})";
 
         $orderDetails->update(['quantity' => $quantityNew]);
@@ -143,11 +176,25 @@ class OrderDetailsController extends Controller
                 return response()->json([
                     'success' => false,
                     'icon' => 'error',
-                    'message' => 'Estado invÃ¡lido',
+                    'message' => 'Estado inv¨¢lido',
                 ], 400);
             }
 
-            $order->status = $request->status;
+            $currentStatus = (int) $order->status;
+            $newStatus = (int) $request->status;
+            $allowedTransitions = [
+                0 => [1, 3],
+            ];
+
+            if (!in_array($newStatus, $allowedTransitions[$currentStatus] ?? [], true)) {
+                return response()->json([
+                    'success' => false,
+                    'icon' => 'warning',
+                    'message' => 'El pedido ya no esta en revision y no puede cambiar de estado.',
+                ], 409);
+            }
+
+            $order->status = $newStatus;
             $order->save();
 
             $this->historyService->log($order->id, null, $eventTypes[$request->status], null, null, 'Cambio de estado del pedido');

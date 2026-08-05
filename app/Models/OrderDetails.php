@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class OrderDetails extends Model
 {
     use HasFactory;
-    protected $fillable = ['user_id', 'order_id', 'product_id', 'quantity'];
+    protected $fillable = ['user_id', 'order_id', 'product_id', 'quantity', 'observation'];
 
     public function order()
     {
@@ -35,6 +35,7 @@ class OrderDetails extends Model
                 'product_id' => $row->product_id,
                 'quantity' => $row->quantity,
                 'measure' => optional($row->product->measure)->name,
+                'observation' => $row->observation,
                 'user' => $row->user_id,
                 'status' => $row->order->status,
             ];

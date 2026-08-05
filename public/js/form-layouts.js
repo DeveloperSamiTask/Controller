@@ -371,6 +371,9 @@
                 $typeSelect.append(
                     '<option value="12">Reportadas como perdidas</option>',
                 );
+                $typeSelect.append(
+                    '<option value="12">Salida dispositivo dañado (Emitido)</option>',
+                );
             }
 
             $typeSelect.trigger("change"); // Refresca el select si usas select2

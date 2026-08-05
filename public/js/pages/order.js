@@ -178,6 +178,7 @@ $(function () {
                     { data: "user" },
                     { data: "module" },
                     { data: "kiosk" },
+                    { data: "fulfillment_type" },
                     { data: "date" },
                     { data: "issue_date" },
                     { data: "observation" },
@@ -214,6 +215,21 @@ $(function () {
                         responsivePriority: 2,
                         render: function (t, e, n, s) {
                             return `<span class="h6 ps-0">${t}</span>`;
+                        },
+                    },
+                    {
+                        targets: 5,
+                        responsivePriority: 2,
+                        render: function (value) {
+                            if (value === "purchase") {
+                                return '<span class="badge bg-label-primary">Comprar</span>';
+                            }
+
+                            if (value === "dispatch") {
+                                return '<span class="badge bg-label-success">Despachar</span>';
+                            }
+
+                            return '<span class="text-muted">Sin definir</span>';
                         },
                     },
                     {
@@ -551,7 +567,7 @@ $(function () {
                                     });
                             }),
                         this.api()
-                            .columns(7)
+                            .columns(9)
                             .every(function () {
                                 var t = this,
                                     a = $(

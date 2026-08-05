@@ -40,6 +40,27 @@
                                         </p>
                                     </div>
 
+                                    <div class="mt-3 mb-2">
+                                        <h5 class="d-inline">Atencion:</h5>
+                                        <p class="d-inline">
+                                            {{ $order->fulfillment_type === 'purchase' ? 'Comprar' : 'Despachar' }}
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3 mb-2">
+                                        <h5 class="d-inline">Fecha de entrega requerida:</h5>
+                                        <p class="d-inline">
+                                            {{ $order->required_date?->format('d/m/Y') ?? 'Sin fecha' }}
+                                        </p>
+                                    </div>
+
+                                    @if ($order->observation)
+                                        <div class="mt-3 mb-2">
+                                            <h5 class="d-inline">Observaciones:</h5>
+                                            <p class="d-inline">{{ $order->observation }}</p>
+                                        </div>
+                                    @endif
+
                                     <!-- Botón dinámico según estado -->
                                     <div class="d-flex flex-wrap justify-content-end gap-2 mt-3" id="statusButtonContainer">
                                         <!-- El botón se insertará aquí dinámicamente -->
@@ -75,8 +96,24 @@
                                         </div>
                                         <div class="col-lg-12 col-sm-6">
                                             <div class="form-floating form-floating-outline mb-4">
+                                                <select id="fulfillment_type" class="form-select" required>
+                                                    <option value="">Seleccionar</option>
+                                                    <option value="purchase">Comprar</option>
+                                                    <option value="dispatch">Despachar</option>
+                                                </select>
+                                                <label for="fulfillment_type">Atencion</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-sm-6">
+                                            <div class="form-floating form-floating-outline mb-4">
+                                                <input type="date" id="required_date" class="form-control" required>
+                                                <label for="required_date">Fecha de entrega requerida</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-sm-6">
+                                            <div class="form-floating form-floating-outline mb-4">
                                                 <textarea class="form-control" placeholder="Observaciones" id="observation"></textarea>
-                                                <label for="observation">Observaciones</label>
+                                                <label for="observation">Observaciones (opcional)</label>
                                             </div>
                                         </div>
                                     </div>
@@ -104,6 +141,7 @@
                                     <th>Producto</th>
                                     <th>Cantidad</th>
                                     <th>Medida</th>
+                                    <th>Observacion</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -130,6 +168,11 @@
                     <div class="form-floating form-floating-outline mb-4">
                         <input type="number" class="form-control" id="quantity" placeholder="10" name="quantity">
                         <label for="quantity">Cantidad</label>
+                    </div>
+                    <div class="form-floating form-floating-outline mb-4">
+                        <textarea class="form-control" id="item_observation" name="item_observation"
+                            placeholder="Observacion del producto" style="height: 100px"></textarea>
+                        <label for="item_observation">Observacion (opcional)</label>
                     </div>
                     <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit">Guardar</button>
                     <button type="reset" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Cancelar</button>
@@ -214,17 +257,12 @@
                     action: 3
                 }
             ],
-            1: [{
-                text: "Cancelar Pedido",
-                class: "btn btn-warning",
-                icon: "mdi mdi-close-circle",
-                action: 3
-            }],
+            1: [],
             2: [],
             3: []
         };
 
-        if (buttons[status].length > 0) {
+        if (buttonContainer && buttons[status] && buttons[status].length > 0) {
             buttons[status].forEach(btn => {
                 let button =
                     `<button class="${btn.class} ms-2" onclick="changeStatus(${btn.action})"><i class="${btn.icon}"></i>&nbsp; ${btn.text}</button>`;
@@ -275,5 +313,5 @@
     </script>
 
     <script src="{{ asset('vendor/libs/flatpickr/flatpickr.js') }}"></script>
-    <script src="{{ asset('js/pages/orderDetails.js') }}"></script>
+    <script src="{{ asset('js/pages/orderDetails.js') }}?v={{ filemtime(public_path('js/pages/orderDetails.js')) }}"></script>
 @endsection
