@@ -613,4 +613,54 @@ $(function () {
             toast.onmouseleave = Swal.resumeTimer;
         },
     });
+
+    const importForm = document.getElementById("importProductsForm");
+
+    if (importForm) {
+        importForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const importButton = document.getElementById("importProductsButton");
+            const importError = document.getElementById("importProductsError");
+            const originalButtonText = importButton.textContent;
+
+            importError.classList.add("d-none");
+            importError.textContent = "";
+            importButton.disabled = true;
+            importButton.textContent = "Importando...";
+
+            const formData = new FormData(importForm);
+            formData.append("_token", csrfToken);
+
+            fetch("importProducts", {
+                method: "POST",
+                body: formData,
+            })
+                .then(async (response) => {
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || "No se pudo importar el archivo.");
+                    }
+
+                    return data;
+                })
+                .then((data) => {
+                    t.DataTable().ajax.reload();
+                    bootstrap.Modal.getInstance(
+                        document.getElementById("importProductsModal")
+                    ).hide();
+                    importForm.reset();
+                    Toast.fire({ icon: "success", title: data.message });
+                })
+                .catch((error) => {
+                    importError.textContent = error.message;
+                    importError.classList.remove("d-none");
+                })
+                .finally(() => {
+                    importButton.disabled = false;
+                    importButton.textContent = originalButtonText;
+                });
+        });
+    }
 });

@@ -10,6 +10,8 @@ use App\Models\ProductGroup;
 use App\Models\UnitMeasurement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use SebastianBergmann\CodeCoverage\Report\Xml\Unit;
 
 class ProductController extends Controller
@@ -61,6 +63,129 @@ class ProductController extends Controller
             'success' => true,
             'icon' => 'success',
             'message' => 'Producto agregado exitosamente'
+        ]);
+    }
+
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ], [
+            'file.required' => 'Selecciona un archivo de Excel.',
+            'file.mimes' => 'El archivo debe ser XLSX, XLS o CSV.',
+            'file.max' => 'El archivo no puede pesar más de 5 MB.',
+        ]);
+
+        try {
+            $sheet = IOFactory::load($request->file('file')->getRealPath())
+                ->getActiveSheet()
+                ->toArray(null, true, true, false);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'No se pudo leer el archivo. Verifica que sea un Excel válido.',
+            ], 422);
+        }
+
+        if (empty($sheet)) {
+            return response()->json(['message' => 'El archivo está vacío.'], 422);
+        }
+
+        $header = collect($sheet[0])->map(function ($value) {
+            return Str::upper(trim((string) $value));
+        });
+        $nameColumn = $header->search('NOMBRE');
+
+        if ($nameColumn === false) {
+            return response()->json([
+                'message' => 'La primera fila del archivo debe contener una columna llamada NOMBRE.',
+            ], 422);
+        }
+
+        $names = collect(array_slice($sheet, 1))
+            ->map(fn($row) => trim((string) ($row[$nameColumn] ?? '')))
+            ->filter()
+            ->values();
+
+        if ($names->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron nombres de productos.'], 422);
+        }
+
+        if ($names->count() > 2000) {
+            return response()->json(['message' => 'El archivo no puede tener más de 2000 productos.'], 422);
+        }
+
+        $existingNames = Product::pluck('description')
+            ->mapWithKeys(fn($name) => [Str::lower(trim($name)) => true])
+            ->all();
+        $seenNames = [];
+        $duplicates = [];
+        $namesToImport = [];
+
+        foreach ($names as $name) {
+            $normalizedName = Str::lower($name);
+
+            if (isset($existingNames[$normalizedName]) || isset($seenNames[$normalizedName])) {
+                $duplicates[] = $name;
+                continue;
+            }
+
+            $seenNames[$normalizedName] = true;
+            $namesToImport[] = $name;
+        }
+
+        $category = Category::where('code', '02')->first();
+        $family = Family::where('code', '09')->first();
+        $line = \App\Models\Line::where('code', '046')
+            ->where('family_code', '09')
+            ->first();
+        $group = \App\Models\Group::where('code', '0201')
+            ->where('family_code', '09')
+            ->where('line_code', '046')
+            ->first();
+        $measure = UnitMeasurement::where('code', 'NIU')->first();
+        $productGroup = ProductGroup::find(38);
+
+        if (!$category || !$family || !$line || !$group || !$measure || !$productGroup) {
+            return response()->json([
+                'message' => 'No se encontraron todos los valores predeterminados necesarios para importar.',
+            ], 422);
+        }
+
+        DB::transaction(function () use (
+            $namesToImport,
+            $category,
+            $family,
+            $line,
+            $group,
+            $measure,
+            $productGroup
+        ) {
+
+            foreach ($namesToImport as $name) {
+                $product = Product::create([
+                    'description' => $name,
+                    'group_id' => $productGroup->id,
+                    'unit_measure' => $measure->code,
+                    'category_code' => $category->code,
+                    'family_code' => $family->code,
+                    'line_code' => $line->code,
+                    'group_code' => $group->code,
+                    'sku_starsoft' => null,
+                    'parafait_description' => null,
+                    'description_book' => null,
+                ]);
+
+                $product->sku = $category->code . $family->code . $line->code . $group->code . $product->id;
+                $product->save();
+            }
+        });
+
+        return response()->json([
+            'success' => true,
+            'created' => count($namesToImport),
+            'duplicates' => count($duplicates),
+            'message' => count($namesToImport) . ' producto(s) importado(s). '
+                . count($duplicates) . ' duplicado(s) omitido(s).',
         ]);
     }
 

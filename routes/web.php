@@ -135,6 +135,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('Productos', 'index')->name('products.index');
         Route::get('showProducts', 'show');
         Route::post('insertProduct', 'store');
+        Route::post('importProducts', 'import')->name('products.import');
         Route::post('updateProduct', 'update');
         Route::post('updatePosition', 'updatePosition');
         Route::post('updateStatus', 'updateStatus');

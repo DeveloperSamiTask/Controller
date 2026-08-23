@@ -16,22 +16,22 @@ class Product extends Model
 
     public function category()
     {
-        return $this->belongsTo(Category::class, 'category_code');
+        return $this->belongsTo(Category::class, 'category_code', 'code');
     }
 
     public function family()
     {
-        return $this->belongsTo(Family::class, 'family_code');
+        return $this->belongsTo(Family::class, 'family_code', 'code');
     }
 
     public function line()
     {
-        return $this->belongsTo(Line::class, 'line_code');
+        return $this->belongsTo(Line::class, 'line_code', 'code');
     }
 
     public function group()
     {
-        return $this->belongsTo(Group::class, 'group_code');
+        return $this->belongsTo(Group::class, 'group_code', 'code');
     }
 
     public function measure()
