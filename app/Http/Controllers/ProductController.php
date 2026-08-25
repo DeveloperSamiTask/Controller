@@ -134,18 +134,19 @@ class ProductController extends Controller
         }
 
         $category = Category::where('code', '02')->first();
-        $family = Family::where('code', '09')->first();
-        $line = \App\Models\Line::where('code', '046')
-            ->where('family_code', '09')
+        $family = Family::where('code', '07')->first();
+        $line = \App\Models\Line::where('code', '048')
+            ->where('family_code', '07')
             ->first();
-        $group = \App\Models\Group::where('code', '0201')
-            ->where('family_code', '09')
-            ->where('line_code', '046')
+        $group = \App\Models\Group::where('code', '0203')
+            ->where('family_code', '07')
+            ->where('line_code', '048')
             ->first();
         $measure = UnitMeasurement::where('code', 'NIU')->first();
         $productGroup = ProductGroup::find(38);
+        $kiosk = Kiosk::where('name', 'TIENDITA')->first();
 
-        if (!$category || !$family || !$line || !$group || !$measure || !$productGroup) {
+        if (!$category || !$family || !$line || !$group || !$measure || !$productGroup || !$kiosk) {
             return response()->json([
                 'message' => 'No se encontraron todos los valores predeterminados necesarios para importar.',
             ], 422);
@@ -158,8 +159,14 @@ class ProductController extends Controller
             $line,
             $group,
             $measure,
-            $productGroup
+            $productGroup,
+            $kiosk
         ) {
+            $nextPosition = (int) DB::table('kiosk_product')
+                ->where('kiosk_id', $kiosk->id)
+                ->orderByDesc('position')
+                ->lockForUpdate()
+                ->value('position') + 1;
 
             foreach ($namesToImport as $name) {
                 $product = Product::create([
@@ -177,6 +184,12 @@ class ProductController extends Controller
 
                 $product->sku = $category->code . $family->code . $line->code . $group->code . $product->id;
                 $product->save();
+
+                $product->kiosks()->attach($kiosk->id, [
+                    'position' => $nextPosition,
+                    'status' => 1,
+                ]);
+                $nextPosition++;
             }
         });
 

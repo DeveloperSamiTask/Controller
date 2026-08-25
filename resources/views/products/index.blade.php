@@ -45,7 +45,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                             </div>
                             <div class="modal-body">
-                                <p class="mb-3">El archivo debe tener una columna llamada <strong>NOMBRE</strong>. Se importará como Producto Venta, Artículos, Dispositivos, unidad NIU y grupo de producto Otros.</p>
+                                <p class="mb-3">El archivo debe tener una columna llamada <strong>NOMBRE</strong>. Se importará como Producto Venta, Peluches - Juguetes - Publicidad, Merchandising, unidad NIU, grupo de producto Otros y se asignará a Tiendita.</p>
                                 <label for="productsFile" class="form-label">Archivo de productos</label>
                                 <input type="file" class="form-control" id="productsFile" name="file" accept=".xlsx,.xls,.csv" required>
                                 <div class="form-text">Formatos permitidos: XLSX, XLS y CSV. Máximo 5 MB.</div>
